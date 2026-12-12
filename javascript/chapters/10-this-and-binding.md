@@ -172,7 +172,7 @@ function P() { this.x = 1; }
 P();   // TypeError in strict mode; pollutes globalThis in sloppy mode
 ```
 
-> ⚠️ In a DOM event handler, a regular function's `this` is the element (same as `event.currentTarget`). Switching to an arrow silently changes this — a common cause of "it worked before I 'modernized' it."
+> ⚠️ **Gotcha** — In a DOM event handler, a regular function's `this` is the element (same as `event.currentTarget`). Switching to an arrow silently changes this — a common cause of "it worked before I 'modernized' it."
 
 ---
 

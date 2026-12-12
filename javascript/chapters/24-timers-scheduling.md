@@ -210,7 +210,7 @@ const both = AbortSignal.any([AbortSignal.timeout(5000), userCancel.signal]);
 **Debounce** waits for quiet: it fires once, after the calls stop. **Throttle** enforces a rate:
 it fires at most once per interval, during a burst.
 
-```
+```text
 calls:     █ █ █ █ █ ░░░░░░░░░ █ █ ░░░░░
 debounce:  ░░░░░░░░░░░░░░░░ ▲ ░░░░░░░░░▲     (trailing edge only)
 throttle:  ▲ ░░░░ ▲ ░░░░ ▲ ░░░░░░░ ▲ ░░░░    (leading edge, then every wait ms)

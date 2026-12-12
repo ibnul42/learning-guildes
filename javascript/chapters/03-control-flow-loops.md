@@ -162,7 +162,7 @@ for (const row of grid) {
 
 Labels are rare but legitimate. The common alternative is extracting the nested loop into a function and using `return`, which is usually clearer.
 
-> ⚠️ **You cannot `break` out of `forEach`.** `return` inside `forEach` only skips that one callback invocation. If you need early exit, use `for...of`, `.some()`, or `.find()`.
+> ⚠️ **Gotcha** — You cannot `break` out of `forEach`. `return` inside `forEach` only skips that one callback invocation. If you need early exit, use `for...of`, `.some()`, or `.find()`.
 
 ```js
 [1,2,3].forEach(n => { if (n === 2) return; console.log(n); }); // 1, 3

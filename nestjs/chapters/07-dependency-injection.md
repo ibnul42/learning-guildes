@@ -93,7 +93,7 @@ export class ReportsModule {}
 
 Nest's resolution error is more informative than it looks. Learn its anatomy once and it becomes a diagnosis.
 
-```
+```text
 Nest can't resolve dependencies of the TasksService (?, NotificationsService).
 Please make sure that the argument TaskRepository at index [0] is available
 in the TasksModule context.

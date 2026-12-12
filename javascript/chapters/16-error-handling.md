@@ -98,7 +98,7 @@ catch (err) {
 }
 ```
 
-> ⚠️ **Anything can be thrown** — `throw 'a string'` is legal. Always guard:
+> ⚠️ **Gotcha** — Anything can be thrown: `throw 'a string'` is legal. Always guard:
 > ```js
 > catch (e) { const err = e instanceof Error ? e : new Error(String(e)); }
 > ```

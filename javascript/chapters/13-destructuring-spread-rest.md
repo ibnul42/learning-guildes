@@ -62,7 +62,7 @@ users.map(({ id, name }) => ({ id, label: name }));
 Object.entries(obj).forEach(([key, value]) => {});
 ```
 
-> ⚠️ Without `= {}`, calling `draw()` throws — you can't destructure `undefined`.
+> ⚠️ **Gotcha** — Without `= {}`, calling `draw()` throws — you can't destructure `undefined`.
 
 **Deep nesting is a trap:**
 
@@ -132,7 +132,7 @@ null?.[i++];
 console.log(i);   // 0 — the index expression never ran
 ```
 
-> ⚠️ `?.` only guards `null`/`undefined`. `''?.length` is `0`, not `undefined`. And it does **not** make assignment safe: `a?.b = 1` is a SyntaxError.
+> ⚠️ **Gotcha** — `?.` only guards `null`/`undefined`. `''?.length` is `0`, not `undefined`. And it does **not** make assignment safe: `a?.b = 1` is a SyntaxError.
 
 **Don't over-apply it.** `a?.b?.c?.d?.e` often hides a bug — if `a.b` should always exist, a missing value should throw loudly rather than silently produce `undefined` three layers downstream.
 

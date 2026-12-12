@@ -1,8 +1,5 @@
 # System Design: From Fundamentals to Expert
 
-> **Status — work in progress.** Chapters marked *(pending)* below are not yet written.
-> _(Delete this block once the topic is finished.)_
-
 **How to design systems that survive real traffic, real failures, and a senior interview — by
 reasoning from mechanisms and numbers instead of reciting architecture diagrams.**
 
@@ -29,9 +26,12 @@ a design that sounds right and one that is.
    chapter cross-references the ones it depends on by number.
 2. **Interview prep** — Chapters 1–4, then 13, 14, 16, 20, 24, and 28, then the method in
    Chapter 34 and as many case studies (35–48) as you have time for. Finish with
-   Appendix A *(pending)*.
-3. **Working reference** — Appendix F *(pending)* (cheat sheet, including the latency and
-   capacity numbers) and Appendix G *(pending)* (glossary) are meant to stay open in a tab.
+   [Appendix A](appendices/A-interview-questions.md), the design drills in
+   [Appendix B](appendices/B-coding-challenges.md), and the four-week sprint in
+   [Appendix D](appendices/D-roadmap.md#the-four-week-interview-sprint).
+3. **Working reference** — [Appendix F](appendices/F-cheatsheet.md) (cheat sheet, including the
+   latency and capacity numbers) and [Appendix G](appendices/G-glossary.md) (glossary) are meant
+   to stay open in a tab.
 
 Every chapter follows the same shape:
 
@@ -132,19 +132,19 @@ around it.
 | 45 | [Design a Distributed Job Scheduler](chapters/45-job-scheduler.md) | Exactly-once intent from at-least-once parts |
 | 46 | [Design a Collaborative Editor](chapters/46-collaborative-editing.md) | OT, CRDTs, and convergence |
 | 47 | [Design Ticketing and Flash Sales](chapters/47-ticketing-flash-sales.md) | Inventory under extreme contention |
-| 48 | Design a Metrics and Monitoring System *(pending)* | Time-series ingestion and cardinality |
+| 48 | [Design a Metrics and Monitoring System](chapters/48-metrics-monitoring.md) | Time-series ingestion and cardinality |
 
 ### Appendices
 
 | # | Appendix | Contents |
 |---|----------|----------|
-| A | Interview Questions *(pending)* | Questions by topic, each with a follow-up |
-| B | Design Drills and Coding Challenges *(pending)* | Building blocks implemented, with solutions |
-| C | Projects *(pending)* | Buildable project specs, easy → expert |
-| D | Roadmap *(pending)* | Staged study plan with checkpoints |
-| E | Best Practices Checklist *(pending)* | Design-review checklist by category |
-| F | Cheat Sheet *(pending)* | Latency numbers, capacity math, trade-off tables |
-| G | Glossary *(pending)* | Terms with chapter cross-references |
+| A | [Interview Questions](appendices/A-interview-questions.md) | 200 questions by topic and level, each with a follow-up |
+| B | [Design Drills and Coding Challenges](appendices/B-coding-challenges.md) | 34 estimation drills and building blocks, with worked solutions |
+| C | [Projects](appendices/C-projects.md) | 16 buildable specs, easy → expert, no solutions |
+| D | [Roadmap](appendices/D-roadmap.md) | Seven phases with checkpoints, plus a four-week interview sprint |
+| E | [Best Practices Checklist](appendices/E-best-practices.md) | 229 design-review items by category |
+| F | [Cheat Sheet](appendices/F-cheatsheet.md) | Latency numbers, capacity math, trade-off tables |
+| G | [Glossary](appendices/G-glossary.md) | 231 terms with chapter cross-references |
 
 ---
 

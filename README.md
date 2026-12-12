@@ -16,6 +16,10 @@ code you can actually run.
 |-------|--------|------|----------|
 | [JavaScript](javascript/README.md) | Complete | 33 chapters + 7 appendices | Fundamentals → engine internals → async → the browser → security, testing, performance, patterns. Plus 1,170 questions with answers, 121 coding challenges with worked solutions, 20 project specs, a 199-item best-practices checklist, a cheat sheet, and a 204-term glossary. |
 | [NestJS](nestjs/README.md) | Complete | 36 chapters + 7 appendices | The framework and the architecture behind it: modules and DI → the request pipeline → data and TypeORM → auth → GraphQL, microservices, and queues → testing and production. Plus 1,239 questions with answers, 112 coding challenges with worked solutions, 20 project specs, a 232-item best-practices checklist, a cheat sheet, and a 186-term glossary. Targets NestJS 11 on Node 20+. |
+| [System Design](system-design/README.md) | Complete | 48 chapters + 7 appendices | Reasoning from mechanisms and numbers: estimation and queueing → the request path → storage, replication, partitioning, and caching → consensus, clocks, and distributed transactions → queues, streams, and resilience → fourteen end-to-end case studies. Plus 1,352 questions with answers, 34 design drills and coding challenges with worked solutions, 16 project specs, a 229-item design-review checklist, a cheat sheet, and a 231-term glossary. Examples in Node 22+ and PostgreSQL 16+. |
+
+**Not sure where to start?** The [career roadmap](ROADMAP.md) lays out what a software engineer
+needs to know in the AI era, phase by phase, and links each topic to the chapter that covers it.
 
 **Suggested entry points for the JavaScript book:** start at
 [Chapter 1](javascript/chapters/01-how-javascript-works.md) for a linear read, the
@@ -28,11 +32,17 @@ built an HTTP API before. Start at [Chapter 1](nestjs/chapters/01-what-nestjs-is
 linear read, the [roadmap](nestjs/appendices/D-roadmap.md) for a staged plan, or the
 [interview questions](nestjs/appendices/A-interview-questions.md) to find your gaps.
 
+**Suggested entry points for the System Design book:** it assumes you have shipped a web
+application and know SQL. Start at [Chapter 1](system-design/chapters/01-what-system-design-is.md)
+for a linear read, the [roadmap](system-design/appendices/D-roadmap.md) for a staged plan or a
+four-week interview sprint, or [Chapter 34](system-design/chapters/34-design-interview-method.md)
+and the case studies if you already know the building blocks.
+
 ---
 
 ## How Each Topic Is Organised
 
-```
+```text
 <topic>/
 ├── README.md          Table of contents, who it's for, conventions
 ├── chapters/          NN-slug.md, read in order

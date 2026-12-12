@@ -14,7 +14,7 @@
 
 The structure Nest steers you toward — controller, service, repository — is a layered architecture, and for most applications it is the correct one:
 
-```
+```text
 Controller   HTTP translation
     ↓
 Service      business rules, orchestration
@@ -26,13 +26,13 @@ Its rules are simple: each layer depends only on the one below, and nothing skip
 
 **Where layering degrades** is in how the folders get organised. Grouping by technical layer scales badly:
 
-```
+```text
 ❌ src/controllers/  src/services/  src/repositories/  src/entities/
 ```
 
 A feature change touches four directories, and nothing shows which files belong together. Grouping by feature keeps related code adjacent and makes the module boundary visible:
 
-```
+```text
 ✅ src/tasks/{tasks.controller.ts, tasks.service.ts, task.repository.ts, dto/}
    src/users/…
    src/billing/…
@@ -64,7 +64,7 @@ Dependencies should also flow in one direction. Cycles between modules are a des
 
 Hexagonal — ports and adapters — inverts the dependency between business logic and infrastructure. The domain defines interfaces (ports); infrastructure implements them (adapters); the domain depends on nothing external.
 
-```
+```text
         HTTP adapter          Postgres adapter
              ↓                       ↑
         [ application ] → [ ports ] ←┘
@@ -131,7 +131,7 @@ nest generate app admin-api
 nest generate library shared
 ```
 
-```
+```text
 apps/api/          apps/admin-api/       apps/worker/
 libs/shared/       libs/domain/          libs/database/
 ```
@@ -213,7 +213,7 @@ The honest position is that most applications are well served by a modular monol
 
 Most modules stay layered; the one with real invariants gets ports and adapters. The asymmetry is the design.
 
-```
+```text
 src/
 ├── tasks/                     layered — CRUD with light rules
 │   ├── tasks.controller.ts

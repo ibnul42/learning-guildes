@@ -38,7 +38,7 @@ e.target;                     // what was actually clicked
 e.currentTarget;              // what the listener is attached to
 ```
 
-> ⚠️ `e.target` vs `e.currentTarget` is the most-asked event question. Clicking a `<span>` inside a `<button>` gives `target = span`, `currentTarget = button`.
+> 💼 **Interview** — `e.target` vs `e.currentTarget` is the most-asked event question. Clicking a `<span>` inside a `<button>` gives `target = span`, `currentTarget = button`.
 
 Not all events bubble: `focus`, `blur`, `load`, `mouseenter`, `mouseleave`. Their bubbling counterparts are `focusin`, `focusout`, `mouseover`, `mouseout`.
 

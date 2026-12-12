@@ -45,7 +45,7 @@ Build alongside: a small task API with three or four modules, real DI, and no da
 - Describe what happens between `NestFactory.create()` and `listen()`.
 - Explain what a request-scoped provider does to everything above it.
 
-> ⚠️ **Do not skip Chapter 2.** Almost every confusing NestJS error is a metadata problem wearing a different hat.
+> ⚠️ **Gotcha** — Do not skip Chapter 2. Almost every confusing NestJS error is a metadata problem wearing a different hat.
 
 ---
 

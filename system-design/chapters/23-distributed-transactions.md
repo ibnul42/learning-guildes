@@ -375,13 +375,13 @@ how it recovers from its own crash. The demo kills the orchestrator right after 
 
 export class BusinessError extends Error {}   // "no, and retrying won't change that" (declined card)
 
-export function createSagaRunner({ store, steps, maxRetries = 3, sleep = async () => {} }) {
+export function createSagaRunner({ store, steps, maxRetries = 3, sleep = async () => {}, rand = Math.random }) {
   const retrying = async (fn) => {
     for (let attempt = 1; ; attempt++) {
       try { return await fn(); }
       catch (err) {
         if (err instanceof BusinessError || attempt > maxRetries) throw err;
-        await sleep(2 ** attempt * 100);        // transient failure: back off and retry (Chapter 28)
+        await sleep(rand() * 100 * 2 ** attempt); // transient: back off with full jitter (Chapter 28)
       }
     }
   };

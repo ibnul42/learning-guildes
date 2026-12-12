@@ -22,7 +22,7 @@ Array.from(document.querySelectorAll('li'));  // NodeList → Array
 new Array(3).fill(0);     // [0,0,0]
 ```
 
-> ⚠️ `Array(7)` creates **holes**, not `undefined`s. `map` skips holes; `fill` doesn't. `Array(3).map(x => 1)` returns three holes.
+> ⚠️ **Gotcha** — `Array(7)` creates **holes**, not `undefined`s. `map` skips holes; `fill` doesn't. `Array(3).map(x => 1)` returns three holes.
 
 ---
 

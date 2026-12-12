@@ -83,7 +83,7 @@ const bSet = new Set(b);
 const dupes = a.filter(x => bSet.has(x));
 ```
 
-> ⚠️ Sets dedupe by identity for objects. `new Set([{a:1},{a:1}]).size` is `2`. Dedupe by a key instead (Chapter 6, `uniqueBy`).
+> ⚠️ **Gotcha** — Sets dedupe by identity for objects. `new Set([{a:1},{a:1}]).size` is `2`. Dedupe by a key instead (Chapter 6, `uniqueBy`).
 
 ---
 

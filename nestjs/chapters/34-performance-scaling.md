@@ -132,7 +132,7 @@ Three things break when you go from one process to many, and all three have appe
 
 **Connection pools multiply.** A pool of 20 across 10 replicas is 200 connections, and PostgreSQL's default limit is 100. The application starts failing to connect at exactly the moment you scale up to handle load:
 
-```
+```text
 max_connections ≥ replicas × pool_size + headroom
 ```
 
@@ -213,7 +213,7 @@ async dashboard(@CurrentUser('id') userId: string): Promise<DashboardDto> {
 }
 ```
 
-```
+```text
 autocannon -c 50 -d 20 → p99 2,412 ms, 41 req/s
 clinic doctor          → "event loop blocked"; queries dominate wall time
 Query log              → 121 statements for one request
@@ -249,7 +249,7 @@ async findByOwnerWithRelations(ownerId: string): Promise<Project[]> {
 }
 ```
 
-```
+```text
 121 queries → 1.  p99 2,412 ms → 340 ms.
 Remaining time: clinic now shows computeStats dominating CPU.
 ```
@@ -305,7 +305,7 @@ HttpModule.registerAsync({
 });
 ```
 
-```
+```text
 Final: p99 90 ms (12 ms on a cache hit), 1,180 req/s.
 Event-loop p99 lag: 118 ms → 4 ms.
 ```

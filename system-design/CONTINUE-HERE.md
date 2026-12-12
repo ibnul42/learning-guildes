@@ -1,7 +1,8 @@
 # Maintainer Notes
 
-This book is **in progress**. This file is the continuation brief: the planned inventory, the
-conventions every chapter is written to, and the checks to run before committing.
+This book is **complete**: 48 chapters and 7 appendices. This file used to be a continuation brief
+for finishing it; it now records the inventory, the conventions every chapter is written to, and
+the checks to run before committing, so edits and additions stay consistent.
 
 For repository-wide conventions, see [../CLAUDE.md](../CLAUDE.md) and [../_template/](../_template/).
 
@@ -9,10 +10,10 @@ For repository-wide conventions, see [../CLAUDE.md](../CLAUDE.md) and [../_templ
 
 ## 1. Current Status
 
-Planned: **48 chapters + 7 appendices** in seven parts. The count was chosen to fit the subject —
-33 concept chapters (Parts I–VI) and 15 application chapters (Part VII: one method chapter and
-fourteen case studies). It is deliberately not the JavaScript book's 33. Case studies are where a
-system design book earns its keep, so they are full chapters, not an appendix.
+**Complete — 48 chapters + 7 appendices, ~309,000 words** in seven parts. The count was chosen
+to fit the subject — 33 concept chapters (Parts I–VI) and 15 application chapters (Part VII: one
+method chapter and fourteen case studies). It is deliberately not the JavaScript book's 33. Case
+studies are where a system design book earns its keep, so they are full chapters, not an appendix.
 
 A chapter is "done" when it is written, passes §5, and its README row is linked (no
 `*(pending)*`). Update the README row and this table together.
@@ -68,19 +69,19 @@ A chapter is "done" when it is written, passes §5, and its README row is linked
 | 45 | `45-job-scheduler.md` | Durable timers, leasing, at-least-once execution, fairness | done |
 | 46 | `46-collaborative-editing.md` | OT vs CRDT, presence, persistence, offline | done |
 | 47 | `47-ticketing-flash-sales.md` | Seat holds, contention, queues/waiting rooms, oversell | done |
-| 48 | `48-metrics-monitoring.md` | TSDB ingest, compression, downsampling, cardinality, alerting | pending |
+| 48 | `48-metrics-monitoring.md` | TSDB ingest, compression, downsampling, cardinality, alerting | done |
 
 ### Appendices (`appendices/`)
 
 | # | File | Contents | Status |
 |---|---|---|---|
-| A | `A-interview-questions.md` | Questions by topic, each with a **Follow-up:** line | pending |
-| B | `B-coding-challenges.md` | Building blocks implemented (LRU, rate limiter, ring, bloom…) with solutions | pending |
-| C | `C-projects.md` | Project specs, easy → expert, no solutions | pending |
-| D | `D-roadmap.md` | Phases, checkpoints, interview sprint | pending |
-| E | `E-best-practices.md` | Design-review checklist by category | pending |
-| F | `F-cheatsheet.md` | Latency/capacity numbers, trade-off tables, trap table | pending |
-| G | `G-glossary.md` | Terms, alphabetical, chapter cross-references | pending |
+| A | `A-interview-questions.md` | 200 questions by topic and level (`**Qn.** *Level* —`), each ending with a **Follow-up:** line | done |
+| B | `B-coding-challenges.md` | 34 drills and building blocks (estimation, LRU, rate limiters, ring, Bloom filter…), each with **Why:** and **Common wrong answer:** | done |
+| C | `C-projects.md` | 16 project specs, easy → expert, no solutions | done |
+| D | `D-roadmap.md` | Seven phases with checkpoints, a four-week interview sprint, traps | done |
+| E | `E-best-practices.md` | 229 design-review items in 22 categories | done |
+| F | `F-cheatsheet.md` | Latency/capacity numbers, trade-off tables quoted from chapters, trap table | done |
+| G | `G-glossary.md` | 231 terms, alphabetical, letter navigation, chapter cross-references | done |
 
 ---
 
@@ -220,7 +221,10 @@ console.log(`${i} blocks`);
 ```
 
 Then `for f in out/*.mjs; do node "$f"; done`. Blocks marked as requiring a database or broker
-(the outbox relay in Ch 23, for instance) define functions without running them. Also check that
+(the outbox relay in Ch 23, for instance) define functions without running them. Two blocks are
+expected to fail when run on their own, and both are correct as written. Ch 7's
+`graceful-shutdown.mjs` is an HTTP server that never exits, so run it with a timeout. Ch 25 Q12
+calls §25.2's `mapReduce`, as the question says, so prepend that block to check the answer. Also check that
 every `§N.M` cross-reference points at the section it names — section numbers shift when a
 chapter has one more or fewer concept sections, and the real-world example is always the section
 after Common Mistakes.
@@ -230,16 +234,25 @@ Whole-book checks:
 - Every internal link resolves, including each file's `**Next:**` footer. The chain runs
   ch01 → … → ch48 → Appendix A → … → Appendix G (G has no footer; it ends the book).
 - Cross-references (`→ Ch 14`, `Chapter 20`) name a chapter that exists and covers that topic.
-- When finished: no `*(pending)*` rows remain in the README, and the status block is removed.
+- No `*(pending)*` rows remain in the README, and every row links to a real file.
+- The counts each appendix declares (200 questions, 34 challenges, 16 projects, 229 checklist
+  items, 231 terms) match reality. Appendix B is the only appendix with runnable JS; run it like a chapter.
 
 ---
 
-## 6. Adding a Chapter
+## 6. Adding Material
+
+Chapters 1–48 form a deliberate progression, so new material usually belongs in an appendix: a
+new building block in B, a new trade-off table in F (quoted from the owning chapter, not restated),
+a new term in G in alphabetical order. A new case study goes at the end as Chapter 49, never in
+the middle. **Do not renumber chapters.**
+
+To add a chapter:
 
 1. Copy [`../_template/chapters/00-chapter-template.md`](../_template/chapters/00-chapter-template.md)
    to `chapters/NN-slug.md`, using the number and slug from §1.
 2. Write to the contract in §2 and the conventions in §3. For a case study, use the section order
    in §2 "Case-study chapters".
 3. Run §5. Run the code.
-4. Link the README row, mark it done in §1, and make sure the previous chapter's `**Next:**`
-   footer points at the new file.
+4. Link the README row, add it to §1, and update the footers: the previous last chapter now points
+   at the new file, and the new file points at Appendix A.

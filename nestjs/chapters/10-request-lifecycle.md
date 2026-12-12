@@ -14,7 +14,7 @@
 
 This is the chapter every other chapter in Part III points at. Learn this list and most NestJS ordering questions answer themselves.
 
-```
+```text
 1.  Incoming request
 2.  Middleware              global (app.use) → module-bound (configure), in binding order
 3.  Guards                  global → controller → route
@@ -308,7 +308,7 @@ export class AppModule {}
 
 Requesting `GET /tasks/7` prints the pipeline in order:
 
-```
+```text
   [guard:global] checking findOne
   [guard:controller] checking findOne
   [guard:route] checking findOne
@@ -324,7 +324,7 @@ Requesting `GET /tasks/7` prints the pipeline in order:
 
 Requesting `GET /tasks/0` shows the error path — note that the post-halves report an error rather than being skipped, precisely because `tap` was given both handlers:
 
-```
+```text
   [guard:global] checking findOne
   [guard:controller] checking findOne
   [guard:route] checking findOne

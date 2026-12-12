@@ -63,7 +63,7 @@ const seg = new Intl.Segmenter('en', { granularity: 'grapheme' });
 [...seg.segment('👨‍👩‍👧')].length;   // 1
 ```
 
-> ⚠️ Never use `.length` to validate user-visible text length. Use `Intl.Segmenter`.
+> ⚠️ **Gotcha** — Never use `.length` to validate user-visible text length. Use `Intl.Segmenter`.
 
 ---
 

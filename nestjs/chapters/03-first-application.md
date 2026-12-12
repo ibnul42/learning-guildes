@@ -41,7 +41,7 @@ The scripts you will actually use:
 
 ## 3.2 What Every File Does
 
-```
+```text
 task-api/
 ├── src/
 │   ├── main.ts                    entry point — creates and starts the app

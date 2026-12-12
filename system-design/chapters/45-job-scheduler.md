@@ -506,17 +506,29 @@ console.log(offs.join(' '), jitteredRunAt(top, 'job-1', 300_000) === jitteredRun
 ```
 A random offset per run would also spread the load, but a stable one keeps each job's cadence regular — users see "every hour at about :04", not a different time each hour.</details>
 
-**21.** Code — Write `backoffMs(attempt, { baseMs, capMs })` with exponential growth, a cap, and "full jitter", taking an injectable `random` for testing.
+**21.** Code — Write `onRecovery({ nextRunMs, periodMs, nowMs, policy })` for a recurring job after an outage: return the scheduled times to fire now and the next future occurrence, for §45.5's three misfire policies (`'fire-all'`, `'fire-once'`, `'skip'`).
 <details><summary>Answer</summary>
 
 ```js
-function backoffMs(attempt, { baseMs = 1_000, capMs = 300_000, random = Math.random } = {}) {
-  const ceiling = Math.min(capMs, baseMs * 2 ** attempt);   // grows 1 s, 2 s, 4 s … up to the cap
-  return Math.floor(random() * ceiling);                    // full jitter spreads retries of a shared failure
+function onRecovery({ nextRunMs, periodMs, nowMs, policy }) {
+  if (nextRunMs > nowMs) return { fire: [], nextRunMs };                    // nothing was missed
+  const missed = Math.floor((nowMs - nextRunMs) / periodMs) + 1;            // occurrences in [nextRunMs, nowMs]
+  const following = nextRunMs + missed * periodMs;                          // first occurrence still in the future
+  const all = Array.from({ length: missed }, (_, i) => nextRunMs + i * periodMs);
+  if (policy === 'fire-all') return { fire: all, nextRunMs: following };    // each run carries its own period
+  if (policy === 'fire-once') return { fire: [all.at(-1)], nextRunMs: following }; // one catch-up, newest period
+  return { fire: [], nextRunMs: following };                                // 'skip': wait for the next on-time run
 }
-console.log([0, 3, 10].map(a => backoffMs(a, { random: () => 0.5 })).join(' ')); // 500 4000 150000
+const outage = { nextRunMs: 60_000, periodMs: 60_000, nowMs: 245_000 };     // down from t = 60 s to t = 245 s
+for (const policy of ['fire-all', 'fire-once', 'skip']) {
+  const r = onRecovery({ ...outage, policy });
+  console.log(policy.padEnd(9), JSON.stringify(r.fire), r.nextRunMs);
+}
+// fire-all  [60000,120000,180000,240000] 300000
+// fire-once [240000] 300000
+// skip      [] 300000
 ```
-</details>
+All three policies agree on the next occurrence; they differ only in what fires now. The next run is computed from the schedule, never from `nowMs + periodMs`. Computing it from the recovery time would permanently shift an "every minute at :00" job to ":05 past" after the outage.</details>
 
 **22.** Code — Write the SQL that returns expired running jobs in shard 3 to `scheduled`, incrementing `attempts`, and dead-letters those that reached `max_attempts`.
 <details><summary>Answer</summary>

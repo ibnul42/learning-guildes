@@ -260,7 +260,7 @@ constructor(
 
 `forwardRef` works, and reaching for it should still prompt a design question. A cycle means two modules each know something about the other, which usually indicates a third concept that belongs in its own module — or logic sitting on the wrong side of a boundary. The common fix is to extract the shared piece:
 
-```
+```text
 UsersModule ─┐
              ├─► MembershipModule   (owns the relationship both cared about)
 TasksModule ─┘

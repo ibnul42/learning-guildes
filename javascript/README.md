@@ -1,6 +1,5 @@
 # JavaScript: From Fundamentals to Expert
 
-
 **A practical, interview-ready guide to modern JavaScript (ES2025+)**
 
 ---

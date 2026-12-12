@@ -13,7 +13,7 @@
 
 JavaScript has **one thread** and **one call stack**. It cannot do two things at once. Concurrency comes from the runtime, not the language.
 
-```
+```text
 ┌─────────────┐
 │  Call Stack │  ← synchronous code runs here, one frame at a time
 └──────┬──────┘
@@ -158,7 +158,7 @@ worker.onmessage = (e) => render(e.data);
 
 Node's loop has ordered **phases** per iteration:
 
-```
+```text
 timers → pending callbacks → idle/prepare → poll → check → close callbacks
   ▲          (setTimeout)                  (I/O)   (setImmediate)
 ```

@@ -114,7 +114,7 @@ export class TaskSaga {
 
 The version of CQRS worth the cost is separating read *storage*, not just read code. Writes go to a normalised model; reads come from a shape built for the query:
 
-```
+```text
 Command → write model (normalised, constrained)
               ↓ event
           read model (denormalised, indexed for one query)

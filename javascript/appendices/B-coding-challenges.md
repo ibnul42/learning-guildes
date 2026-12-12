@@ -2922,6 +2922,7 @@ opens — the single most common version of this bug.
 ## 10. Output Prediction
 
 ### 112. Coercion  `medium`
+
 ```js
 console.log([] + {});
 console.log({} + []);
@@ -2941,6 +2942,7 @@ whole abstract equality table. This is the case for `===` everywhere.
 </details>
 
 ### 113. Loop closures  `easy`
+
 ```js
 for (var i = 0; i < 3; i++) setTimeout(() => console.log('var', i), 0);
 for (let j = 0; j < 3; j++) setTimeout(() => console.log('let', j), 0);
@@ -2955,6 +2957,7 @@ the loop has finished. `let` in a `for` head creates a fresh binding per iterati
 </details>
 
 ### 114. Event loop ordering  `medium`
+
 ```js
 console.log('1');
 setTimeout(() => console.log('2'), 0);
@@ -2973,6 +2976,7 @@ otherwise `2` first.
 </details>
 
 ### 115. Promise chain ordering  `hard`
+
 ```js
 Promise.resolve(1)
   .then(v => { console.log('a', v); return 2; })
@@ -2997,6 +3001,7 @@ it's a favourite senior interview question.
 </details>
 
 ### 116. Hoisting and the TDZ  `medium`
+
 ```js
 console.log(typeof a, typeof b, typeof c);
 var a = 1;
@@ -3016,6 +3021,7 @@ place `typeof` can throw.
 </details>
 
 ### 117. `this` in four contexts  `medium`
+
 ```js
 const obj = {
   name: 'obj',
@@ -3037,6 +3043,7 @@ callback breaks it.
 </details>
 
 ### 118. Array holes  `medium`
+
 ```js
 const a = [1, , 3];
 console.log(a.length, a[1]);
@@ -3056,6 +3063,7 @@ console.log(Array(3).fill(0), Array(3).map(() => 0));
 </details>
 
 ### 119. Object key coercion and ordering  `medium`
+
 ```js
 const o = {};
 o[1] = 'a';
@@ -3078,6 +3086,7 @@ keys.
 </details>
 
 ### 120. `async` throw timing  `hard`
+
 ```js
 async function f() { throw new Error('boom'); }
 function g() { throw new Error('bang'); }
@@ -3097,6 +3106,7 @@ call to an async function should be flagged in review.
 </details>
 
 ### 121. Getter side effects and spread  `hard`
+
 ```js
 let reads = 0;
 const source = {

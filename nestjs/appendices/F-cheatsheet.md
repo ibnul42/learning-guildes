@@ -98,7 +98,7 @@ nest g res tasks --flat        # no extra directory
 
 ## The Request Pipeline
 
-```
+```text
 1.  Incoming request
 2.  Middleware            global (app.use) → module-bound (configure)
 3.  Guards                global → controller → route
@@ -189,7 +189,7 @@ import { APP_GUARD, APP_PIPE, APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
 
 **Order:**
 
-```
+```text
 Init:       onModuleInit → onApplicationBootstrap → (listen)
 Terminate:  onModuleDestroy → beforeApplicationShutdown → onApplicationShutdown
 ```

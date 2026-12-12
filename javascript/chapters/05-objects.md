@@ -132,7 +132,7 @@ JSON.parse(JSON.stringify(source));
 | `structuredClone` | deep | ✅ | ❌ throws | ✅ |
 | `JSON.parse(JSON.stringify())` | deep | ❌ Date→string, Map→`{}` | ❌ dropped | ❌ throws |
 
-> ⚠️ `structuredClone` throws on functions, DOM nodes, and symbols. For objects containing those, write a custom clone.
+> ⚠️ **Gotcha** — `structuredClone` throws on functions, DOM nodes, and symbols. For objects containing those, write a custom clone.
 
 **Spread copies own *enumerable* properties only** — getters are invoked and flattened to values, and the prototype is not copied. Use `Object.create(Object.getPrototypeOf(o), Object.getOwnPropertyDescriptors(o))` for a faithful shallow copy.
 

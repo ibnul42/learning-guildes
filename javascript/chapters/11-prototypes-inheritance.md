@@ -29,7 +29,7 @@ Object.hasOwn(dog, 'eats');              // false — inherited, not own
 
 The full chain for a plain object:
 
-```
+```text
 {}  →  Object.prototype  →  null
 []  →  Array.prototype  →  Object.prototype  →  null
 fn  →  Function.prototype  →  Object.prototype  →  null
@@ -50,7 +50,7 @@ child.x;                  // 1 — the inherited one is visible again
 
 This is **shadowing**. Reads walk up; writes always land on the object itself.
 
-> ⚠️ One exception: if the prototype has a **setter** for that key, the setter runs instead of creating an own property.
+> ⚠️ **Gotcha** — One exception: if the prototype has a **setter** for that key, the setter runs instead of creating an own property.
 
 ---
 
@@ -114,7 +114,7 @@ d instanceof Animal;       // true
 
 All four steps are required. Chapter 12 shows how `class` collapses this into `extends` and `super`.
 
-> ⚠️ Never write `Dog.prototype = Animal.prototype` — they'd be the *same object*, so adding a method to `Dog` would add it to `Animal` too.
+> ⚠️ **Gotcha** — Never write `Dog.prototype = Animal.prototype` — they'd be the *same object*, so adding a method to `Dog` would add it to `Animal` too.
 
 ---
 

@@ -65,7 +65,7 @@ Two rules worth memorising:
 1. **Returning** in `.then` passes a value along; **throwing** switches to the rejection path.
 2. A `.catch` that returns normally puts the chain back on the success path.
 
-> ⚠️ Forgetting `return` inside `.then` is the most common promise bug — the chain continues with `undefined` without waiting.
+> ⚠️ **Gotcha** — Forgetting `return` inside `.then` is the most common promise bug — the chain continues with `undefined` without waiting.
 
 ---
 
@@ -153,7 +153,7 @@ const ok = results.flatMap(r => r.status === 'fulfilled' ? [r.value] : []);
 const fastest = await Promise.any([mirror1(), mirror2(), mirror3()]);
 ```
 
-> ⚠️ `Promise.all` rejecting does **not** cancel the other promises. They keep running, and their rejections may become unhandled. Use `AbortController` for real cancellation.
+> ⚠️ **Gotcha** — `Promise.all` rejecting does **not** cancel the other promises. They keep running, and their rejections may become unhandled. Use `AbortController` for real cancellation.
 
 ### Bounded concurrency
 

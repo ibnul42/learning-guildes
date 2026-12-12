@@ -54,7 +54,7 @@ create(@Body(CreateTaskSchema) dto: z.infer<typeof CreateTaskSchema>) {}
 
 **4. Rspack replaces Webpack, oxlint replaces ESLint.** Both are drop-in-ish replacements aimed at build and lint speed, and both matter mainly to your tooling configuration rather than your application code.
 
-> ⚠️ **Do not build on prereleases.** `next`-tagged packages are for testing the migration, not for production. Everything in Chapters 1–35 targets v11 deliberately, and the sensible plan is to prepare now and adopt after the stable release has had a few patch versions.
+> ⚠️ **Gotcha** — Do not build on prereleases. `next`-tagged packages are for testing the migration, not for production. Everything in Chapters 1–35 targets v11 deliberately, and the sensible plan is to prepare now and adopt after the stable release has had a few patch versions.
 
 ---
 

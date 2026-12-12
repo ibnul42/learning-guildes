@@ -95,7 +95,7 @@ The TDZ is the region between entering a scope and the line where a `let`/`const
 }
 ```
 
-> ⚠️ `typeof` is *safe* for undeclared variables (`typeof undeclared` → `'undefined'`) but **throws** inside a TDZ. This asymmetry catches people out.
+> ⚠️ **Gotcha** — `typeof` is *safe* for undeclared variables (`typeof undeclared` → `'undefined'`) but **throws** inside a TDZ. This asymmetry catches people out.
 
 TDZ is temporal, not spatial — it's about *time of execution*, not position in the file:
 

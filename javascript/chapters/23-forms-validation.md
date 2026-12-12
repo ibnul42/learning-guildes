@@ -33,7 +33,7 @@ numberInput.valueAsNumber;        // number or NaN — better than Number(el.val
 dateInput.valueAsDate;            // Date or null
 ```
 
-> ⚠️ `input.value` is **always a string**, even for `type="number"`. Use `valueAsNumber`.
+> ⚠️ **Gotcha** — `input.value` is **always a string**, even for `type="number"`. Use `valueAsNumber`.
 
 ---
 

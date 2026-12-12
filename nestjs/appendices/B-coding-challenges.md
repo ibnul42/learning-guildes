@@ -1796,6 +1796,7 @@ expect(notifications.sent).toHaveLength(0);
 ## 11. Output Prediction and Debugging
 
 ### 105. What is logged?  `easy`
+
 ```ts
 @Injectable() class A { constructor() { console.log('A built'); } }
 // A is in providers; nothing injects it. App starts; no requests are sent.
@@ -1808,6 +1809,7 @@ expect(notifications.sent).toHaveLength(0);
 </details>
 
 ### 106. How many instances?  `easy`
+
 ```ts
 @Injectable({ scope: Scope.TRANSIENT }) class L {}
 @Injectable() class A { constructor(private l: L) {} }
@@ -1821,6 +1823,7 @@ Two `L` instances; `A` and `B` remain singletons.
 </details>
 
 ### 107. What does this return?  `medium`
+
 ```ts
 const cached = await this.cache.get<number>('hits');   // stored value is 0
 if (cached) return cached;
@@ -1834,6 +1837,7 @@ return this.compute();
 </details>
 
 ### 108. Which handler runs?  `easy`
+
 ```ts
 @Controller('users')
 export class UsersController {
@@ -1849,6 +1853,7 @@ export class UsersController {
 </details>
 
 ### 109. What persists?  `medium`
+
 ```ts
 await this.dataSource.transaction(async (manager) => {
   await manager.save(Order, order);
@@ -1864,6 +1869,7 @@ The audit row persists; the order does not.
 </details>
 
 ### 110. What is the status?  `medium`
+
 ```ts
 // RolesGuard is registered BEFORE JwtAuthGuard
 canActivate(ctx) {
@@ -1879,6 +1885,7 @@ canActivate(ctx) {
 </details>
 
 ### 111. What does the client receive?  `easy`
+
 ```ts
 use(req: Request, res: Response, next: NextFunction) {
   console.log('middleware ran');
@@ -1892,6 +1899,7 @@ Nothing — the log prints and the request hangs until the client times out.
 </details>
 
 ### 112. Why is the dashboard green during an outage?  `medium`
+
 ```ts
 return next.handle().pipe(tap(() => this.metrics.record(Date.now() - start)));
 ```

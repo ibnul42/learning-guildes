@@ -75,7 +75,7 @@ el.insertAdjacentHTML('beforeend', '<span>hi</span>');
 | `innerHTML` | yes | **dangerous** | no | slow |
 | `innerText` | no | safe | yes (triggers reflow) | slowest |
 
-> ⚠️ **Never** put user input into `innerHTML`. `el.innerHTML = userComment` is a textbook XSS hole (Chapter 31). Use `textContent`, or sanitize with `DOMPurify`, or use `setHTML()` where supported.
+> ⚠️ **Gotcha** — **Never** put user input into `innerHTML`. `el.innerHTML = userComment` is a textbook XSS hole (Chapter 31). Use `textContent`, or sanitize with `DOMPurify`, or use `setHTML()` where supported.
 
 ---
 

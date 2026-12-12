@@ -21,7 +21,7 @@ const res = await fetch('/api/users', {
 });
 ```
 
-> ⚠️ **The single biggest fetch gotcha:** `fetch` does **not** reject on HTTP error status. A 404 or 500 resolves normally. It rejects only on network failure, CORS blocks, or abort.
+> ⚠️ **Gotcha** — `fetch` does **not** reject on HTTP error status. A 404 or 500 resolves normally. It rejects only on network failure, CORS blocks, or abort.
 
 ```js
 // ❌ Wrong — silently proceeds on a 500
@@ -112,7 +112,7 @@ function safeJsonParse(text, fallback = null) {
 }
 ```
 
-> ⚠️ Never `eval()` JSON, and never trust `JSON.parse` output's shape — validate it (Zod, Valibot, or a hand-written normalizer) before use. Also guard `__proto__` keys when merging parsed data (Chapter 31).
+> ⚠️ **Gotcha** — Never `eval()` JSON, and never trust `JSON.parse` output's shape — validate it (Zod, Valibot, or a hand-written normalizer) before use. Also guard `__proto__` keys when merging parsed data (Chapter 31).
 
 ---
 
