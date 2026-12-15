@@ -1,5 +1,7 @@
 # Chapter 16 — Configuration and Environments
 
+*Reading time: ~30 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Load and validate configuration so a misconfigured deploy fails at boot

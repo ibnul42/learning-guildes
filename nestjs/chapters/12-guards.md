@@ -1,5 +1,7 @@
 # Chapter 12 — Guards
 
+*Reading time: ~30 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Implement `CanActivate` and choose between returning `false` and throwing

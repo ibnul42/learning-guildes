@@ -1,5 +1,7 @@
 # Chapter 9 — Closures
 
+*Reading time: ~15 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Define a closure precisely and identify one in any code sample

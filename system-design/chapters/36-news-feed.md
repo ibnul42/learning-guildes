@@ -1,5 +1,7 @@
 # Chapter 36 — Design a News Feed
 
+*Reading time: ~25 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Scope a social news feed and quantify posting, fan-out, and feed-read load

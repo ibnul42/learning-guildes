@@ -1,5 +1,7 @@
 # Chapter 4 — Functions
 
+*Reading time: ~15 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Distinguish declarations, expressions, arrows, and methods — and their hoisting/`this` behaviour

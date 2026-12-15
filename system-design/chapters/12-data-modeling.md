@@ -1,5 +1,7 @@
 # Chapter 12 — Data Modeling for Access Patterns
 
+*Reading time: ~30 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Decide when to normalise and when to denormalise, and what each costs on reads and writes

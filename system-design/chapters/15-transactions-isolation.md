@@ -1,5 +1,7 @@
 # Chapter 15 — Transactions and Isolation
 
+*Reading time: ~35 min, plus 24 questions*
+
 ## Learning Objectives
 
 - State precisely what each ACID property guarantees, and what "consistency" in ACID does not mean

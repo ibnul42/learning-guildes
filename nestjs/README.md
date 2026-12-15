@@ -42,76 +42,78 @@ Type the code out. Reading a decorator and knowing what metadata it emits are di
 
 ## Table of Contents
 
+Times are for reading the chapter, code included. Questions, exercises, and mini projects are extra.
+
 ### Part I — Foundations
 
-| # | Chapter | Core Idea |
-|---|---------|-----------|
-| 1 | [What NestJS Is and Why It Exists](chapters/01-what-nestjs-is.md) | The problem Express leaves you with |
-| 2 | [TypeScript and Decorators for NestJS](chapters/02-typescript-decorators.md) | Metadata is the whole trick |
-| 3 | [Your First Application](chapters/03-first-application.md) | CLI, bootstrap, project anatomy |
-| 4 | [Modules](chapters/04-modules.md) | The unit of encapsulation |
-| 5 | [Controllers and Routing](chapters/05-controllers-routing.md) | Turning HTTP into method calls |
-| 6 | [Providers and Services](chapters/06-providers-services.md) | Where the business logic goes |
+| # | Chapter | Core Idea | Time |
+|---|---------|-----------|------|
+| 1 | [What NestJS Is and Why It Exists](chapters/01-what-nestjs-is.md) | The problem Express leaves you with | ~20 min |
+| 2 | [TypeScript and Decorators for NestJS](chapters/02-typescript-decorators.md) | Metadata is the whole trick | ~30 min |
+| 3 | [Your First Application](chapters/03-first-application.md) | CLI, bootstrap, project anatomy | ~30 min |
+| 4 | [Modules](chapters/04-modules.md) | The unit of encapsulation | ~30 min |
+| 5 | [Controllers and Routing](chapters/05-controllers-routing.md) | Turning HTTP into method calls | ~25 min |
+| 6 | [Providers and Services](chapters/06-providers-services.md) | Where the business logic goes | ~25 min |
 
 ### Part II — Dependency Injection
 
-| # | Chapter | Core Idea |
-|---|---------|-----------|
-| 7 | [Dependency Injection Deep Dive](chapters/07-dependency-injection.md) | The IoC container, resolved step by step |
-| 8 | [Custom Providers](chapters/08-custom-providers.md) | `useClass`, `useValue`, `useFactory`, tokens |
-| 9 | [Provider Scopes and Lifecycle](chapters/09-scopes-lifecycle.md) | Singleton, request, transient, and hooks |
+| # | Chapter | Core Idea | Time |
+|---|---------|-----------|------|
+| 7 | [Dependency Injection Deep Dive](chapters/07-dependency-injection.md) | The IoC container, resolved step by step | ~25 min |
+| 8 | [Custom Providers](chapters/08-custom-providers.md) | `useClass`, `useValue`, `useFactory`, tokens | ~30 min |
+| 9 | [Provider Scopes and Lifecycle](chapters/09-scopes-lifecycle.md) | Singleton, request, transient, and hooks | ~25 min |
 
 ### Part III — The Request Pipeline
 
-| # | Chapter | Core Idea |
-|---|---------|-----------|
-| 10 | [The Request Lifecycle](chapters/10-request-lifecycle.md) | The exact order everything runs in |
-| 11 | [Middleware](chapters/11-middleware.md) | The Express layer underneath |
-| 12 | [Guards](chapters/12-guards.md) | Can this request proceed? |
-| 13 | [Interceptors](chapters/13-interceptors.md) | Wrapping the handler, both directions |
-| 14 | [Pipes and Validation](chapters/14-pipes-validation.md) | DTOs, `class-validator`, transformation |
-| 15 | [Exception Filters](chapters/15-exception-filters.md) | Turning throws into responses |
+| # | Chapter | Core Idea | Time |
+|---|---------|-----------|------|
+| 10 | [The Request Lifecycle](chapters/10-request-lifecycle.md) | The exact order everything runs in | ~25 min |
+| 11 | [Middleware](chapters/11-middleware.md) | The Express layer underneath | ~20 min |
+| 12 | [Guards](chapters/12-guards.md) | Can this request proceed? | ~30 min |
+| 13 | [Interceptors](chapters/13-interceptors.md) | Wrapping the handler, both directions | ~30 min |
+| 14 | [Pipes and Validation](chapters/14-pipes-validation.md) | DTOs, `class-validator`, transformation | ~30 min |
+| 15 | [Exception Filters](chapters/15-exception-filters.md) | Turning throws into responses | ~30 min |
 
 ### Part IV — Data
 
-| # | Chapter | Core Idea |
-|---|---------|-----------|
-| 16 | [Configuration and Environments](chapters/16-configuration.md) | `@nestjs/config`, schema validation |
-| 17 | [Databases with TypeORM](chapters/17-typeorm.md) | Entities, repositories, relations |
-| 18 | [Migrations, Transactions, and Queries](chapters/18-migrations-transactions.md) | Production data work |
-| 19 | [Prisma, and Choosing an ORM](chapters/19-prisma-choosing-orm.md) | The honest comparison |
-| 20 | [Caching](chapters/20-caching.md) | Cache manager, Redis, invalidation |
+| # | Chapter | Core Idea | Time |
+|---|---------|-----------|------|
+| 16 | [Configuration and Environments](chapters/16-configuration.md) | `@nestjs/config`, schema validation | ~30 min |
+| 17 | [Databases with TypeORM](chapters/17-typeorm.md) | Entities, repositories, relations | ~30 min |
+| 18 | [Migrations, Transactions, and Queries](chapters/18-migrations-transactions.md) | Production data work | ~30 min |
+| 19 | [Prisma, and Choosing an ORM](chapters/19-prisma-choosing-orm.md) | The honest comparison | ~25 min |
+| 20 | [Caching](chapters/20-caching.md) | Cache manager, Redis, invalidation | ~30 min |
 
 ### Part V — Authentication and Security
 
-| # | Chapter | Core Idea |
-|---|---------|-----------|
-| 21 | [Authentication](chapters/21-authentication.md) | Passport, JWT, refresh rotation |
-| 22 | [Authorization](chapters/22-authorization.md) | RBAC, ABAC, CASL |
-| 23 | [Securing a NestJS API](chapters/23-security.md) | Helmet, CORS, rate limits, secrets |
+| # | Chapter | Core Idea | Time |
+|---|---------|-----------|------|
+| 21 | [Authentication](chapters/21-authentication.md) | Passport, JWT, refresh rotation | ~30 min |
+| 22 | [Authorization](chapters/22-authorization.md) | RBAC, ABAC, CASL | ~30 min |
+| 23 | [Securing a NestJS API](chapters/23-security.md) | Helmet, CORS, rate limits, secrets | ~25 min |
 
 ### Part VI — Beyond REST
 
-| # | Chapter | Core Idea |
-|---|---------|-----------|
-| 24 | [GraphQL](chapters/24-graphql.md) | Code-first, resolvers, N+1 |
-| 25 | [WebSockets and Gateways](chapters/25-websockets.md) | Real-time, rooms, auth |
-| 26 | [Microservices and Transports](chapters/26-microservices.md) | Patterns, TCP, Redis, gRPC, Kafka |
-| 27 | [Queues and Background Jobs](chapters/27-queues-jobs.md) | BullMQ, retries, idempotency |
-| 28 | [CQRS and Event-Driven Design](chapters/28-cqrs-events.md) | Commands, queries, sagas |
+| # | Chapter | Core Idea | Time |
+|---|---------|-----------|------|
+| 24 | [GraphQL](chapters/24-graphql.md) | Code-first, resolvers, N+1 | ~30 min |
+| 25 | [WebSockets and Gateways](chapters/25-websockets.md) | Real-time, rooms, auth | ~30 min |
+| 26 | [Microservices and Transports](chapters/26-microservices.md) | Patterns, TCP, Redis, gRPC, Kafka | ~25 min |
+| 27 | [Queues and Background Jobs](chapters/27-queues-jobs.md) | BullMQ, retries, idempotency | ~30 min |
+| 28 | [CQRS and Event-Driven Design](chapters/28-cqrs-events.md) | Commands, queries, sagas | ~30 min |
 
 ### Part VII — Quality and Production
 
-| # | Chapter | Core Idea |
-|---|---------|-----------|
-| 29 | [Unit Testing](chapters/29-unit-testing.md) | `Test.createTestingModule`, doubles |
-| 30 | [Integration and E2E Testing](chapters/30-e2e-testing.md) | Supertest, real databases |
-| 31 | [File Uploads and Streaming](chapters/31-file-uploads-streaming.md) | Multipart, streams, `StreamableFile` |
-| 32 | [Task Scheduling](chapters/32-task-scheduling.md) | Cron, intervals, and the multi-instance trap |
-| 33 | [Logging and Observability](chapters/33-logging-observability.md) | Structured logs, tracing, health checks |
-| 34 | [Performance and Scaling](chapters/34-performance-scaling.md) | Fastify, clustering, measuring |
-| 35 | [Architecture Patterns](chapters/35-architecture-patterns.md) | Layered, hexagonal, monorepo, DDD |
-| 36 | [NestJS 11 → 12 and the Ecosystem](chapters/36-nestjs-11-to-12.md) | Version reference and migration |
+| # | Chapter | Core Idea | Time |
+|---|---------|-----------|------|
+| 29 | [Unit Testing](chapters/29-unit-testing.md) | `Test.createTestingModule`, doubles | ~25 min |
+| 30 | [Integration and E2E Testing](chapters/30-e2e-testing.md) | Supertest, real databases | ~25 min |
+| 31 | [File Uploads and Streaming](chapters/31-file-uploads-streaming.md) | Multipart, streams, `StreamableFile` | ~30 min |
+| 32 | [Task Scheduling](chapters/32-task-scheduling.md) | Cron, intervals, and the multi-instance trap | ~30 min |
+| 33 | [Logging and Observability](chapters/33-logging-observability.md) | Structured logs, tracing, health checks | ~30 min |
+| 34 | [Performance and Scaling](chapters/34-performance-scaling.md) | Fastify, clustering, measuring | ~25 min |
+| 35 | [Architecture Patterns](chapters/35-architecture-patterns.md) | Layered, hexagonal, monorepo, DDD | ~30 min |
+| 36 | [NestJS 11 → 12 and the Ecosystem](chapters/36-nestjs-11-to-12.md) | Version reference and migration | ~30 min |
 
 ### Appendices
 

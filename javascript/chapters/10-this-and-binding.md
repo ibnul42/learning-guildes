@@ -1,5 +1,7 @@
 # Chapter 10 — `this` and Binding
 
+*Reading time: ~15 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Apply the five rules that determine `this` at every call site

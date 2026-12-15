@@ -1,5 +1,7 @@
 # Chapter 30 — Design Patterns
 
+*Reading time: ~35 min, plus 26 questions*
+
 ## Learning Objectives
 
 - Recognise the creational, structural, and behavioural patterns in idiomatic JavaScript

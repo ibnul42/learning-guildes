@@ -1,5 +1,7 @@
 # Chapter 31 — Deployment and Change Management
 
+*Reading time: ~25 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Treat every change — code, configuration, flags, schema, infrastructure — as the most likely cause of the next outage

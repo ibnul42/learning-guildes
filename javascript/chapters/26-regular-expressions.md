@@ -1,5 +1,7 @@
 # Chapter 26 — Regular Expressions
 
+*Reading time: ~20 min, plus 28 questions*
+
 ## Learning Objectives
 
 - Read and write patterns using groups, quantifiers, anchors, and lookaround

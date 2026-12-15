@@ -1,5 +1,7 @@
 # Chapter 13 — Destructuring, Spread, Rest, and Modern Operators
 
+*Reading time: ~15 min, plus 26 questions*
+
 ## Learning Objectives
 
 - Destructure objects, arrays, and nested structures with defaults and renaming

@@ -1,5 +1,7 @@
 # Chapter 35 — Design a URL Shortener
 
+*Reading time: ~25 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Scope a URL shortener and derive the numbers that shape it: write rate, redirect rate, and key-space size

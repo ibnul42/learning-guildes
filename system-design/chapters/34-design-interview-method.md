@@ -1,5 +1,7 @@
 # Chapter 34 — The Design Interview Method
 
+*Reading time: ~25 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Explain what a system design interview evaluates and how expectations differ by level

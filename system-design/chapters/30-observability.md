@@ -1,5 +1,7 @@
 # Chapter 30 — Observability
 
+*Reading time: ~30 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Explain what metrics, logs, traces, and profiles each answer, and use them together in an investigation

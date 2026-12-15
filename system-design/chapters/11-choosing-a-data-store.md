@@ -1,5 +1,7 @@
 # Chapter 11 — Choosing a Data Store
 
+*Reading time: ~30 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Derive data-store requirements from access patterns, consistency needs, and scale before naming a product

@@ -1,5 +1,7 @@
 # Chapter 8 — API Design
 
+*Reading time: ~30 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Choose between REST, gRPC, GraphQL, and asynchronous APIs for a given consumer and workload

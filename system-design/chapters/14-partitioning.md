@@ -1,5 +1,7 @@
 # Chapter 14 — Partitioning
 
+*Reading time: ~35 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Choose between range and hash partitioning from a workload's query shapes and key distribution

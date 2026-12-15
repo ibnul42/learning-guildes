@@ -1,5 +1,7 @@
 # Chapter 39 — Design a Distributed Key-Value Store
 
+*Reading time: ~30 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Scope a highly available, partition-tolerant key-value store and size a cluster for it

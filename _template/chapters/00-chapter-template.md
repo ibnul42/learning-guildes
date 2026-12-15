@@ -1,5 +1,9 @@
 # Chapter N — <Title>
 
+*Reading time: ~<N> min, plus <N> questions*
+
+<!-- Generated. Run the reading-time script in ../../CLAUDE.md once the chapter is written. -->
+
 <!--
   Copy this file to NN-slug.md and delete every HTML comment as you go.
   The section order below is the contract. See ../../CLAUDE.md.

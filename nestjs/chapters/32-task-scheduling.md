@@ -1,5 +1,7 @@
 # Chapter 32 — Task Scheduling
 
+*Reading time: ~30 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Schedule work with `@Cron`, `@Interval`, and `@Timeout`

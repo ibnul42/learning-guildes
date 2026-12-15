@@ -1,5 +1,7 @@
 # Chapter 24 — Message Queues and Event Logs
 
+*Reading time: ~35 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Explain what asynchronous messaging buys — decoupling in time, load levelling, fan-out — and what it costs

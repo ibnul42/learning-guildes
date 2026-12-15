@@ -1,5 +1,7 @@
 # Chapter 9 — Real-Time Delivery
 
+*Reading time: ~30 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Choose between short polling, long polling, Server-Sent Events, and WebSockets for a use case

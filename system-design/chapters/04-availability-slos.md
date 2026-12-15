@@ -1,5 +1,7 @@
 # Chapter 4 — Availability, SLOs, and Failure Math
 
+*Reading time: ~35 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Convert an availability target into a concrete downtime allowance and say what it rules out

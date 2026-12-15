@@ -1,5 +1,7 @@
 # Chapter 23 — Forms and Validation
 
+*Reading time: ~20 min, plus 20 questions*
+
 ## Learning Objectives
 
 - Read and write form values reliably

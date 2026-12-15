@@ -1,5 +1,7 @@
 # Chapter 18 — Migrations, Transactions, and Queries
 
+*Reading time: ~30 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Generate, run, and revert migrations, and explain why `synchronize` is not an alternative

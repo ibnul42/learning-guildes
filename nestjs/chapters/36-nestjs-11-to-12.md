@@ -1,5 +1,7 @@
 # Chapter 36 — NestJS 11 → 12 and the Ecosystem
 
+*Reading time: ~30 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Recall what changed in NestJS 11 and what it broke

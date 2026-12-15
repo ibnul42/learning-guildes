@@ -51,88 +51,90 @@ around it.
 
 ## Table of Contents
 
+Times are for reading the chapter, code included. Questions, exercises, and mini projects are extra.
+
 ### Part I — Thinking in Systems
 
-| # | Chapter | Core Idea |
-|---|---------|-----------|
-| 1 | [What System Design Is](chapters/01-what-system-design-is.md) | Trade-offs under constraints, made explicit |
-| 2 | [Back-of-the-Envelope Estimation](chapters/02-estimation.md) | Numbers that decide the architecture |
-| 3 | [Latency, Throughput, and Queueing](chapters/03-latency-throughput-queues.md) | Why p99 explodes before CPU hits 100% |
-| 4 | [Availability, SLOs, and Failure Math](chapters/04-availability-slos.md) | Nines are a budget, not a boast |
+| # | Chapter | Core Idea | Time |
+|---|---------|-----------|------|
+| 1 | [What System Design Is](chapters/01-what-system-design-is.md) | Trade-offs under constraints, made explicit | ~30 min |
+| 2 | [Back-of-the-Envelope Estimation](chapters/02-estimation.md) | Numbers that decide the architecture | ~30 min |
+| 3 | [Latency, Throughput, and Queueing](chapters/03-latency-throughput-queues.md) | Why p99 explodes before CPU hits 100% | ~35 min |
+| 4 | [Availability, SLOs, and Failure Math](chapters/04-availability-slos.md) | Nines are a budget, not a boast | ~35 min |
 
 ### Part II — The Request Path
 
-| # | Chapter | Core Idea |
-|---|---------|-----------|
-| 5 | [Networking for System Designers](chapters/05-networking.md) | Round trips are the unit of cost |
-| 6 | [DNS, CDNs, and the Edge](chapters/06-dns-cdn-edge.md) | Serve it before it reaches you |
-| 7 | [Load Balancing](chapters/07-load-balancing.md) | Spreading load without spreading failure |
-| 8 | [API Design](chapters/08-api-design.md) | Contracts that survive retries and versions |
-| 9 | [Real-Time Delivery](chapters/09-real-time-delivery.md) | Polling, SSE, WebSockets, and the fan-out bill |
+| # | Chapter | Core Idea | Time |
+|---|---------|-----------|------|
+| 5 | [Networking for System Designers](chapters/05-networking.md) | Round trips are the unit of cost | ~30 min |
+| 6 | [DNS, CDNs, and the Edge](chapters/06-dns-cdn-edge.md) | Serve it before it reaches you | ~30 min |
+| 7 | [Load Balancing](chapters/07-load-balancing.md) | Spreading load without spreading failure | ~35 min |
+| 8 | [API Design](chapters/08-api-design.md) | Contracts that survive retries and versions | ~30 min |
+| 9 | [Real-Time Delivery](chapters/09-real-time-delivery.md) | Polling, SSE, WebSockets, and the fan-out bill | ~30 min |
 
 ### Part III — Data
 
-| # | Chapter | Core Idea |
-|---|---------|-----------|
-| 10 | [Storage Engines and Indexes](chapters/10-storage-engines.md) | B-trees, LSM trees, and the write path |
-| 11 | [Choosing a Data Store](chapters/11-choosing-a-data-store.md) | Pick by access pattern, not by fashion |
-| 12 | [Data Modeling for Access Patterns](chapters/12-data-modeling.md) | Design the queries first |
-| 13 | [Replication](chapters/13-replication.md) | Copies, lag, and the anomalies lag causes |
-| 14 | [Partitioning](chapters/14-partitioning.md) | Splitting data without splitting queries |
-| 15 | [Transactions and Isolation](chapters/15-transactions-isolation.md) | What each isolation level actually prevents |
-| 16 | [Caching](chapters/16-caching.md) | The fastest query is the one you skip |
-| 17 | [Object Storage and Large Files](chapters/17-object-storage.md) | Bytes don't belong in your database |
-| 18 | [Search](chapters/18-search.md) | Inverted indexes and keeping them in sync |
+| # | Chapter | Core Idea | Time |
+|---|---------|-----------|------|
+| 10 | [Storage Engines and Indexes](chapters/10-storage-engines.md) | B-trees, LSM trees, and the write path | ~40 min |
+| 11 | [Choosing a Data Store](chapters/11-choosing-a-data-store.md) | Pick by access pattern, not by fashion | ~30 min |
+| 12 | [Data Modeling for Access Patterns](chapters/12-data-modeling.md) | Design the queries first | ~30 min |
+| 13 | [Replication](chapters/13-replication.md) | Copies, lag, and the anomalies lag causes | ~30 min |
+| 14 | [Partitioning](chapters/14-partitioning.md) | Splitting data without splitting queries | ~35 min |
+| 15 | [Transactions and Isolation](chapters/15-transactions-isolation.md) | What each isolation level actually prevents | ~35 min |
+| 16 | [Caching](chapters/16-caching.md) | The fastest query is the one you skip | ~30 min |
+| 17 | [Object Storage and Large Files](chapters/17-object-storage.md) | Bytes don't belong in your database | ~30 min |
+| 18 | [Search](chapters/18-search.md) | Inverted indexes and keeping them in sync | ~30 min |
 
 ### Part IV — Distributed Systems
 
-| # | Chapter | Core Idea |
-|---|---------|-----------|
-| 19 | [Distributed Systems Fundamentals](chapters/19-distributed-fundamentals.md) | Partial failure is the normal case |
-| 20 | [Consistency Models](chapters/20-consistency-models.md) | Linearizable, causal, eventual — and CAP honestly |
-| 21 | [Consensus, Leases, and Coordination](chapters/21-consensus-coordination.md) | Agreeing when nodes lie by being slow |
-| 22 | [Clocks, Ordering, and Unique IDs](chapters/22-clocks-ordering-ids.md) | Wall clocks lie; logical clocks don't |
-| 23 | [Distributed Transactions and Sagas](chapters/23-distributed-transactions.md) | Atomicity across services, without 2PC |
+| # | Chapter | Core Idea | Time |
+|---|---------|-----------|------|
+| 19 | [Distributed Systems Fundamentals](chapters/19-distributed-fundamentals.md) | Partial failure is the normal case | ~30 min |
+| 20 | [Consistency Models](chapters/20-consistency-models.md) | Linearizable, causal, eventual — and CAP honestly | ~30 min |
+| 21 | [Consensus, Leases, and Coordination](chapters/21-consensus-coordination.md) | Agreeing when nodes lie by being slow | ~30 min |
+| 22 | [Clocks, Ordering, and Unique IDs](chapters/22-clocks-ordering-ids.md) | Wall clocks lie; logical clocks don't | ~30 min |
+| 23 | [Distributed Transactions and Sagas](chapters/23-distributed-transactions.md) | Atomicity across services, without 2PC | ~35 min |
 
 ### Part V — Asynchronous Systems
 
-| # | Chapter | Core Idea |
-|---|---------|-----------|
-| 24 | [Message Queues and Event Logs](chapters/24-queues-logs.md) | Decoupling in time, and its delivery semantics |
-| 25 | [Stream and Batch Processing](chapters/25-stream-batch-processing.md) | Bounded and unbounded data, windows, watermarks |
-| 26 | [Event-Driven Architecture](chapters/26-event-driven-architecture.md) | Events, CQRS, event sourcing — and when not to |
+| # | Chapter | Core Idea | Time |
+|---|---------|-----------|------|
+| 24 | [Message Queues and Event Logs](chapters/24-queues-logs.md) | Decoupling in time, and its delivery semantics | ~35 min |
+| 25 | [Stream and Batch Processing](chapters/25-stream-batch-processing.md) | Bounded and unbounded data, windows, watermarks | ~30 min |
+| 26 | [Event-Driven Architecture](chapters/26-event-driven-architecture.md) | Events, CQRS, event sourcing — and when not to | ~30 min |
 
 ### Part VI — Operating at Scale
 
-| # | Chapter | Core Idea |
-|---|---------|-----------|
-| 27 | [Service Boundaries and Architecture Styles](chapters/27-service-architecture.md) | Monolith first, split on evidence |
-| 28 | [Resilience Patterns](chapters/28-resilience-patterns.md) | Timeouts, retries, breakers, bulkheads |
-| 29 | [Rate Limiting and Load Shedding](chapters/29-rate-limiting-load-shedding.md) | Saying no early and cheaply |
-| 30 | [Observability](chapters/30-observability.md) | Metrics, logs, traces, and alerts that matter |
-| 31 | [Deployment and Change Management](chapters/31-deployment-change.md) | Most outages are changes |
-| 32 | [Multi-Region and Disaster Recovery](chapters/32-multi-region-dr.md) | RPO, RTO, and the cost of each nine |
-| 33 | [Security Architecture](chapters/33-security-architecture.md) | Trust boundaries drawn on the diagram |
+| # | Chapter | Core Idea | Time |
+|---|---------|-----------|------|
+| 27 | [Service Boundaries and Architecture Styles](chapters/27-service-architecture.md) | Monolith first, split on evidence | ~30 min |
+| 28 | [Resilience Patterns](chapters/28-resilience-patterns.md) | Timeouts, retries, breakers, bulkheads | ~30 min |
+| 29 | [Rate Limiting and Load Shedding](chapters/29-rate-limiting-load-shedding.md) | Saying no early and cheaply | ~30 min |
+| 30 | [Observability](chapters/30-observability.md) | Metrics, logs, traces, and alerts that matter | ~30 min |
+| 31 | [Deployment and Change Management](chapters/31-deployment-change.md) | Most outages are changes | ~25 min |
+| 32 | [Multi-Region and Disaster Recovery](chapters/32-multi-region-dr.md) | RPO, RTO, and the cost of each nine | ~30 min |
+| 33 | [Security Architecture](chapters/33-security-architecture.md) | Trust boundaries drawn on the diagram | ~30 min |
 
 ### Part VII — Case Studies
 
-| # | Chapter | Core Idea |
-|---|---------|-----------|
-| 34 | [The Design Interview Method](chapters/34-design-interview-method.md) | A repeatable 45-minute structure |
-| 35 | [Design a URL Shortener](chapters/35-url-shortener.md) | ID generation and a read-heavy cache |
-| 36 | [Design a News Feed](chapters/36-news-feed.md) | Fan-out on write vs read, and celebrities |
-| 37 | [Design a Chat System](chapters/37-chat-messaging.md) | Connections, ordering, delivery receipts |
-| 38 | [Design a Notification System](chapters/38-notification-system.md) | Many channels, priorities, no duplicates |
-| 39 | [Design a Distributed Key-Value Store](chapters/39-key-value-store.md) | Dynamo from first principles |
-| 40 | [Design a Video Streaming Platform](chapters/40-video-streaming.md) | Transcoding pipelines and adaptive bitrate |
-| 41 | [Design Ride-Hailing and Proximity Search](chapters/41-ride-hailing-proximity.md) | Geospatial indexes under constant writes |
-| 42 | [Design Search Autocomplete](chapters/42-search-autocomplete.md) | Tries, top-k, and a 50 ms budget |
-| 43 | [Design a Payment System](chapters/43-payment-system.md) | Ledgers, idempotency, reconciliation |
-| 44 | [Design a Web Crawler](chapters/44-web-crawler.md) | Politeness, frontiers, and dedup at scale |
-| 45 | [Design a Distributed Job Scheduler](chapters/45-job-scheduler.md) | Exactly-once intent from at-least-once parts |
-| 46 | [Design a Collaborative Editor](chapters/46-collaborative-editing.md) | OT, CRDTs, and convergence |
-| 47 | [Design Ticketing and Flash Sales](chapters/47-ticketing-flash-sales.md) | Inventory under extreme contention |
-| 48 | [Design a Metrics and Monitoring System](chapters/48-metrics-monitoring.md) | Time-series ingestion and cardinality |
+| # | Chapter | Core Idea | Time |
+|---|---------|-----------|------|
+| 34 | [The Design Interview Method](chapters/34-design-interview-method.md) | A repeatable 45-minute structure | ~25 min |
+| 35 | [Design a URL Shortener](chapters/35-url-shortener.md) | ID generation and a read-heavy cache | ~25 min |
+| 36 | [Design a News Feed](chapters/36-news-feed.md) | Fan-out on write vs read, and celebrities | ~25 min |
+| 37 | [Design a Chat System](chapters/37-chat-messaging.md) | Connections, ordering, delivery receipts | ~25 min |
+| 38 | [Design a Notification System](chapters/38-notification-system.md) | Many channels, priorities, no duplicates | ~25 min |
+| 39 | [Design a Distributed Key-Value Store](chapters/39-key-value-store.md) | Dynamo from first principles | ~30 min |
+| 40 | [Design a Video Streaming Platform](chapters/40-video-streaming.md) | Transcoding pipelines and adaptive bitrate | ~25 min |
+| 41 | [Design Ride-Hailing and Proximity Search](chapters/41-ride-hailing-proximity.md) | Geospatial indexes under constant writes | ~25 min |
+| 42 | [Design Search Autocomplete](chapters/42-search-autocomplete.md) | Tries, top-k, and a 50 ms budget | ~20 min |
+| 43 | [Design a Payment System](chapters/43-payment-system.md) | Ledgers, idempotency, reconciliation | ~30 min |
+| 44 | [Design a Web Crawler](chapters/44-web-crawler.md) | Politeness, frontiers, and dedup at scale | ~25 min |
+| 45 | [Design a Distributed Job Scheduler](chapters/45-job-scheduler.md) | Exactly-once intent from at-least-once parts | ~35 min |
+| 46 | [Design a Collaborative Editor](chapters/46-collaborative-editing.md) | OT, CRDTs, and convergence | ~35 min |
+| 47 | [Design Ticketing and Flash Sales](chapters/47-ticketing-flash-sales.md) | Inventory under extreme contention | ~35 min |
+| 48 | [Design a Metrics and Monitoring System](chapters/48-metrics-monitoring.md) | Time-series ingestion and cardinality | ~40 min |
 
 ### Appendices
 

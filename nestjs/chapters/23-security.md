@@ -1,5 +1,7 @@
 # Chapter 23 — Securing a NestJS API
 
+*Reading time: ~25 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Apply security headers, CORS, and rate limiting with settings that hold in production

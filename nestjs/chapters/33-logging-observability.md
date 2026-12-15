@@ -1,5 +1,7 @@
 # Chapter 33 — Logging and Observability
 
+*Reading time: ~30 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Replace Nest's default logger with a structured one, without losing bootstrap output

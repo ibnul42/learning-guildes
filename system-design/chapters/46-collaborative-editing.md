@@ -1,5 +1,7 @@
 # Chapter 46 — Design a Collaborative Editor
 
+*Reading time: ~35 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Scope a real-time collaborative document editor and size its connections, operation rate, and document history

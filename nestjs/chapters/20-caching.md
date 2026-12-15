@@ -1,5 +1,7 @@
 # Chapter 20 — Caching
 
+*Reading time: ~30 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Register `CacheModule` with an in-memory or Redis store and choose between them

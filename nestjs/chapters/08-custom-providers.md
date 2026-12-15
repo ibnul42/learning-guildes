@@ -1,5 +1,7 @@
 # Chapter 8 — Custom Providers
 
+*Reading time: ~30 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Choose between `useValue`, `useClass`, `useFactory`, and `useExisting` from the requirement

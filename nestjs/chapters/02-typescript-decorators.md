@@ -1,5 +1,7 @@
 # Chapter 2 — TypeScript and Decorators for NestJS
 
+*Reading time: ~30 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Explain what a decorator compiles to, and why that makes NestJS possible

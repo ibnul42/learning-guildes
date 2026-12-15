@@ -1,5 +1,7 @@
 # Chapter 43 — Design a Payment System
 
+*Reading time: ~30 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Scope a payment platform that accepts card payments through providers, holds balances, refunds, and pays out

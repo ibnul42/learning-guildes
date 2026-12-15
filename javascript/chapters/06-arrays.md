@@ -1,5 +1,7 @@
 # Chapter 6 — Arrays
 
+*Reading time: ~10 min, plus 28 questions*
+
 ## Learning Objectives
 
 - Know which array methods mutate and which return new arrays

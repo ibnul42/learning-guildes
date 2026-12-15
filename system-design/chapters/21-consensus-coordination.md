@@ -1,5 +1,7 @@
 # Chapter 21 — Consensus, Leases, and Coordination
 
+*Reading time: ~30 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Explain what consensus guarantees and why it needs a majority of nodes

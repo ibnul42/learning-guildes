@@ -1,5 +1,7 @@
 # Chapter 48 — Design a Metrics and Monitoring System
 
+*Reading time: ~40 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Scope a multi-tenant metrics platform and size it by its true unit of cost: active time series

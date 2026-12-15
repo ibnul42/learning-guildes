@@ -1,5 +1,7 @@
 # Chapter 47 — Design Ticketing and Flash Sales
 
+*Reading time: ~35 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Scope an on-sale where demand exceeds supply by orders of magnitude, and size the spike against what the inventory path can sustain

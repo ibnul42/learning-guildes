@@ -1,5 +1,7 @@
 # Chapter 24 — Timers and Scheduling
 
+*Reading time: ~25 min, plus 26 questions*
+
 ## Learning Objectives
 
 - Explain why `setTimeout(fn, 0)` never runs in 0ms

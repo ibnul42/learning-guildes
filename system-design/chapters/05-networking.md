@@ -1,5 +1,7 @@
 # Chapter 5 — Networking for System Designers
 
+*Reading time: ~30 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Count the round trips a request costs, and explain why round trips matter more than bandwidth

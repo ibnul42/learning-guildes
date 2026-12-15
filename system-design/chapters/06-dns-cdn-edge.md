@@ -1,5 +1,7 @@
 # Chapter 6 — DNS, CDNs, and the Edge
 
+*Reading time: ~30 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Trace a DNS lookup through each cache, and predict how long a record change takes to reach users

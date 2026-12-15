@@ -1,5 +1,7 @@
 # Chapter 25 — Stream and Batch Processing
 
+*Reading time: ~30 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Distinguish bounded from unbounded data, and choose batch, micro-batch, or stream processing for a job

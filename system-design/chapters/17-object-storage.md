@@ -1,5 +1,7 @@
 # Chapter 17 — Object Storage and Large Files
 
+*Reading time: ~30 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Explain why large binary data belongs in object storage, not in a database or on app servers' disks

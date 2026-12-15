@@ -1,5 +1,7 @@
 # Chapter 22 — Authorization
 
+*Reading time: ~30 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Distinguish RBAC from ABAC and choose between them from real requirements

@@ -1,5 +1,7 @@
 # Chapter 25 — Storage and Browser APIs
 
+*Reading time: ~30 min, plus 27 questions*
+
 ## Learning Objectives
 
 - Choose between Web Storage, cookies, IndexedDB, and the Cache API for a given requirement

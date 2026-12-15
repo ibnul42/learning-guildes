@@ -1,5 +1,7 @@
 # Chapter 25 — WebSockets and Gateways
 
+*Reading time: ~30 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Build a gateway with lifecycle hooks and typed message handlers

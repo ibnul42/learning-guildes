@@ -1,5 +1,7 @@
 # Chapter 4 — Modules
 
+*Reading time: ~30 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Explain what each of a module's four arrays controls, and which one defines the public surface

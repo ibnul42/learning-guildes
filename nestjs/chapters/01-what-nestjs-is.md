@@ -1,5 +1,7 @@
 # Chapter 1 — What NestJS Is and Why It Exists
 
+*Reading time: ~20 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Explain the specific problem NestJS solves that Express does not

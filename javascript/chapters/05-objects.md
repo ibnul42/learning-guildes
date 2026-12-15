@@ -1,5 +1,7 @@
 # Chapter 5 — Objects
 
+*Reading time: ~15 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Create, access, and mutate objects fluently, including computed and shorthand syntax

@@ -1,5 +1,7 @@
 # Chapter 40 — Design a Video Streaming Platform
 
+*Reading time: ~25 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Scope a video-on-demand platform and quantify upload, storage, and — above all — delivery bandwidth

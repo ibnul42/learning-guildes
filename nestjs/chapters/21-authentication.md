@@ -1,5 +1,7 @@
 # Chapter 21 — Authentication
 
+*Reading time: ~30 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Implement local and JWT strategies with `@nestjs/passport`

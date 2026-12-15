@@ -1,5 +1,7 @@
 # Chapter 34 — Performance and Scaling
 
+*Reading time: ~25 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Measure before optimising, and know which measurement answers which question

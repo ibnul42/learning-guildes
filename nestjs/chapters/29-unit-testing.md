@@ -1,5 +1,7 @@
 # Chapter 29 — Unit Testing
 
+*Reading time: ~25 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Build a testing module and override providers, guards, and interceptors

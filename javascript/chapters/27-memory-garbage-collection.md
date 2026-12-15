@@ -1,5 +1,7 @@
 # Chapter 27 — Memory and Garbage Collection
 
+*Reading time: ~25 min, plus 26 questions*
+
 ## Learning Objectives
 
 - Explain reachability and why it, not reference counting, defines garbage in JavaScript

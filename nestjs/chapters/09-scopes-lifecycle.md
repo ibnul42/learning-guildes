@@ -1,5 +1,7 @@
 # Chapter 9 — Provider Scopes and Lifecycle
 
+*Reading time: ~25 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Choose between `DEFAULT`, `REQUEST`, and `TRANSIENT` scope from the requirement

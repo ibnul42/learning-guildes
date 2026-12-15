@@ -1,5 +1,7 @@
 # Chapter 45 — Design a Distributed Job Scheduler
 
+*Reading time: ~35 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Scope a multi-tenant job scheduler for one-off, delayed, and recurring jobs, and size its fire rate and top-of-the-hour bursts

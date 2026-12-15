@@ -1,5 +1,7 @@
 # Chapter 2 — Variables, Types, and Operators
 
+*Reading time: ~20 min, plus 27 questions*
+
 ## Learning Objectives
 
 - Choose correctly between `const`, `let`, and (never) `var`

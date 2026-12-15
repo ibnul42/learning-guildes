@@ -1,5 +1,7 @@
 # Chapter 19 — Prisma, and Choosing an ORM
 
+*Reading time: ~25 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Integrate Prisma into a Nest application with correct connection lifecycle

@@ -1,5 +1,7 @@
 # Chapter 28 — Performance Optimization
 
+*Reading time: ~25 min, plus 26 questions*
+
 ## Learning Objectives
 
 - Measure with `performance.mark`, `PerformanceObserver`, and Core Web Vitals before changing code

@@ -1,5 +1,7 @@
 # Chapter 22 — Clocks, Ordering, and Unique IDs
 
+*Reading time: ~30 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Explain what physical clocks can and can't tell you about event order, and how bounded-uncertainty clocks work

@@ -1,5 +1,7 @@
 # Chapter 6 — Providers and Services
 
+*Reading time: ~25 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Distinguish a provider from a service, and say why the broader term matters

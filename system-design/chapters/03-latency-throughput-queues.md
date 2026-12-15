@@ -1,5 +1,7 @@
 # Chapter 3 — Latency, Throughput, and Queueing
 
+*Reading time: ~35 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Distinguish latency from throughput and explain when improving one costs the other

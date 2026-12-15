@@ -1,5 +1,7 @@
 # Chapter 16 — Error Handling
 
+*Reading time: ~15 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Use `try`/`catch`/`finally` correctly, including with async code

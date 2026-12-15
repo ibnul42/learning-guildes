@@ -1,5 +1,7 @@
 # Chapter 7 — Load Balancing
 
+*Reading time: ~35 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Choose between layer-4 and layer-7 load balancing for a given protocol and routing need

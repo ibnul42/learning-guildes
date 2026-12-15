@@ -1,5 +1,7 @@
 # Chapter 10 — Storage Engines and Indexes
 
+*Reading time: ~40 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Explain how a write-ahead log makes writes durable, and why `fsync` dominates write latency

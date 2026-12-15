@@ -1,5 +1,7 @@
 # Chapter 37 — Design a Chat System
 
+*Reading time: ~25 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Scope a chat system with one-to-one and group conversations, receipts, presence, and multi-device sync

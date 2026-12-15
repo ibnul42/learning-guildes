@@ -1,5 +1,7 @@
 # Chapter 1 — How JavaScript Works
 
+*Reading time: ~15 min, plus 22 questions*
+
 ## Learning Objectives
 
 By the end of this chapter you will be able to:

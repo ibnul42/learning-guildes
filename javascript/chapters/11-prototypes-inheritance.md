@@ -1,5 +1,7 @@
 # Chapter 11 — Prototypes and Inheritance
 
+*Reading time: ~10 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Explain the prototype chain and how property lookup works

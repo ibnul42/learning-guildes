@@ -1,5 +1,7 @@
 # Chapter 29 — Functional Programming
 
+*Reading time: ~35 min, plus 27 questions*
+
 ## Learning Objectives
 
 - Distinguish pure functions from side-effecting ones and explain why it matters

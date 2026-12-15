@@ -1,5 +1,7 @@
 # Chapter 33 — Security Architecture
 
+*Reading time: ~30 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Draw trust boundaries on an architecture diagram and threat-model the flows that cross them

@@ -1,5 +1,7 @@
 # Chapter 10 — The Request Lifecycle
 
+*Reading time: ~25 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Recite the exact order in which middleware, guards, interceptors, pipes, handlers, and filters run

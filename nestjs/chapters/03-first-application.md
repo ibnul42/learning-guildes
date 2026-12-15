@@ -1,5 +1,7 @@
 # Chapter 3 — Your First Application
 
+*Reading time: ~30 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Generate a project with the Nest CLI and explain the purpose of every file it creates

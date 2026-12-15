@@ -1,5 +1,7 @@
 # Chapter 28 — CQRS and Event-Driven Design
 
+*Reading time: ~30 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Separate commands from queries, and say what that buys and costs

@@ -1,5 +1,7 @@
 # Chapter 1 — What System Design Is
 
+*Reading time: ~30 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Turn a vague product request into functional requirements and *quantified* non-functional ones

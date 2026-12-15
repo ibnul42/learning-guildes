@@ -1,5 +1,7 @@
 # Chapter 14 — Symbols, Iterators, and Generators
 
+*Reading time: ~15 min, plus 26 questions*
+
 ## Learning Objectives
 
 - Use symbols for collision-free keys and well-known protocol hooks

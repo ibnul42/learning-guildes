@@ -1,5 +1,7 @@
 # Chapter 30 — Integration and E2E Testing
 
+*Reading time: ~25 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Drive a real application over HTTP with Supertest

@@ -1,5 +1,7 @@
 # Chapter 26 — Event-Driven Architecture
 
+*Reading time: ~30 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Distinguish events, commands, and queries, and design events that are facts with clear ownership

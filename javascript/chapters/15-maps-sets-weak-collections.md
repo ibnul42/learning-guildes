@@ -1,5 +1,7 @@
 # Chapter 15 — Map, Set, WeakMap, WeakSet
 
+*Reading time: ~10 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Choose between `Map` and a plain object, and between `Set` and an array

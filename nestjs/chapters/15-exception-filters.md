@@ -1,5 +1,7 @@
 # Chapter 15 — Exception Filters
 
+*Reading time: ~30 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Throw the right built-in exception and know what status each produces

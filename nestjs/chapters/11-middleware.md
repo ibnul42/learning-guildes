@@ -1,5 +1,7 @@
 # Chapter 11 — Middleware
 
+*Reading time: ~20 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Write class-based and functional middleware, and choose between them

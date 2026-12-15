@@ -1,5 +1,7 @@
 # Chapter 19 — Callbacks, Promises, and async/await
 
+*Reading time: ~20 min, plus 26 questions*
+
 ## Learning Objectives
 
 - Understand promise states, chaining, and the combinators

@@ -1,5 +1,7 @@
 # Chapter 13 — Replication
 
+*Reading time: ~30 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Choose synchronous, asynchronous, or semi-synchronous replication from durability and latency requirements

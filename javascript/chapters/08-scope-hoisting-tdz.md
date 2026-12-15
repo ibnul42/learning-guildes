@@ -1,5 +1,7 @@
 # Chapter 8 — Scope, Hoisting, and the TDZ
 
+*Reading time: ~15 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Describe the scope chain and lexical environments

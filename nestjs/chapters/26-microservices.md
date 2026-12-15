@@ -1,5 +1,7 @@
 # Chapter 26 — Microservices and Transports
 
+*Reading time: ~25 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Distinguish message patterns from event patterns, and choose correctly

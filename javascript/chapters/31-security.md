@@ -1,5 +1,7 @@
 # Chapter 31 — Security
 
+*Reading time: ~30 min, plus 26 questions*
+
 ## Learning Objectives
 
 - Identify the three XSS types and the sinks that enable each

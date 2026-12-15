@@ -1,5 +1,7 @@
 # Chapter 32 — Multi-Region and Disaster Recovery
 
+*Reading time: ~30 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Decide whether a system needs multiple regions, and state what it costs in consistency, money, and complexity

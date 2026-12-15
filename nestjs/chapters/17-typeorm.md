@@ -1,5 +1,7 @@
 # Chapter 17 — Databases with TypeORM
 
+*Reading time: ~30 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Wire TypeORM into a Nest application with async configuration

@@ -1,5 +1,7 @@
 # Chapter 35 — Architecture Patterns
 
+*Reading time: ~30 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Choose between layered, hexagonal, and modular-monolith structures from real constraints

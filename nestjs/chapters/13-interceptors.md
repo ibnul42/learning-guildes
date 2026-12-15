@@ -1,5 +1,7 @@
 # Chapter 13 — Interceptors
 
+*Reading time: ~30 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Implement `NestInterceptor` and explain what `CallHandler` returns

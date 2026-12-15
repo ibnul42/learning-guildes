@@ -1,5 +1,7 @@
 # Chapter 42 — Design Search Autocomplete
 
+*Reading time: ~20 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Scope typeahead suggestions and estimate request rates from keystrokes rather than searches

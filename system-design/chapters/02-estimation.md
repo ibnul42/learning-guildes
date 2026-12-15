@@ -1,5 +1,7 @@
 # Chapter 2 — Back-of-the-Envelope Estimation
 
+*Reading time: ~30 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Recall the latency and throughput numbers that decide architectures, to the right order of magnitude

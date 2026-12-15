@@ -1,5 +1,7 @@
 # Chapter 27 — Service Boundaries and Architecture Styles
 
+*Reading time: ~30 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Compare monoliths, modular monoliths, and microservices by what each costs and what each buys

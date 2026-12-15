@@ -1,5 +1,7 @@
 # Chapter 16 — Caching
 
+*Reading time: ~30 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Place caches at the right layers and predict their effect on latency and load from the hit ratio

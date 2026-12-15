@@ -39,18 +39,20 @@ Run the code. Reading and writing are different skills, and only one of them get
 
 ## Table of Contents
 
+Times are for reading the chapter, code included. Questions, exercises, and mini projects are extra.
+
 ### Part I — <Name>
 
-| # | Chapter | Core Idea |
-|---|---------|-----------|
-| 1 | [<Title>](chapters/01-<slug>.md) | <Six-to-ten-word hook> |
-| 2 | <Title> *(pending)* | <hook> |
+| # | Chapter | Core Idea | Time |
+|---|---------|-----------|------|
+| 1 | [<Title>](chapters/01-<slug>.md) | <Six-to-ten-word hook> | ~<N> min |
+| 2 | <Title> *(pending)* | <hook> | |
 
 ### Part II — <Name>
 
-| # | Chapter | Core Idea |
-|---|---------|-----------|
-| 3 | <Title> *(pending)* | <hook> |
+| # | Chapter | Core Idea | Time |
+|---|---------|-----------|------|
+| 3 | <Title> *(pending)* | <hook> | |
 
 ### Appendices
 

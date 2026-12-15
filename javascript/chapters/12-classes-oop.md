@@ -1,5 +1,7 @@
 # Chapter 12 — Classes and OOP
 
+*Reading time: ~15 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Write classes with fields, private members, statics, getters, and setters

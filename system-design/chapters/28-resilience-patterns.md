@@ -1,5 +1,7 @@
 # Chapter 28 — Resilience Patterns
 
+*Reading time: ~30 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Trace how a slow or failing dependency cascades into an outage of its callers

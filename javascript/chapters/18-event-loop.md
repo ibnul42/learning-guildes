@@ -1,5 +1,7 @@
 # Chapter 18 — The Event Loop
 
+*Reading time: ~15 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Describe the call stack, task queue, and microtask queue

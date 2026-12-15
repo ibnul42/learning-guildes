@@ -1,5 +1,7 @@
 # Chapter 44 — Design a Web Crawler
 
+*Reading time: ~25 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Scope a large-scale crawler and size fetch rate, bandwidth, storage, and the URL frontier

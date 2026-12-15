@@ -1,5 +1,7 @@
 # Chapter 19 — Distributed Systems Fundamentals
 
+*Reading time: ~30 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Explain why partial failure makes distributed systems fundamentally different from single machines

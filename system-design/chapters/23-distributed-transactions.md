@@ -1,5 +1,7 @@
 # Chapter 23 — Distributed Transactions and Sagas
 
+*Reading time: ~35 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Explain why atomicity across a database and a broker, or across services, can't come from a local transaction

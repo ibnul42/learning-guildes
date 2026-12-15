@@ -1,5 +1,7 @@
 # Chapter 20 — Fetch, JSON, and HTTP
 
+*Reading time: ~15 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Use `fetch` correctly, including its non-obvious error semantics

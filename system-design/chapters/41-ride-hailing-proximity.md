@@ -1,5 +1,7 @@
 # Chapter 41 — Design Ride-Hailing and Proximity Search
 
+*Reading time: ~25 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Scope a ride-hailing system and recognise that driver location updates dominate its load

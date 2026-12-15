@@ -1,5 +1,7 @@
 # Chapter 5 — Controllers and Routing
 
+*Reading time: ~25 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Map an HTTP request onto a controller method using the full set of route decorators

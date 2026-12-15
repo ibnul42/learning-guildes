@@ -1,5 +1,7 @@
 # Chapter 24 — GraphQL
 
+*Reading time: ~30 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Set up a code-first GraphQL API and explain why code-first suits NestJS

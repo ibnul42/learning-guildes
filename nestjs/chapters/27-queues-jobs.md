@@ -1,5 +1,7 @@
 # Chapter 27 — Queues and Background Jobs
 
+*Reading time: ~30 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Register BullMQ queues and write processors that survive restarts

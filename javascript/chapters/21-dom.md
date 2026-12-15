@@ -1,5 +1,7 @@
 # Chapter 21 — The DOM
 
+*Reading time: ~15 min, plus 23 questions*
+
 ## Learning Objectives
 
 - Select, create, and modify elements efficiently

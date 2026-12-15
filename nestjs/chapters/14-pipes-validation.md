@@ -1,5 +1,7 @@
 # Chapter 14 — Pipes and Validation
 
+*Reading time: ~30 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Implement `PipeTransform` and read `ArgumentMetadata` to write reusable pipes

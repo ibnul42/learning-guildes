@@ -1,5 +1,7 @@
 # Chapter 29 — Rate Limiting and Load Shedding
 
+*Reading time: ~30 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Distinguish rate limiting (per client, for fairness) from load shedding (global, for survival)

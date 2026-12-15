@@ -1,5 +1,7 @@
 # Chapter 17 — Modules
 
+*Reading time: ~15 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Use ESM `import`/`export` in all their forms

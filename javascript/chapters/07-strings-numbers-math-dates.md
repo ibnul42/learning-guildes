@@ -1,5 +1,7 @@
 # Chapter 7 — Strings, Numbers, Math, and Dates
 
+*Reading time: ~15 min, plus 26 questions*
+
 ## Learning Objectives
 
 - Manipulate strings with modern methods and handle Unicode correctly

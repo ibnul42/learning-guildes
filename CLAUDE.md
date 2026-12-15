@@ -90,6 +90,41 @@ Before committing, check the whole book:
 > matching lines, so it silently drops out of repo-wide sweeps. Pass `grep -a` when searching it,
 > and don't "clean up" the bytes. It is the only file in the repo that has them.
 
+### Reading times
+
+The `*Reading time: …*` line under each chapter title and the Time column in each book's README are
+generated, so don't edit them by hand. After changing a chapter's length or its question count, save
+this as `reading-time.mjs` outside the repo and run it from the repo root. It is safe to re-run. A new
+book has to be added to its list.
+
+```js
+// reading-time.mjs — run from the repo root: node reading-time.mjs
+import fs from 'node:fs';
+
+for (const book of ['javascript', 'nestjs', 'system-design']) {
+  let readme = fs.readFileSync(`${book}/README.md`, 'utf8');
+  for (const name of fs.readdirSync(`${book}/chapters`)) {
+    const file = `${book}/chapters/${name}`;
+    const text = fs.readFileSync(file, 'utf8').replace(/^(# .*\n\n)\*Reading time: .*\*\n\n/, '$1');
+    let words = 0, code = 0, questions = 0, inCode = false, inQuestions = false;
+    for (const line of text.split('\n')) {
+      if (/^\s*```/.test(line)) { inCode = !inCode; continue; }
+      if (!inCode && line.startsWith('## ')) inQuestions = /^## \d+\.\d+ Questions/.test(line);
+      if (inQuestions) { if (!inCode && /^\*\*\d+\.\*\*/.test(line)) questions++; continue; }
+      if (inCode) code += line.trim() ? 1 : 0;
+      else words += line.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+    }
+    // 150 words or 10 lines of code a minute, to the nearest 5 minutes
+    const min = Math.max(5, Math.round((words / 150 + code / 10) / 5) * 5);
+    const note = `*Reading time: ~${min} min, plus ${questions} questions*`;
+    fs.writeFileSync(file, text.replace(/^(# .*\n\n)/, (h) => `${h}${note}\n\n`));
+    readme = readme.split('\n').map((row) => (row.includes(`](chapters/${name}) |`)
+      ? `${row.replace(/ ~\d+ min \|$/, '')} ~${min} min |` : row)).join('\n');
+  }
+  fs.writeFileSync(`${book}/README.md`, readme);
+}
+```
+
 ## Editing Rules That Are Easy to Get Wrong
 
 **Never renumber chapters.** Hundreds of cross-references and every `**Next:**` footer are keyed to

@@ -1,5 +1,7 @@
 # Chapter 32 — Testing Fundamentals
 
+*Reading time: ~35 min, plus 26 questions*
+
 ## Learning Objectives
 
 - Choose the right test level for a given behaviour, and know where the pyramid misleads

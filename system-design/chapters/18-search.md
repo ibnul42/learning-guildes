@@ -1,5 +1,7 @@
 # Chapter 18 — Search
 
+*Reading time: ~30 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Explain how an inverted index answers text queries, and what analysis does to documents and queries

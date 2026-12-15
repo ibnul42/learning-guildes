@@ -1,5 +1,7 @@
 # Chapter 31 — File Uploads and Streaming
 
+*Reading time: ~30 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Accept uploads with Multer interceptors and validate them with `ParseFilePipe`

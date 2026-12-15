@@ -1,5 +1,7 @@
 # Chapter 38 — Design a Notification System
 
+*Reading time: ~25 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Scope a multi-channel notification platform used by many internal services

@@ -1,5 +1,7 @@
 # Chapter 7 — Dependency Injection Deep Dive
 
+*Reading time: ~25 min, plus 25 questions*
+
 ## Learning Objectives
 
 - Describe what a DI token is and which values can serve as one

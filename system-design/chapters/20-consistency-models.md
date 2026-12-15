@@ -1,5 +1,7 @@
 # Chapter 20 — Consistency Models
 
+*Reading time: ~30 min, plus 24 questions*
+
 ## Learning Objectives
 
 - Define linearizability precisely and recognise histories that violate it

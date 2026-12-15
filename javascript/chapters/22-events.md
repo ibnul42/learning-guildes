@@ -1,5 +1,7 @@
 # Chapter 22 — Events
 
+*Reading time: ~10 min, plus 22 questions*
+
 ## Learning Objectives
 
 - Explain capture, target, and bubble phases

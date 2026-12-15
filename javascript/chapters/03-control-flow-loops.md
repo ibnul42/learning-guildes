@@ -1,5 +1,7 @@
 # Chapter 3 — Control Flow and Loops
 
+*Reading time: ~15 min, plus 26 questions*
+
 ## Learning Objectives
 
 - Choose the right branching construct for a given problem
