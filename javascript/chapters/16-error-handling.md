@@ -286,33 +286,33 @@ async function request(url, { retries = 3, timeoutMs = 5000, ...init } = {}) {
 **10.** Short — When would you use `allSettled` over `all`?
 <details><summary>Answer</summary>When partial success is acceptable and you want every result, not just the first failure.</details>
 
-**11.** Output —
+**11.** Output — What prints?
 ```js
 function f() { try { return 1; } finally { console.log('F'); } }
 console.log(f());
 ```
 <details><summary>Answer</summary>`F` then `1`.</details>
 
-**12.** Output —
+**12.** Output — What prints?
 ```js
 async function f() { try { return Promise.reject(new Error('x')); } catch { return 'caught'; } }
 f().then(console.log, e => console.log('rejected', e.message));
 ```
 <details><summary>Answer</summary>`rejected x` — no `await`, so the rejection escapes the try.</details>
 
-**13.** Output —
+**13.** Output — What prints?
 ```js
 try { throw 'plain string'; } catch (e) { console.log(typeof e, e.message); }
 ```
 <details><summary>Answer</summary>`'string' undefined`</details>
 
-**14.** Output —
+**14.** Output — What prints?
 ```js
 try { null.x; } catch (e) { console.log(e.constructor.name); }
 ```
 <details><summary>Answer</summary>`TypeError`</details>
 
-**15.** Output —
+**15.** Output — What prints?
 ```js
 const e = new Error('outer', { cause: new Error('inner') });
 console.log(e.cause.message);

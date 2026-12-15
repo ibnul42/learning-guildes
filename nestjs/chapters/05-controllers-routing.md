@@ -209,7 +209,7 @@ export class TasksController {
   @Get()
   findAllV1() {}
 
-  @Version(VERSION_NEUTRAL)                     // answers on every version
+  @Version(VERSION_NEUTRAL)                     // no version segment: GET /tasks/health
   @Get('health')
   health() {}
 }

@@ -541,7 +541,7 @@ at a time.
 **12.** Short — Why is a transducer faster than chained `filter().map()`?
 <details><summary>Answer</summary>The chained version allocates an intermediate array per step and traverses the data once per step. A transducer composes the transformations, so a single pass applies all of them with no intermediates.</details>
 
-**13.** Output —
+**13.** Output — What prints?
 ```js
 const o = Object.freeze({ a: { b: 1 } });
 o.a.b = 2;
@@ -550,7 +550,7 @@ console.log(o.a.b, Object.keys(o));
 ```
 <details><summary>Answer</summary>`2 ['a']` — the nested write succeeded because freeze is shallow; the top-level write was silently ignored (non-strict).</details>
 
-**14.** Output —
+**14.** Output — What prints?
 ```js
 const nums = [10, 9, 1];
 console.log(nums.sort());
@@ -559,14 +559,14 @@ console.log(nums);
 ```
 <details><summary>Answer</summary>`[1, 10, 9]` (default sort is lexicographic and it mutated `nums`), then `[1, 9, 10]`, then `[1, 10, 9]` — `nums` retains the mutation from the first call.</details>
 
-**15.** Output —
+**15.** Output — What prints?
 ```js
 const pipe = (...fns) => (x) => fns.reduce((a, f) => f(a), x);
 console.log(pipe(x => x + 1, x => x * 2, String)(3));
 ```
 <details><summary>Answer</summary>`'8'` — `(3+1)*2 = 8`, then stringified.</details>
 
-**16.** Output —
+**16.** Output — What prints?
 ```js
 const memo = new Map();
 const key = (...a) => JSON.stringify(a);

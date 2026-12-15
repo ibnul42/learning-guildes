@@ -4,7 +4,7 @@
 
 - Recall what changed in NestJS 11 and what it broke
 - Describe the four pillars of NestJS 12 and assess their impact on your codebase
-- Plan an ESM migration, which is the hardest part of the upgrade
+- Decide whether to move your own code to ESM, which v12 makes optional, and plan the migration if you do
 - Decide whether to adopt Standard Schema validation alongside or instead of `class-validator`
 - Choose ecosystem packages that will survive the transition
 
@@ -12,7 +12,7 @@
 
 ## 36.1 Where NestJS 11 Left Things
 
-This book targets NestJS 11 (11.2.x) on Node 20 or 22. Its breaking changes are worth restating, because most upgrade failures from 10 are one of these four:
+This book targets NestJS 11 (11.2.x) on Node 22 or 24 LTS; Node 20 is the minimum but reached end-of-life in April 2026. Its breaking changes are worth restating, because most upgrade failures from 10 are one of these four:
 
 | Change | Symptom | Chapter |
 |---|---|---|
@@ -33,34 +33,52 @@ The Express 5 route syntax is the one that stops a deploy outright:
 
 ## 36.2 The Four Pillars of v12
 
-NestJS 12 is in development for approximately Q3 2026, with prereleases published under the `next` npm tag. It is the largest change to the framework's infrastructure since its release, and it rests on four pillars.
+NestJS 12.0.0 shipped on 27 August 2026. npm's `latest` tag now points at 12.x, and v11 still receives patch releases under the `legacy` tag. It is the largest change to the framework's infrastructure since its release, and it rests on four pillars.
 
-**1. Full ESM.** Every official package migrates from CommonJS to ES modules. This is the pillar that will consume your migration time — §36.3.
+**1. ESM packages.** Every core package now ships as ES modules only. Your application does not have to follow: a CommonJS app loads them through Node's `require(esm)`, which is why v12 needs Node 20.19+ or 22.12+ rather than any Node 20. Moving your own code to ESM is optional, and it is the part that consumes time if you do it — §36.3.
 
-**2. Standard Schema in route decorators.** `@Body()`, `@Query()`, and `@Param()` gain native support for [Standard Schema](https://standardschema.dev), the shared interface implemented by Zod, Valibot, and ArkType. Validation becomes possible without `class-validator` and without decorated DTO classes:
+**2. Standard Schema in route decorators.** `@Body()`, `@Query()`, `@Param()`, and `@RawBody()` gain a `schema` option for [Standard Schema](https://standardschema.dev), the shared interface implemented by Zod, Valibot, and ArkType. Validation becomes possible without `class-validator` and without decorated DTO classes:
 
 ```ts
-// Anticipated shape — verify against the release
+// main.ts — the decorator only attaches the schema; this pipe validates against it
+app.useGlobalPipes(new StandardSchemaValidationPipe());
+
+// tasks.controller.ts
 const CreateTaskSchema = z.object({
   title: z.string().min(1).max(120),
   priority: z.number().int().min(0).max(3).default(0),
 });
 
 @Post()
-create(@Body(CreateTaskSchema) dto: z.infer<typeof CreateTaskSchema>) {}
+create(@Body({ schema: CreateTaskSchema }) dto: z.infer<typeof CreateTaskSchema>) {}
 ```
 
-**3. Vitest replaces Jest** — for new **ESM** projects. CommonJS projects keep Jest. The `@nestjs/testing` API is unchanged; only the runner and its mocking helpers differ (→ [Ch 29](29-unit-testing.md)).
+> ⚠️ **Gotcha** — A `schema` with no `StandardSchemaValidationPipe` registered validates nothing. The class-validator `ValidationPipe` skips the parameter too, because its type is an inferred `Object`, not a DTO class. The body reaches the handler unchecked — the same fail-open shape as [Chapter 14](14-pipes-validation.md)'s traps, so test that a bad payload is rejected.
 
-**4. Rspack replaces Webpack, oxlint replaces ESLint.** Both are drop-in-ish replacements aimed at build and lint speed, and both matter mainly to your tooling configuration rather than your application code.
+**3. Vitest replaces Jest** — for new **ESM** projects. `nest new` now asks which module system you want, and CommonJS projects keep Jest. The `@nestjs/testing` API is unchanged; only the runner and its mocking helpers differ (→ [Ch 29](29-unit-testing.md)). One catch: Jest can load v12's ESM-only packages only on Node 24.9 or later.
 
-> ⚠️ **Gotcha** — Do not build on prereleases. `next`-tagged packages are for testing the migration, not for production. Everything in Chapters 1–35 targets v11 deliberately, and the sensible plan is to prepare now and adopt after the stable release has had a few patch versions.
+**4. Rspack and oxlint in the toolchain.** Rspack is the default bundler for monorepos, and the CLI's webpack flags are deprecated in favour of `--builder rspack`. New projects lint with oxlint instead of ESLint. Both aim at build and lint speed, both matter to tooling configuration rather than application code, and existing projects can keep webpack and ESLint while they migrate.
+
+The smaller breaking changes are the ones that surprise an upgrade, because most of them surface at install time, at startup, or only in behaviour, rather than as compile errors:
+
+| Change in v12 | What breaks | Chapter |
+|---|---|---|
+| Node 20.19+ or 22.12+ | earlier 20.x and 22.x lines lack `require(esm)`, so a CommonJS app cannot load the packages | [1](01-what-nestjs-is.md) |
+| TypeScript 6 | the v12 CLI's schematics have a TypeScript 6 peer dependency, so a project still on 5.x hits a peer conflict when it upgrades the CLI | [3](03-first-application.md) |
+| Lifecycle hooks run in dependency order within a module | init hooks that started together in v11 now run dependencies-first, and teardown runs dependents-first | [9](09-scopes-lifecycle.md) |
+| `@Optional()` is not inherited by a subclass that declares its own constructor | `UnknownDependenciesException` where v11 injected `undefined` | [7](07-dependency-injection.md) |
+| `@nestjs/config` 12 validates through Standard Schema | Joi needs v18+, and Joi's options move to `validationOptions.libraryOptions` | [16](16-configuration.md) |
+| `@nestjs/terminus` 12 removes `HealthIndicator` and `HealthCheckError` | custom indicators must use `HealthIndicatorService` | [33](33-logging-observability.md) |
+| GraphQL: `graphiql` replaces `playground`, and `subscriptions-transport-ws` is gone | old subscription clients can no longer connect | [24](24-graphql.md) |
+| NATS transport moves to `@nats-io/transport-node` (v3) | the `nats` package no longer works | [26](26-microservices.md) |
+
+> ⚠️ **Gotcha** — `latest` is v12 now, and that bites v11 apps in two ways. A core package installed without a version (`npm i -D @nestjs/testing`) resolves to 12.x, whose peer range is `^12.0.0`, so npm stops with `ERESOLVE`. Worse, ecosystem packages such as `@nestjs/config`, `@nestjs/schedule`, and `@nestjs/terminus` accept both majors, so their 12.x releases install without complaint and bring their own breaking changes. Until you upgrade, install with an explicit v11-era version: `@nestjs/testing@11`, `@nestjs/config@4`.
 
 ---
 
 ## 36.3 The ESM Migration
 
-ESM is not a configuration flag. It changes module resolution, and the changes surface in five places.
+v12 does not force this step — `nest upgrade` deliberately leaves your module format alone, and a CommonJS app can stay CommonJS for as long as you like. But when you do switch, this is where the time goes. ESM is not a configuration flag. It changes module resolution, and the changes surface in five places.
 
 **`require` is gone.** So are `__dirname`, `__filename`, and `require.resolve`:
 
@@ -71,7 +89,7 @@ const here = __dirname;
 
 // ✅
 import config from './config.json' with { type: 'json' };
-const here = dirname(fileURLToPath(import.meta.url));
+const here = import.meta.dirname;     // Node 20.11+, so every Node that v12 supports
 ```
 
 **Relative imports need file extensions.**
@@ -104,7 +122,7 @@ const { namedThing } = pkg;                // the common workaround
 
 **Prepare now, in v11.** These are all v11-compatible and remove most of the eventual work:
 
-- Replace `__dirname`/`__filename` with `import.meta.url` equivalents behind a helper.
+- Reduce `__dirname`/`__filename` to a few path constants, so the switch to `import.meta.dirname` touches a handful of lines.
 - Remove dynamic `require()` calls, especially conditional ones.
 - Audit dependencies for ESM support — `are-the-types-wrong` and `publint` both report this.
 - Move to `NodeNext` resolution before switching `type` to `module`, so extension errors surface incrementally.
@@ -128,7 +146,7 @@ Two real advantages: types are **inferred** from the schema rather than declared
 
 Two real costs: the ecosystem around `class-validator` — particularly Swagger generation and `class-transformer` serialization — is mature, and the fail-open traps in [Chapter 14](14-pipes-validation.md) are replaced by different ones you have not learned yet.
 
-The pragmatic position is that both will be supported. Adopt Standard Schema for new endpoints where inference helps most — heavily nested payloads, shapes shared with a frontend — and leave working `class-validator` DTOs alone. A migration whose only justification is that the new thing is newer is not worth the regression risk on a validation layer.
+Both are supported: v12 keeps the decorator-based path, with no plans to remove it. Adopt Standard Schema for new endpoints where inference helps most — heavily nested payloads, shapes shared with a frontend — and leave working `class-validator` DTOs alone. A migration whose only justification is that the new thing is newer is not worth the regression risk on a validation layer.
 
 ---
 
@@ -146,7 +164,7 @@ The version-sensitive packages in this book, and their status:
 
 | Package | Note |
 |---|---|
-| `@nestjs/config` | stable; unaffected by ESM |
+| `@nestjs/config` | 12.x installs on Nest 11 too, and then a Joi schema needs Joi 18 — pin 4.x until you upgrade (→ [Ch 16](16-configuration.md)) |
 | `@nestjs/typeorm`, `typeorm` | stable; verify ESM support at upgrade |
 | `@nestjs/bullmq` | stable; BullMQ is ESM-ready |
 | `@nestjs/cache-manager` | v6/Keyv in Nest 11 — the TTL unit change bites here |
@@ -165,9 +183,11 @@ The version-sensitive packages in this book, and their status:
 
 **Mistake: treating ESM as a flag.** It changes resolution, `__dirname`, and every relative import.
 
-**Mistake: omitting `.js` from relative imports in ESM.** Resolution fails at runtime, not at compile time.
+**Mistake: omitting `.js` from relative imports in ESM.** `tsc` rejects it at compile time, but SWC and esbuild skip type-checking, so their output fails at runtime with `ERR_MODULE_NOT_FOUND`.
 
-**Mistake: building on `next` prereleases.** They exist for migration testing.
+**Mistake: `npm i @nestjs/<package>` with no version in a v11 app.** `latest` is v12, so you get `ERESOLVE` or, worse, a v12-era major that installs cleanly and changes behaviour.
+
+**Mistake: switching to ESM as part of the v12 upgrade.** The two are independent. Doing both at once means a failure could belong to either.
 
 **Mistake: assuming ESM breaks decorators.** It does not; the DI mechanism is unaffected.
 
@@ -177,7 +197,7 @@ The version-sensitive packages in this book, and their status:
 
 **Best practice: upgrade one major version at a time.** 10 → 11 → 12, with the application working in between.
 
-**Best practice: wait for a few patch releases.** The first stable of a major with this much infrastructure change will have follow-ups.
+**Best practice: run `nest upgrade --dry-run` first.** It moves every `@nestjs/*` package together and leaves your module format alone, and the dry run shows the whole version change before anything is installed.
 
 ---
 
@@ -211,12 +231,12 @@ const ESM_BLOCKERS: Array<{ rule: string; pattern: RegExp; detail: string }> = [
   {
     rule: 'esm/no-dirname',
     pattern: /\b__dirname\b|\b__filename\b/,
-    detail: 'Use dirname(fileURLToPath(import.meta.url))',
+    detail: 'Use import.meta.dirname / import.meta.filename (Node 20.11+)',
   },
   {
     rule: 'esm/extensionless-relative-import',
-    // Relative specifiers without an extension fail at RUNTIME under
-    // NodeNext resolution, which is why this is a blocker rather than a hint.
+    // Once the package is ESM, tsc rejects these and builders that skip type-checking
+    // (SWC, esbuild) fail at RUNTIME instead, so this is a blocker rather than a hint.
     pattern: /from\s+['"]\.{1,2}\/[^'"]*(?<!\.js|\.json|\.node)['"]/,
     detail: 'Relative imports need an explicit .js extension under NodeNext',
   },
@@ -345,13 +365,13 @@ The decision worth defending is exiting non-zero only for blockers while still p
 <details><summary>Answer</summary>**b)** CommonJS projects keep Jest.</details>
 
 **6.** MCQ — Standard Schema lets route decorators accept: a) only Zod b) any implementing library c) only class-validator d) JSON Schema only
-<details><summary>Answer</summary>**b)** Zod, Valibot, and ArkType all implement it.</details>
+<details><summary>Answer</summary>**b)** Zod, Valibot, and ArkType all implement it. Pass the schema as `@Body({ schema })` and register `StandardSchemaValidationPipe`, or nothing is validated.</details>
 
 **7.** Short — Which Nest 11 change most often stops a deploy outright?
-<details><summary>Answer</summary>Express 5 route syntax — a bare `*` wildcard or a `?` optional parameter throws during route registration, and the error names `path-to-regexp` rather than your controller.</details>
+<details><summary>Answer</summary>Express 5 route syntax — a `?` optional parameter throws during route registration, and the error names `path-to-regexp` rather than your controller. Bare `*` wildcards survive only because Nest auto-converts them with a warning.</details>
 
-**8.** Short — Why is ESM the expensive part of the v12 upgrade?
-<details><summary>Answer</summary>It changes module resolution itself: `require`, `__dirname`, and extensionless relative imports all stop working, and some dependencies are CJS-only.</details>
+**8.** Short — Does upgrading to v12 force your application onto ESM?
+<details><summary>Answer</summary>No. The packages are ESM-only, but a CommonJS app loads them through Node's `require(esm)` — hence the Node 20.19+ or 22.12+ floor — and `nest upgrade` leaves the module format alone. Switching your own code is optional, and it is the expensive part when you do it: `require`, `__dirname`, and extensionless relative imports all stop working, and some dependencies are CJS-only.</details>
 
 **9.** Short — Does ESM break decorator metadata?
 <details><summary>Answer</summary>No. `experimentalDecorators` and `emitDecoratorMetadata` are independent of the module system, so dependency injection is unaffected.</details>
@@ -363,13 +383,13 @@ The decision worth defending is exiting non-zero only for blockers while still p
 <details><summary>Answer</summary>Types are inferred from the schema rather than declared alongside it, so the runtime rules and the static type cannot drift apart.</details>
 
 **12.** Output — `@Get('files/*')` on NestJS 11. What happens?
-<details><summary>Answer</summary>Startup fails with an error from `path-to-regexp`; Express 5 requires a named wildcard such as `*path`.</details>
+<details><summary>Answer</summary>It boots, with a warning. Nest's `LegacyRouteConverter` reports the path as unsupported and auto-converts it to `files/{*path}`, which also matches `/files/` with nothing after it. Write `files/*path` yourself so the route means what you wrote.</details>
 
 **13.** Output — `import { TasksService } from './tasks.service'` under `NodeNext`. When does it fail?
-<details><summary>Answer</summary>At runtime, on module resolution — not at compile time, which is what makes it easy to miss.</details>
+<details><summary>Answer</summary>It depends on the package type and the builder. In a CommonJS package it never fails, because NodeNext compiles it to `require`. Once `package.json` says `"type": "module"`, `tsc` rejects it at compile time. A builder that skips type-checking (SWC, esbuild) emits it unchanged, and it fails at runtime with `ERR_MODULE_NOT_FOUND`, which is the version that is easy to miss.</details>
 
 **14.** Output — `console.log(__dirname)` in an ESM module. What happens?
-<details><summary>Answer</summary>A `ReferenceError` — `__dirname` is not defined in ESM.</details>
+<details><summary>Answer</summary>A `ReferenceError` — `__dirname` is not defined in ESM. Use `import.meta.dirname` (Node 20.11+).</details>
 
 **15.** Output — A cache configured with `ttl: 30` on Nest 11. How long do entries live?
 <details><summary>Answer</summary>30 milliseconds, so effectively nothing is cached.</details>
@@ -393,12 +413,9 @@ The decision worth defending is exiting non-zero only for blockers while still p
 <details><summary>Answer</summary>
 
 ```ts
-import { dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-const __dirname = dirname(fileURLToPath(import.meta.url));
+const here = import.meta.dirname;   // Node 20.11+, so every Node that v12 supports
 ```
-Put it in one helper rather than repeating it in every file that needs a path.
+On older Node, `dirname(fileURLToPath(import.meta.url))` from `node:path` and `node:url` does the same. Either way it has to be written in the file whose directory you want: a shared helper reports its own directory unless you pass it the caller's `import.meta.url`.
 </details>
 
 **22.** Code — Configure `tsconfig.json` and `package.json` for ESM.
@@ -432,19 +449,20 @@ getReport(@Param('name') name: string, @Param('ext') ext?: string) {}
 ```
 </details>
 
-**24.** Scenario — Your team wants to upgrade to v12 the week it is released. Evaluate it.
-<details><summary>Answer</summary>Wait, and use the time to prepare. A major release changing the module system, the test runner, the bundler, and the linter simultaneously will have follow-up patches in its first weeks, and being the team that finds those bugs costs more than the delay. The preparation is also independent of the release: removing `require` and `__dirname`, moving to `NodeNext` resolution, and auditing dependencies for ESM support are all v11-compatible and constitute most of the work. Run the prereleases against a branch to discover what breaks in *your* code, keep that branch rebased, and adopt after a few patch versions when the ecosystem packages you depend on have published compatible releases. Being early on a framework major buys nothing that being second does not, and the risk is entirely one-sided.</details>
+**24.** Scenario — v12 has been stable for months, and a team on v11 asks whether to upgrade now. Evaluate it.
+<details><summary>Answer</summary>Upgrade, and keep it a version change rather than a rewrite. The early-adopter risk is gone: v12 has had several minor releases, v11 has moved to npm's `legacy` tag, and the ecosystem packages accept both majors. Check the prerequisites first — Node 20.19+ or 22.12+ (24.9+ if Jest loads the packages), and TypeScript 6 for the CLI. Read the breaking changes that only show at startup or in behaviour: hook order within a module, `@Optional()` on subclasses, Joi 18 for config. Then run `nest upgrade --dry-run` and stay on CommonJS, because the upgrade does not require ESM. Treat ESM, Vitest, oxlint, and Standard Schema as separate, later decisions, each on its own branch, so any regression belongs to exactly one change.</details>
 
-**25.** Scenario — With Standard Schema arriving, should you migrate an existing `class-validator` codebase to Zod?
-<details><summary>Answer</summary>Not as a project in its own right. The validation layer is one where regressions fail open — an accidentally weakened rule accepts bad data silently rather than erroring (→ Ch 14) — so a wholesale rewrite carries a specific, high-consequence risk in exchange for benefits that are real but incremental. Both approaches will be supported, so there is no forcing function. Use Zod for new endpoints where inference genuinely helps: deeply nested payloads, schemas shared with a TypeScript frontend, or validation needed outside a request context. Leave working DTOs alone, and if you do convert one, keep the old tests and add tests asserting rejection for every rule, since that is the only way to detect a rule that quietly stopped applying.</details>
+**25.** Scenario — Now that v12 supports Standard Schema, should you migrate an existing `class-validator` codebase to Zod?
+<details><summary>Answer</summary>Not as a project in its own right. The validation layer is one where regressions fail open — an accidentally weakened rule accepts bad data silently rather than erroring (→ Ch 14) — so a wholesale rewrite carries a specific, high-consequence risk in exchange for benefits that are real but incremental. Both approaches are supported, with no plan to remove the decorator path, so there is no forcing function. Use Zod for new endpoints where inference genuinely helps: deeply nested payloads, schemas shared with a TypeScript frontend, or validation needed outside a request context. Leave working DTOs alone, and if you do convert one, keep the old tests and add tests asserting rejection for every rule, since that is the only way to detect a rule that quietly stopped applying.</details>
 
 ---
 
 ## Chapter Summary
 
 - NestJS 11's breaking changes are Node 20, Express 5 route syntax, reversed termination hook order, and `cache-manager` v6's millisecond TTLs — and the route syntax is the one that stops a deploy.
-- NestJS 12 rests on full ESM, Standard Schema in route decorators, Vitest for new ESM projects, and Rspack plus oxlint in the toolchain.
-- ESM is the expensive pillar: it removes `require` and `__dirname` and requires explicit `.js` extensions on relative imports, which fail at runtime rather than at compile time.
+- NestJS 12 (stable since August 2026) rests on ESM-only packages, Standard Schema in route decorators, Vitest for new ESM projects, and Rspack plus oxlint in the toolchain. Its quieter changes — hook order within a module, `@Optional()` on subclasses, Joi 18 for config — are the ones that slip past the compiler.
+- `latest` on npm is v12, so a v11 app must install `@nestjs/*` packages with explicit versions or meet `ERESOLVE`, or a v12-era major that installs silently.
+- Moving your own code to ESM is optional, since CommonJS apps load the packages through `require(esm)` on Node 20.19+ or 22.12+. It is the expensive part when you do it: it removes `require` and `__dirname` and requires explicit `.js` extensions on relative imports — a compile error under `tsc`, but a runtime `ERR_MODULE_NOT_FOUND` with builders that skip type-checking.
 - Decorators and dependency injection are unaffected by ESM, which is the most common and least founded upgrade fear.
 - Most of the migration can be done now on v11 — removing `require`, moving to `NodeNext`, auditing dependencies — without touching the framework version.
 - Standard Schema is worth adopting for new endpoints where type inference helps, and rewriting a working `class-validator` layer is a fail-open risk taken for an incremental gain.
@@ -469,7 +487,7 @@ Produce the document your team would actually use to plan the v12 upgrade.
 
 - An automated audit reporting ESM blockers, Express 5 route issues, and deprecated packages, exiting non-zero only on blockers.
 - A dependency table listing ESM support and last release date for every direct dependency.
-- A branch running the `next` prereleases with a record of exactly what broke.
+- A branch upgraded with `nest upgrade`, still on CommonJS, with a record of exactly what broke.
 - An effort estimate per category, separating work that can be done now on v11 from work that requires v12.
 - A recommended sequence and a go/no-go criterion for adoption.
 

@@ -11,7 +11,7 @@
 
 ## 10.1 The One Rule That Matters
 
-> **`this` is determined by *how a function is called*, not where it is defined.**
+**`this` is determined by *how a function is called*, not where it is defined.**
 
 The single exception is arrow functions, which have no `this` of their own and inherit it lexically.
 
@@ -248,8 +248,8 @@ Two things to notice: arrow callbacks preserve `this`, and a single `AbortContro
 **4.** MCQ — `this` in a static method is: a) the instance b) the class c) undefined d) globalThis
 <details><summary>Answer</summary>**b)**</details>
 
-**5.** MCQ — Can you rebind an arrow function's `this` with `call`? a) yes b) no
-<details><summary>Answer</summary>**b)**</details>
+**5.** MCQ — `call`, `apply` and `bind` on an arrow function: a) rebind its `this` b) throw a `TypeError` c) ignore the `this` argument but still pass the others d) work only through `bind`
+<details><summary>Answer</summary>**c)** An arrow has no `this` of its own, so the first argument is ignored. The rest still arrive, and `bind` can still pre-fill them.</details>
 
 **6.** MCQ — In a module's top-level scope, `this` is: a) `globalThis` b) `undefined` c) `module` d) `{}`
 <details><summary>Answer</summary>**b)**</details>

@@ -157,10 +157,10 @@ findOne(@Param('id') id: string): Promise<UserDto> {
 
 Two conditions must both hold, and missing either produces silent failure:
 
-**The returned value must be an instance of the decorated class.** A plain object from an ORM has no decorators attached, so nothing is excluded:
+**The returned value must be an instance of the decorated class.** A repository never returns a `UserDto`. A TypeORM entity is an instance of the entity class, and a Prisma or raw-SQL row is a plain object. Neither carries `UserDto`'s decorators, so nothing is excluded:
 
 ```ts
-// ❌ A plain object — @Exclude() has nothing to act on, passwordHash leaks
+// ❌ Not a UserDto — its @Exclude() has nothing to act on, passwordHash leaks
 return await this.repo.findOne(id);
 
 // ✅ A real instance
@@ -247,7 +247,7 @@ Because interceptors run before pipes, the key is built from unvalidated input. 
 
 **Mistake: expecting an interceptor to transform a `@Res()` handler's response.** That handler writes the response itself; nothing flows back.
 
-**Mistake: `ClassSerializerInterceptor` on plain objects.** The decorators live on a class, so a raw ORM row is serialized untouched and excluded fields leak.
+**Mistake: `ClassSerializerInterceptor` on plain objects.** The decorators live on a class, so anything that is not an instance of it — a Prisma row, a raw query result, a TypeORM entity — is serialized untouched and excluded fields leak.
 
 **Mistake: cache keys without the principal.** Two users hitting the same URL share an entry, which leaks data.
 
@@ -441,7 +441,7 @@ return next.handle().pipe(tap(() => this.log('done')));
 <details><summary>Answer</summary>No. Interceptors precede pipes, so returning early skips validation and the handler.</details>
 
 **15.** Output — A DTO has `@Exclude() passwordHash`, the interceptor is applied, but the service returns `repo.findOne()` directly. What does the client see?
-<details><summary>Answer</summary>The `passwordHash`. The returned value is a plain object, not a `UserDto` instance, so there are no decorators to apply.</details>
+<details><summary>Answer</summary>The `passwordHash`. `repo.findOne()` returns a TypeORM entity or a plain row, never a `UserDto`, so `UserDto`'s `@Exclude()` never runs. Decorators apply only to instances of the class that carries them.</details>
 
 **16.** Debug — Latency dashboards show p99 of 40ms while users report timeouts. Cause?
 <details><summary>Answer</summary>The metrics interceptor uses `tap(fn)`, so only successful requests are recorded — the slow and failing ones are absent entirely.</details>
@@ -535,7 +535,7 @@ Converting at the service boundary means every consumer — HTTP, queue, GraphQL
 
 1. Write a metrics interceptor with `tap(fn)`, generate failures, then fix it with `tap({ next, error })` and compare the recorded data.
 2. Build a caching interceptor without the user in the key and demonstrate the leak with two accounts.
-3. Return an ORM entity through `ClassSerializerInterceptor` and confirm `@Exclude()` does nothing, then fix it with `plainToInstance`.
+3. Return an ORM entity through `ClassSerializerInterceptor` and confirm `UserDto`'s `@Exclude()` does nothing, then fix it with `plainToInstance`.
 4. Register three interceptors and log entry and exit to observe the nesting.
 5. Place a metrics interceptor inside and then outside a timeout interceptor, and compare what each records for a timing-out endpoint.
 

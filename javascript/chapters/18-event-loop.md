@@ -269,7 +269,7 @@ The critical line is the macrotask yield. Awaiting a resolved promise would only
 **10.** Short — How do you truly parallelize CPU work?
 <details><summary>Answer</summary>Web Workers (browser) or `worker_threads` / child processes (Node).</details>
 
-**11.** Output —
+**11.** Output — What prints?
 ```js
 console.log('a');
 setTimeout(() => console.log('b'));
@@ -278,7 +278,7 @@ console.log('d');
 ```
 <details><summary>Answer</summary>`a d c b`</details>
 
-**12.** Output —
+**12.** Output — What prints?
 ```js
 async function f() { console.log(1); await null; console.log(2); }
 f();
@@ -286,7 +286,7 @@ console.log(3);
 ```
 <details><summary>Answer</summary>`1 3 2`</details>
 
-**13.** Output —
+**13.** Output — What prints?
 ```js
 setTimeout(() => console.log('t1'));
 Promise.resolve().then(() => { console.log('p1'); setTimeout(() => console.log('t2')); });
@@ -294,7 +294,7 @@ Promise.resolve().then(() => console.log('p2'));
 ```
 <details><summary>Answer</summary>`p1 p2 t1 t2`</details>
 
-**14.** Output —
+**14.** Output — What prints?
 ```js
 for (let i = 0; i < 3; i++) {
   setTimeout(() => console.log('T', i));
@@ -303,7 +303,7 @@ for (let i = 0; i < 3; i++) {
 ```
 <details><summary>Answer</summary>`P 0, P 1, P 2, T 0, T 1, T 2`</details>
 
-**15.** Output —
+**15.** Output — What prints?
 ```js
 console.log(1);
 (async () => { console.log(2); await new Promise(r => setTimeout(r)); console.log(3); })();

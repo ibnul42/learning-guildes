@@ -13,7 +13,7 @@
 ## 25.1 A Gateway Is a Controller for Sockets
 
 ```bash
-npm i @nestjs/websockets @nestjs/platform-socket.io socket.io
+npm i @nestjs/websockets@11 @nestjs/platform-socket.io@11 socket.io
 ```
 
 ```ts
@@ -198,7 +198,7 @@ Validation needs an explicit pipe, because there is no global HTTP pipe on this 
 handleMessage(@MessageBody() dto: SendMessageDto) {}
 ```
 
-Errors use `WsException` and a `BaseWsExceptionFilter`, and there is no status code — an unhandled error in a handler **disconnects nothing and reports nothing** unless you handle it:
+Errors use `WsException` and a `BaseWsExceptionFilter`, and there is no status code. An error in a handler never disconnects the socket. The default filter replies with an `exception` event, `{ status: 'error', message, cause }`. A `WsException` sends its own message; anything else sends a generic `'Internal server error'` and is logged on the server. `cause` echoes the event name and the client's whole payload back to it, and the client's acknowledgement callback is never called. A filter of your own sets the shape your client codes against:
 
 ```ts
 @Catch()
@@ -426,7 +426,7 @@ The decision worth defending is tracking presence as a *set* of socket ids in Re
 <details><summary>Answer</summary>Everyone in the room except the sender.</details>
 
 **14.** Output — A handler throws a plain `Error` with no filter registered. What does the client see?
-<details><summary>Answer</summary>Nothing useful — there is no status code channel, and without a filter the error is not delivered as a message.</details>
+<details><summary>Answer</summary>An `exception` event carrying `{ status: 'error', message: 'Internal server error', cause: { pattern, data } }`. The default `BaseWsExceptionFilter` hides the real message, logs the error on the server and leaves the socket connected. There is no status code, and the acknowledgement callback is never called, so a client that only waits for the ack never hears back.</details>
 
 **15.** Output — Three replicas, no Redis adapter, 300 connected users evenly spread. A broadcast reaches how many?
 <details><summary>Answer</summary>About 100 — only those on the emitting instance.</details>

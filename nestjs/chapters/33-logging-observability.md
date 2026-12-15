@@ -184,7 +184,7 @@ async generateReport(id: string): Promise<Buffer> {
 ## 33.5 Health Checks
 
 ```bash
-npm i @nestjs/terminus
+npm i @nestjs/terminus@11
 ```
 
 Liveness and readiness answer different questions, and conflating them causes outages:
@@ -194,7 +194,7 @@ Liveness and readiness answer different questions, and conflating them causes ou
 **Readiness** — should this instance receive traffic right now? Failing it removes the instance from rotation temporarily.
 
 ```ts
-@Controller('health')
+@Controller({ path: 'health', version: VERSION_NEUTRAL })   // no /api, no /v1: probes stay put
 export class HealthController {
   @Get('live')
   @HealthCheck()
@@ -370,7 +370,7 @@ export function withJobContext<T>(
 
 ```ts
 // src/health/health.controller.ts
-@Controller('health')
+@Controller({ path: 'health', version: VERSION_NEUTRAL })
 export class HealthController {
   constructor(
     private readonly health: HealthCheckService,

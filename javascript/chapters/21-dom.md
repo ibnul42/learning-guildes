@@ -262,7 +262,7 @@ The read/write split and the `requestAnimationFrame` coalescing are what keep th
 **10.** Short — When is `closest()` the right tool?
 <details><summary>Answer</summary>Event delegation — finding which logical component a clicked descendant belongs to.</details>
 
-**11.** Output —
+**11.** Output — What prints?
 ```js
 document.body.innerHTML = '<p>a</p>';
 const p = document.querySelector('p');
@@ -271,7 +271,7 @@ console.log(document.contains(p));
 ```
 <details><summary>Answer</summary>`false` — `+=` rebuilt the subtree, so the original `p` is detached.</details>
 
-**12.** Output —
+**12.** Output — What prints?
 ```js
 const list = document.getElementsByTagName('li');
 console.log(list.length);          // say 3
@@ -283,7 +283,7 @@ console.log(list.length);
 **13.** Output — `el.dataset.userId = 5; console.log(el.getAttribute('data-user-id'), typeof el.dataset.userId);`
 <details><summary>Answer</summary>`'5' 'string'` — dataset values are always strings.</details>
 
-**14.** Output —
+**14.** Output — What prints?
 ```js
 const d = document.createElement('div');
 d.innerHTML = '<b>hi</b>';

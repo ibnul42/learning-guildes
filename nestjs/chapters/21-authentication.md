@@ -29,7 +29,7 @@ The credential that carries identity is the interesting part, and it is where th
 `@nestjs/passport` wraps Passport so a strategy becomes a provider:
 
 ```bash
-npm i @nestjs/passport passport @nestjs/jwt passport-jwt passport-local argon2
+npm i @nestjs/passport@11 passport @nestjs/jwt@11 passport-jwt passport-local argon2
 npm i -D @types/passport-jwt @types/passport-local
 ```
 

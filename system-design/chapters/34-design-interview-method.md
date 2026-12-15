@@ -318,7 +318,7 @@ there, and explanation is what the interview is measuring.
 **4.** MCQ — Which estimate is most useful? a) "11,574.07 requests per second" b) "~12 k reads/s at peak, so reads must come from a cache" c) "A lot of traffic" d) "It depends"
 <details><summary>Answer</summary>**b)** A rounded number tied to a design decision.</details>
 
-**5.** MCQ — Which answer best demonstrates depth? a) "We'll use Kafka" b) "Events are keyed by order ID so per-order order is preserved; consumers commit offsets after the database transaction, with an inbox for duplicates" c) "We'll make it scalable" d) "We'll use microservices"
+**5.** MCQ — Which answer best demonstrates depth? a) "We'll use Kafka" b) "Events are keyed by order ID so each order's events stay in sequence; consumers commit offsets after the database transaction, with an inbox for duplicates" c) "We'll make it scalable" d) "We'll use microservices"
 <details><summary>Answer</summary>**b)** Mechanism, ordering, and delivery semantics — not a product name.</details>
 
 **6.** MCQ — What distinguishes staff-level expectations from senior? a) More boxes b) Framing in business terms, strategic trade-offs (build vs buy, cost), evolution, and knowing where not to add complexity c) Faster drawing d) Knowing more products

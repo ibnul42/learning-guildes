@@ -130,6 +130,8 @@ Errors come back as a 400 with per-field messages:
 
 In production, `disableErrorMessages: true` hides these. That is a real trade-off — it stops leaking your schema, and it makes client-side debugging much harder. A better middle ground is a custom `exceptionFactory` that returns field names and codes without internal detail.
 
+> ⚠️ **v12** — Nest 12 adds a second path: a Zod, Valibot, or ArkType schema passed as `@Body({ schema })` and checked by `StandardSchemaValidationPipe`. Everything in this chapter still applies to `class-validator` DTOs, which v12 keeps supporting. A schema without that pipe registered validates nothing (→ [Ch 36](36-nestjs-11-to-12.md)).
+
 ---
 
 ## 14.4 Writing DTOs

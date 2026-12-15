@@ -1461,7 +1461,7 @@ const dedupe = (key, fn) => {
 **Q231. *(Junior)* ESM vs CommonJS — name four differences.**
 <details><summary>Answer</summary>ESM is static and parse-time, asynchronous, gives live bindings, and is tree-shakeable. CommonJS is dynamic and runtime, synchronous, copies values, and mostly isn't. ESM also supports top-level `await`; CJS has `__dirname` and `require` in exchange.
 
-**Follow-up:** Why can't `require` load an ESM module?</details>
+**Follow-up:** Node 22.12+ lets `require` load an ES module. When does it still throw, and why?</details>
 
 **Q232. *(Junior)* What is a default export and when would you avoid it?**
 <details><summary>Answer</summary>One unnamed export per module, imported with any name. Avoid it when consistency of naming matters — named exports are refactorable, autocomplete better, and can't be silently renamed at each import site. A single-class or single-function module is the reasonable case for default.
@@ -1593,7 +1593,7 @@ const dedupe = (key, fn) => {
 **Follow-up:** How would you implement an LRU in twenty lines?  (A `Map` — insertion order is LRU order if you delete and re-set on access.)</details>
 
 **Q257. *(Mid)* Which JavaScript performance advice is out of date?**
-<details><summary>Answer</summary>Caching `array.length` in loops (the JIT hoists it), `++i` over `i++` (identical), `try`/`catch` preventing optimisation (untrue since 2016), string concatenation needing an array join (engines use ropes), and bitwise tricks beating `Math.floor` (same speed, and wrong above 2³¹). What still holds: send less JavaScript, avoid unnecessary layout, don't block the main thread, pick the right data structure.
+<details><summary>Answer</summary>Caching `array.length` in loops (the JIT hoists it), `++i` over `i++` (identical), `try`/`catch` preventing optimisation (untrue since 2016), string concatenation needing an array join (engines use ropes), and bitwise tricks beating `Math.floor` (a nanosecond per call at best, and wrong for negatives and above 2³¹). What still holds: send less JavaScript, avoid unnecessary layout, don't block the main thread, pick the right data structure.
 
 **Follow-up:** How would you disprove one of those in five minutes?</details>
 
@@ -2033,7 +2033,7 @@ const run = async (middleware, context) => {
 **Follow-up:** What if analytics show 2% on a browser that needs ES5?</details>
 
 **Q338. *(Senior)* Would you adopt `Temporal` now?**
-<details><summary>Answer</summary>The API, yes — behind the official polyfill, because correct date arithmetic today plus a free upgrade later is a good trade, and `Date`'s bugs are real bugs. But the polyfill is tens of kilobytes, so I'd measure the impact and load it only on routes doing date maths if that matters. Not native `Temporal`: it shipped in Firefox first and remains flagged or absent elsewhere. Critically, I'd keep the conversion at the boundary — parse on input, format on output — so the eventual switch to native touches no business logic.
+<details><summary>Answer</summary>The API, yes — behind the official polyfill, because correct date arithmetic today plus a free upgrade later is a good trade, and `Date`'s bugs are real bugs. But the polyfill is tens of kilobytes, so I'd measure the impact and load it only on routes doing date maths if that matters. Not native-only `Temporal` yet: Firefox 139+, Chrome 144+ and Node 26+ have it, but Node 22 and 24 don't, and Safari has lagged. Critically, I'd keep the conversion at the boundary — parse on input, format on output — so the eventual switch to native touches no business logic.
 
 **Follow-up:** What's the migration risk?</details>
 

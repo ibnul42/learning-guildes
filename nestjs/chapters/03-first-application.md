@@ -15,13 +15,15 @@
 Install the CLI globally, then scaffold:
 
 ```bash
-npm i -g @nestjs/cli
+npm i -g @nestjs/cli@11    # pin the major: `latest` is v12, which scaffolds a different project
 nest new task-api          # prompts for a package manager, then installs
 cd task-api
 npm run start:dev          # watch mode on http://localhost:3000
 ```
 
 `nest new` is not just `mkdir`. It generates a TypeScript configuration that already has `experimentalDecorators` and `emitDecoratorMetadata` enabled (→ [Ch 2](02-typescript-decorators.md)), an ESLint and Prettier setup, a Jest configuration for unit and e2e tests, and a working four-file application. Reproducing that by hand is an afternoon.
+
+> ⚠️ **v12** — The v12 CLI's `nest new` first asks for ESM or CommonJS. It generates oxlint instead of ESLint, Vitest instead of Jest for an ESM project, and needs TypeScript 6 (→ [Ch 36](36-nestjs-11-to-12.md)).
 
 The scripts you will actually use:
 
@@ -69,7 +71,7 @@ Four of these deserve more than a line.
   "sourceRoot": "src",
   "compilerOptions": {
     "deleteOutDir": true,        // clear dist/ before each build — prevents stale-file bugs
-    "webpack": false             // set true for HMR; v12 replaces webpack with Rspack
+    "webpack": false             // set true for HMR; v12 deprecates webpack in favour of Rspack
   }
 }
 ```
@@ -180,7 +182,7 @@ async function bootstrap() {
     credentials: true,
   });
 
-  app.setGlobalPrefix('api', { exclude: ['health'] });       // /api/*, but /health stays put
+  app.setGlobalPrefix('api', { exclude: ['health'] });       // /api/*, except health (see below)
 
   app.enableVersioning({ type: VersioningType.URI, defaultVersion: '1' });   // /api/v1/*
 
@@ -210,6 +212,8 @@ The three that people most often get wrong:
 **`enableShutdownHooks()` is opt-in.** Without it, `onApplicationShutdown` and `onModuleDestroy` never run on `SIGTERM`, so your database pool is not drained and in-flight requests are cut off mid-response. In Kubernetes this shows up as intermittent 502s during every deploy.
 
 **`origin: true` reflects any origin.** It is a development convenience that reaches production regularly. Read the allowed list from configuration.
+
+> ⚠️ **Gotcha** — `exclude` removes only the global prefix. URI versioning still applies, so with `defaultVersion: '1'` the health controller answers at `/v1/health`, not `/health`, and probes configured for `/health` get a 404. Make it version-neutral as well: `@Controller({ path: 'health', version: VERSION_NEUTRAL })`.
 
 > ⚠️ **Gotcha** — NestJS 11 **reversed the order of termination lifecycle hooks**. Shutdown now unwinds in the opposite direction to previous versions, so a module that assumed a dependency was still alive during its own teardown can now find it already destroyed. If you are upgrading, audit anything that does work in `onModuleDestroy`.
 
@@ -408,7 +412,7 @@ The decision worth defending is the fixed ten-second sleep, which looks like a h
 <details><summary>Answer</summary>`400`, with a message naming `isAdmin` as a property that should not exist.</details>
 
 **14.** Output — `app.setGlobalPrefix('api', { exclude: ['health'] })` plus `enableVersioning({ type: VersioningType.URI, defaultVersion: '1' })`. What paths serve `@Controller('tasks') @Get()` and a health controller at `@Controller('health')`?
-<details><summary>Answer</summary>`/api/v1/tasks` and `/health`. The exclusion removes both the prefix and versioning for that route, which is what probes and load balancers expect.</details>
+<details><summary>Answer</summary>`/api/v1/tasks` and `/v1/health`. `exclude` removes only the global prefix; versioning still applies. Probes and load balancers expect `/health`, so the health controller also needs `version: VERSION_NEUTRAL`.</details>
 
 **15.** Output — A provider's `onApplicationShutdown` logs a message. The container receives SIGTERM and `enableShutdownHooks()` was never called. What is logged?
 <details><summary>Answer</summary>Nothing. The process exits without running termination hooks.</details>
@@ -449,7 +453,7 @@ void bootstrap();
 <details><summary>Answer</summary>
 
 ```ts
-@Controller('health')
+@Controller({ path: 'health', version: VERSION_NEUTRAL })   // no /api, no /v1
 export class HealthController {
   constructor(private readonly shutdown: ShutdownService) {}
 
@@ -524,7 +528,7 @@ Build a small service whose only job is to demonstrate a correct production boot
 
 **Requirements:**
 
-- `GET /health/live` and `GET /health/ready`, both excluded from the global prefix.
+- `GET /health/live` and `GET /health/ready`, both excluded from the global prefix and version-neutral.
 - Readiness flips to 503 on SIGTERM, then the process waits a configurable drain period.
 - Global validation with whitelisting, and URI versioning with `/api/v1`.
 - CORS origins read from an environment variable, defaulting to deny.

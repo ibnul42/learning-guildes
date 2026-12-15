@@ -176,6 +176,8 @@ class TodoList extends Component {
     this.on(document, 'keydown', (e) => { if (e.key === 'Escape') this.clearSelection(); });
   }
 }
+
+const todoList = new TodoList(document.querySelector('#todos'));
 // One call cleans up everything:
 todoList.destroy();
 ```
@@ -196,8 +198,8 @@ todoList.destroy();
 **4.** MCQ — `passive: true` means: a) fires later b) won't call `preventDefault` c) capture phase d) once only
 <details><summary>Answer</summary>**b)**</details>
 
-**5.** MCQ — `CustomEvent` bubbles by default: a) true b) false
-<details><summary>Answer</summary>**b)** You must set `bubbles: true`.</details>
+**5.** MCQ — `new CustomEvent('saved')` is created with: a) `bubbles` and `cancelable` both `true` b) `bubbles` only c) `cancelable` only d) neither
+<details><summary>Answer</summary>**d)** Both default to `false`. Pass `bubbles: true` so delegated listeners above the target see it, and `cancelable: true` if listeners may call `preventDefault()`.</details>
 
 **6.** Short — What is event delegation and why use it?
 <details><summary>Answer</summary>One listener on a common ancestor handles events from many descendants via `e.target.closest()`. Constant memory, and it automatically covers dynamically added elements.</details>
@@ -214,7 +216,7 @@ todoList.destroy();
 **10.** Short — Best modern way to clean up many listeners?
 <details><summary>Answer</summary>Register all with a shared `AbortController` signal and call `abort()`.</details>
 
-**11.** Output —
+**11.** Output — What prints?
 ```html
 <div id="o"><button id="i">x</button></div>
 ```
@@ -225,7 +227,7 @@ i.click();
 ```
 <details><summary>Answer</summary>`i` then `o i o` — target stays the button, currentTarget differs.</details>
 
-**12.** Output —
+**12.** Output — What prints?
 ```js
 el.addEventListener('click', () => console.log(1), true);
 el.addEventListener('click', () => console.log(2));
@@ -233,7 +235,7 @@ el.click();
 ```
 <details><summary>Answer</summary>`1 2` — on the target itself, listeners fire in registration order regardless of the capture flag.</details>
 
-**13.** Output —
+**13.** Output — What prints?
 ```js
 el.addEventListener('click', () => console.log('a'), { once: true });
 el.click(); el.click();

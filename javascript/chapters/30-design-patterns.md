@@ -99,8 +99,10 @@ The class form only adds lazy initialisation:
 class Connection {
   static #instance = null;
   static get instance() { return Connection.#instance ??= new Connection(); }
-  #constructor() {}     // (illustrative — JS can't truly prevent `new`)
+  // No private constructors in JS: `new Connection()` still works, so "one instance" is a convention
 }
+
+Connection.instance === Connection.instance;   // true
 ```
 
 *Earns its keep* rarely. *Cheaper alternative:* a module export, or explicit dependency injection —
@@ -563,7 +565,7 @@ unlikely.
 **12.** Short — What is the real benefit of the Repository pattern?
 <details><summary>Answer</summary>Query code lives in one file, so a schema change has one blast radius. Database portability is the advertised benefit and almost never the realised one.</details>
 
-**13.** Output —
+**13.** Output — What prints?
 ```js
 const e = new Emitter();
 const off = e.on('x', () => console.log('a'));
@@ -572,7 +574,7 @@ e.emit('x'); e.emit('x');
 ```
 <details><summary>Answer</summary>`a b` then `b` — the first emit runs both from the copied set, and `a` is gone by the second.</details>
 
-**14.** Output —
+**14.** Output — What prints?
 ```js
 const withA = (f) => (...a) => { console.log('A'); return f(...a); };
 const withB = (f) => (...a) => { console.log('B'); return f(...a); };
@@ -580,7 +582,7 @@ withA(withB(() => console.log('core')))();
 ```
 <details><summary>Answer</summary>`A B core` — the outermost decorator runs first.</details>
 
-**15.** Output —
+**15.** Output — What prints?
 ```js
 const p = new Proxy({}, { get: (t, k) => (k in t ? t[k] : `no ${String(k)}`) });
 p.a = 1;
@@ -588,7 +590,7 @@ console.log(p.a, p.b);
 ```
 <details><summary>Answer</summary>`1 'no b'` — the `set` is untrapped so it lands normally; the missing key hits the `get` trap.</details>
 
-**16.** Output —
+**16.** Output — What prints?
 ```js
 class A { greet() { return 'A'; } }
 const M = (B) => class extends B { greet() { return `M(${super.greet()})`; } };

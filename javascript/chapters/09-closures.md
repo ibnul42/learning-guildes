@@ -11,7 +11,7 @@
 
 ## 9.1 What a Closure Is
 
-> A **closure** is a function bundled with a reference to its lexical environment — the scope where it was *created*.
+A **closure** is a function bundled with a reference to its lexical environment — the scope where it was *created*.
 
 Every JavaScript function is a closure. The term matters when the function *outlives* the scope it captured.
 

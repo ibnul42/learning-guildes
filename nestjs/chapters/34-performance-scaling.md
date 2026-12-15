@@ -271,7 +271,7 @@ export class StatsService implements OnModuleDestroy {
   }
 
   async onModuleDestroy(): Promise<void> {
-    await this.pool.destroy();      // otherwise the process will not exit
+    await this.pool.close();        // drain in-flight tasks; destroy() would reject them
   }
 }
 ```
@@ -356,7 +356,7 @@ The decision worth defending is applying the cache last rather than first. Cachi
 <details><summary>Answer</summary>Doubles it. Replicas multiply queries; they do not reduce them.</details>
 
 **14.** Output — A Piscina pool is created and never destroyed. What happens when the app shuts down?
-<details><summary>Answer</summary>The process does not exit — the worker threads keep it alive. Destroy the pool in `onModuleDestroy`.</details>
+<details><summary>Answer</summary>Usually nothing dramatic: Piscina doesn't hold the process open for idle workers, so it exits normally. A task still running does keep it alive until it finishes, so shutdown silently waits on it, or the orchestrator kills it mid-task at the grace-period deadline. Decide explicitly in `onModuleDestroy`: `await pool.close()` drains in-flight tasks, and `pool.destroy()` rejects them.</details>
 
 **15.** Output — `maxThreads: cpus().length` for a worker pool. What is the cost?
 <details><summary>Answer</summary>The main thread competes with workers for cores, so event-loop lag rises under load. Leave one core for the event loop.</details>
@@ -387,7 +387,7 @@ private readonly pool = new Piscina({
 
 compute(input: Input): Promise<Stats> { return this.pool.run(input); }
 
-async onModuleDestroy() { await this.pool.destroy(); }
+async onModuleDestroy() { await this.pool.close(); }   // drain, rather than abort, on shutdown
 ```
 </details>
 

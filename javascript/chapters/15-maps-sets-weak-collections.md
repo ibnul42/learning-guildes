@@ -235,7 +235,7 @@ Both operations are O(1). Doing this with an array would make eviction O(n).
 **10.** Short — Why is `Map` faster for frequent deletes?
 <details><summary>Answer</summary>`delete` on a plain object can force the engine into slower dictionary mode; `Map` is designed for it.</details>
 
-**11.** Output —
+**11.** Output — What prints?
 ```js
 const m = new Map();
 m.set(NaN, 'a').set(0, 'b').set(-0, 'c');
@@ -246,14 +246,14 @@ console.log(m.size, m.get(NaN), m.get(0));
 **12.** Output — `console.log(new Set([{a:1},{a:1}]).size);`
 <details><summary>Answer</summary>`2` — different object identities.</details>
 
-**13.** Output —
+**13.** Output — What prints?
 ```js
 const m = new Map([['b',1],['a',2]]);
 console.log([...m.keys()]);
 ```
 <details><summary>Answer</summary>`['b','a']` — insertion order, not sorted (unlike an object with integer-like keys).</details>
 
-**14.** Output —
+**14.** Output — What prints?
 ```js
 const s = new Set([1,2,3]);
 for (const x of s) if (x === 2) s.add(4);

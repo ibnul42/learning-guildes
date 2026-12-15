@@ -23,7 +23,7 @@ const host = process.env.DB_HOST;
 The fix is to validate the whole environment once, at startup, and refuse to boot if anything required is missing or malformed. A deploy that cannot start is a visible, immediate, recoverable failure. A deploy that starts and then misbehaves is an incident.
 
 ```bash
-npm i @nestjs/config joi
+npm i @nestjs/config@4 joi
 ```
 
 ```ts
@@ -50,9 +50,11 @@ ConfigModule.forRoot({
 });
 ```
 
-`abortEarly: false` matters more than it looks. With the default, fixing a broken deploy becomes a sequence of restart-and-discover-the-next-missing-variable cycles; with it, you get the full list at once.
+`abortEarly: false` matters more than it looks, and its default is a trap. `@nestjs/config` uses `{ abortEarly: false, allowUnknown: true }` only when you pass no `validationOptions` at all. Pass the object for any reason and it replaces those defaults, so Joi's own `abortEarly: true` comes back and fixing a broken deploy becomes a sequence of restart-and-discover-the-next-missing-variable cycles. Whenever you pass `validationOptions`, set `abortEarly: false` in it.
 
-`allowUnknown: true` is required in practice — the schema describes *your* variables, and the environment always contains `PATH`, `HOME`, and hundreds more.
+`allowUnknown: true` is required in practice — the schema describes *your* variables, and the environment always contains `PATH`, `HOME`, and hundreds more. `@nestjs/config` fills it in if you leave it out (it does not do the same for `abortEarly`), but writing it down documents the intent.
+
+> ⚠️ **v12** — `@nestjs/config` 12 validates through Standard Schema: `validationSchema` also accepts Zod or Valibot, and a Joi schema needs Joi 18. Joi's own options move to `validationOptions.libraryOptions`, which is merged over `{ abortEarly: false, allowUnknown: true }`, so the replaced-defaults trap above is gone. Config 12 also installs into a Nest 11 app, which is why the install line pins `@4` (→ [Ch 36](36-nestjs-11-to-12.md)).
 
 > ⚠️ **Gotcha** — `ConfigModule.forRoot()` reads `.env` when the module initialises. Anything evaluated earlier — a `useValue` provider built at import time, a module-scope `new Client(process.env.KEY)` — sees `undefined` (→ [Ch 8](08-custom-providers.md)). Configuration-derived values must come from a factory.
 
@@ -231,7 +233,7 @@ secret: process.env.JWT_SECRET ?? 'dev-secret',
 
 **Mistake: no validation schema.** A typo in a variable name becomes `undefined` at runtime instead of a startup error.
 
-**Mistake: `abortEarly` left at its default.** You discover missing variables one restart at a time.
+**Mistake: passing `validationOptions` without `abortEarly: false`.** Your object replaces `@nestjs/config`'s defaults, Joi's `abortEarly: true` returns, and you discover missing variables one restart at a time.
 
 **Mistake: fallback secrets.** `?? 'dev-secret'` is an authentication bypass that will reach production.
 
@@ -437,8 +439,8 @@ The decision worth defending is redacting by key *pattern* rather than by an exp
 **12.** Output — `DATABASE_URL` is missing and the schema marks it `required()`. What happens on `npm start`?
 <details><summary>Answer</summary>The application throws during bootstrap with a Joi validation error naming `DATABASE_URL`, and never listens.</details>
 
-**13.** Output — With `abortEarly` at its default and three variables missing, how many are reported?
-<details><summary>Answer</summary>One — the first failure aborts validation, so fixing the config takes three restarts.</details>
+**13.** Output — `validationOptions: { allowUnknown: true }` is passed with no `abortEarly`, and three required variables are missing. How many are reported?
+<details><summary>Answer</summary>One. Passing `validationOptions` replaces `@nestjs/config`'s default `{ abortEarly: false, allowUnknown: true }`, so Joi's own `abortEarly: true` applies and validation stops at the first failure; fixing the config takes three restarts. Omit `validationOptions` entirely and all three are reported.</details>
 
 **14.** Output — A provider uses `useValue: new Client(process.env.API_KEY)` and `.env` defines `API_KEY`. What does the client receive?
 <details><summary>Answer</summary>`undefined`. Module-scope evaluation happens before `ConfigModule` loads the file.</details>

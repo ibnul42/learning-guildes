@@ -96,27 +96,29 @@ Nest's resolution error is more informative than it looks. Learn its anatomy onc
 ```text
 Nest can't resolve dependencies of the TasksService (?, NotificationsService).
 Please make sure that the argument TaskRepository at index [0] is available
-in the TasksModule context.
+in the TasksModule module.
 ```
 
 | Fragment | Meaning |
 |---|---|
 | `TasksService` | the class being constructed |
-| `(?, NotificationsService)` | its constructor parameters; **`?` is the one that failed** |
+| `(?, NotificationsService)` | its constructor parameters by type; **`?` is the one that failed** |
 | `at index [0]` | which parameter position |
 | `TaskRepository` | the token it looked for |
-| `in the TasksModule context` | the module whose visibility was searched |
+| `in the TasksModule module` | the module whose visibility was searched |
 
-The parenthesised list is the most useful part: everything resolved except the `?`. If you see `(?, ?, ?)`, none resolved, which usually means the class has no decorator at all.
+The parenthesised list is the most useful part, read correctly: it names every parameter, and the `?` marks the one this error is about. The other names are not a promise that those parameters resolved — Nest reports the first failure it hits, so fixing it can surface the next one on the following restart. A `+` in the list means that parameter's type was `undefined` when the metadata was emitted.
 
 Four causes, in the order worth checking:
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| All parameters are `?` | no `@Injectable()`, so no metadata | add the decorator |
+| Token named, module named | the token is in no module's `providers` | register it |
 | Token named, module named | not exported by its owner | add to `exports` |
 | Token named, module named | owner not imported | add to `imports` |
-| Token is `Object` | you injected an interface or type alias | use `@Inject(TOKEN)` or an abstract class |
+| No token name, "the current module" | the recorded type is `Object` (an interface or type alias) or `undefined` (an `import type`, or a circular import) | `@Inject(TOKEN)` or an abstract class; a value `import`; break the cycle |
+
+A missing `@Injectable()` is not on the list because it produces no error at all. With no decorator the compiler emits no `design:paramtypes`, Nest calls the constructor with no arguments, and the first method that touches a dependency throws a `TypeError`.
 
 > 💼 **Interview** — Being handed this error and walking it methodically — "index 0 is `TaskRepository`, the context is `TasksModule`, so either `TasksModule` doesn't import the owner or the owner doesn't export it" — is a much stronger signal than knowing the API surface.
 
@@ -151,6 +153,8 @@ record(name: string) {
 ```
 
 Use it for genuinely optional collaborators — telemetry, a cache in front of a working fallback. Do not use it to silence a resolution error you have not understood: you have converted a loud startup failure into a silent runtime one.
+
+> ⚠️ **v12** — A subclass that declares its own constructor no longer inherits its parent's `@Optional()` markers. Nest 12 throws `UnknownDependenciesException` where v11 injected `undefined`, so repeat `@Optional()` on the subclass's parameters (→ [Ch 36](36-nestjs-11-to-12.md)).
 
 `useExisting` creates an **alias** — a second token pointing at the same instance:
 
@@ -404,8 +408,8 @@ console.log(logger === loggerByStringToken);
 **14.** Output — Same as above but with `useClass: LoggerService` instead of `useExisting`. Now what?
 <details><summary>Answer</summary>`false` — `useClass` constructs a separate instance, so the two tokens hold different objects with independent state.</details>
 
-**15.** Output — An error reads `Nest can't resolve dependencies of the AuthService (?, ?, ?)`. What does the all-`?` pattern indicate?
-<details><summary>Answer</summary>No parameter resolved, which almost always means the class is missing `@Injectable()`, so no `design:paramtypes` metadata exists at all.</details>
+**15.** Output — An error reads `Nest can't resolve dependencies of the AuthService (?, +, +). Please make sure that the argument at index [0] is available in the current module.` What do the `+` marks and the missing token name indicate?
+<details><summary>Answer</summary>Those parameter types were `undefined` when the decorator metadata was emitted, so there is no token to name. That almost always means a circular file import (often through a barrel `index.ts`) or an `import type`: the class did not exist at runtime when `AuthService` was decorated. Break the cycle or use a value import; `forwardRef(() => X)` is the last resort.</details>
 
 **16.** Debug — Two modules each register `{ provide: 'CONFIG', useValue: … }`. One module reads the other's values. Cause and fix?
 <details><summary>Answer</summary>String token collision — whichever registration the container resolved last wins for shared consumers. Replace both with exported `Symbol` tokens, which cannot collide.</details>
@@ -487,7 +491,7 @@ export class Dispatcher {
 
 - The container maps tokens to instances; `providers: [X]` is shorthand for `{ provide: X, useClass: X }`, and seeing that makes custom providers unremarkable.
 - Resolution checks the module's own providers, then its imports' exports, then global modules — so both an `exports` and an `imports` entry are required to share a provider.
-- The error message is a diagnosis: the `?` marks the failed parameter, the index locates it, and the named context is the module whose visibility was searched.
+- The error message is a diagnosis: the `?` marks the failed parameter, the index locates it, and the named module is the one whose visibility was searched.
 - It names the consumer rather than the owner, which is why the tempting fix — registering the provider locally — silently creates a second instance.
 - `useExisting` aliases one instance under a second token; `useClass` builds a new one, which turns a deprecation alias into a duplicate-object bug.
 - `ModuleRef` is a service locator that hides dependencies — use it only for genuinely dynamic tokens, and `resolve()` rather than `get()` for scoped providers.

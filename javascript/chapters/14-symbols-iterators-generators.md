@@ -258,8 +258,8 @@ The `break` propagates back through all three generators, letting each clean up.
 
 ## 14.7 Questions
 
-**1.** MCQ — `Symbol('a') === Symbol('a')` is: a) true b) false
-<details><summary>Answer</summary>**b)**</details>
+**1.** MCQ — Which is `true`? a) `Symbol('a') === Symbol('a')` b) `Symbol.for('a') === Symbol.for('a')` c) `Symbol('a').toString() === 'a'` d) `typeof Symbol('a') === 'object'`
+<details><summary>Answer</summary>**b)** Every `Symbol()` call creates a new symbol; the string is only a description. `Symbol.for` reads a global registry, so the same key returns the same symbol. `toString()` gives `'Symbol(a)'`, and `typeof` gives `'symbol'`.</details>
 
 **2.** MCQ — Symbol keys appear in: a) `Object.keys` b) `JSON.stringify` c) `for...in` d) `Object.getOwnPropertySymbols`
 <details><summary>Answer</summary>**d)**</details>

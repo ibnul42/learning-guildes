@@ -210,7 +210,7 @@ export class InfrastructureModule {}
 </details>
 
 ### 11. Diagnose from the error alone  `medium`
-`Nest can't resolve dependencies of the ReportsService (?, MailService). Please make sure that the argument TaskRepository at index [0] is available in the ReportsModule context.` Name the two possible fixes.
+`Nest can't resolve dependencies of the ReportsService (?, MailService). Please make sure that the argument TaskRepository at index [0] is available in the ReportsModule module.` Name the two possible fixes.
 <details><summary>Solution</summary>
 
 Either `TaskRepository` is not in its owning module's `exports`, or `ReportsModule` does not import that module.
@@ -222,7 +222,7 @@ export class TasksModule {}
 @Module({ imports: [TasksModule], providers: [ReportsService] })      // fix B
 export class ReportsModule {}
 ```
-**Why:** the `?` marks the failed parameter, `index [0]` locates it, and the named context is the module whose visibility was searched.
+**Why:** the `?` marks the failed parameter, `index [0]` locates it, and the named module is the one whose visibility was searched.
 **Common wrong answer:** adding `TaskRepository` to `ReportsModule`'s own `providers`. The error goes away and a second instance appears.
 </details>
 
@@ -599,7 +599,7 @@ findFile(@Param('path') path: string) {}
 getReport(@Param('name') name: string, @Param('ext') ext?: string) {}
 ```
 **Why:** Express 5 requires named wildcards and brace syntax for optional segments.
-**Common wrong answer:** assuming the old syntax still works. It throws at startup, and the error names `path-to-regexp` rather than your controller.
+**Common wrong answer:** assuming the old syntax still works. The `?` route throws at startup, and the error names `path-to-regexp` rather than your controller. The bare `*` boots only because Nest auto-converts it to `{*path}` with a warning, which also matches `/files/` with nothing after it.
 </details>
 
 ### 32. Exclude health checks from the global prefix  `easy`
@@ -609,8 +609,11 @@ Probes must stay at `/health` while the API moves to `/api/v1`.
 ```ts
 app.setGlobalPrefix('api', { exclude: ['health', 'metrics'] });
 app.enableVersioning({ type: VersioningType.URI, defaultVersion: '1' });
+
+@Controller({ path: 'health', version: VERSION_NEUTRAL })   // and the same for metrics
+export class HealthController {}
 ```
-**Why:** the exclusion removes both the prefix and versioning, which is what orchestrators and scrapers expect.
+**Why:** `exclude` removes only the prefix, and `VERSION_NEUTRAL` removes the version segment. You need both to keep probes at `/health`, which is what orchestrators and scrapers expect.
 **Common wrong answer:** hard-coding `/api/v1/health` in the probe configuration, which breaks on the next version bump.
 </details>
 
@@ -1222,13 +1225,18 @@ A million rows, live traffic.
 // Migration 1 — instant, metadata only
 await q.query(`ALTER TABLE "tasks" ADD "priority" integer`);
 // Deploy code that writes the column, THEN:
-// Migration 2 — backfill
-await q.query(`UPDATE "tasks" SET "priority" = 0 WHERE "priority" IS NULL`);
-// Migration 3
+// Migration 2 — backfill in batches (transaction = false, so each batch commits)
+let updated: number;
+do {
+  [, updated] = await q.query(`UPDATE "tasks" SET "priority" = 0
+    WHERE "id" IN (SELECT "id" FROM "tasks" WHERE "priority" IS NULL LIMIT 5000)`);
+} while (updated > 0);
+// Migration 3 — scans the table under an exclusive lock; PostgreSQL 12+ skips the scan
+// if a validated CHECK ("priority" IS NOT NULL) constraint already proves it
 await q.query(`ALTER TABLE "tasks" ALTER COLUMN "priority" SET NOT NULL`);
 ```
-**Why:** each step is individually safe and reversible, and none holds a long exclusive lock.
-**Common wrong answer:** one statement with a default, which rewrites the table while holding a lock.
+**Why:** each step is individually safe: the add is metadata-only, the backfill commits in small batches, and the one exclusive lock left is the final check, which a validated `CHECK … NOT VALID` constraint makes instant.
+**Common wrong answer:** one statement with no default, which fails as soon as the table has rows. (If a constant default is acceptable, `ADD … NOT NULL DEFAULT 0` *is* the right answer — it is instant on PostgreSQL 11+. Only a volatile default rewrites the table.)
 </details>
 
 ### 68. Build an index without blocking writes  `easy`
@@ -1788,7 +1796,7 @@ await expect(repo.findById(task.id)).resolves.not.toBeNull();
 expect(notifications.sent).toHaveLength(0);
 ```
 **Why:** this is the only test that pins down a deliberately un-awaited side effect versus an awaited one.
-**Common wrong answer:** a plain mock notifier, which resolves by default — so the suite stays green if someone adds `await`, silently turning a mail outage into a request outage.
+**Common wrong answer:** a plain mock notifier. It returns `undefined`, which `await` passes straight through, so the suite stays green if someone adds `await`, silently turning a mail outage into a request outage.
 </details>
 
 ---

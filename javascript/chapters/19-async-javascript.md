@@ -220,9 +220,9 @@ function waitForEvent(target, event, { signal } = {}) {
 
 **Mistake: the explicit promise anti-pattern.**
 ```js
-// ❌
+// ❌ wraps a promise that already exists, and adds nothing
 return new Promise((res, rej) => getData().then(res).catch(rej));
-// ✅
+// ✅ return it — resolution and rejection already propagate
 return getData();
 ```
 
@@ -326,11 +326,11 @@ Every production data layer needs these five behaviours. Writing them once beats
 **4.** MCQ — The promise executor runs: a) asynchronously b) synchronously c) as a microtask d) on next tick
 <details><summary>Answer</summary>**b)**</details>
 
-**5.** MCQ — Can a settled promise change state? a) yes b) no
-<details><summary>Answer</summary>**b)**</details>
+**5.** MCQ — `new Promise((res, rej) => { res(1); rej(new Error('x')); res(2); })` ends up: a) rejected with `x` b) fulfilled with `2` c) fulfilled with `1` d) throwing a `TypeError`
+<details><summary>Answer</summary>**c)** The first settlement wins. Later `resolve` and `reject` calls are silently ignored, because a settled promise never changes state.</details>
 
-**6.** MCQ — Does `Promise.all` rejecting cancel the other promises? a) yes b) no
-<details><summary>Answer</summary>**b)** They continue running.</details>
+**6.** MCQ — When one promise passed to `Promise.all` rejects, the others: a) are cancelled b) keep running, and `Promise.all` ignores their outcomes c) are awaited before `Promise.all` rejects d) are rejected too
+<details><summary>Answer</summary>**b)** Promises can't be cancelled. `Promise.all` rejects with the first reason straight away; to stop the remaining work, give the tasks an `AbortSignal` and abort it.</details>
 
 **7.** Short — `all` vs `allSettled` vs `race` vs `any`?
 <details><summary>Answer</summary>`all`: all succeed or reject on first failure. `allSettled`: wait for everything, never reject. `race`: first to settle either way. `any`: first to fulfill.</details>
@@ -347,7 +347,7 @@ Every production data layer needs these five behaviours. Writing them once beats
 **11.** Short — Why bound concurrency?
 <details><summary>Answer</summary>Unbounded parallel requests exhaust sockets and connection pools, trigger rate limits, and can degrade the server you're calling.</details>
 
-**12.** Output —
+**12.** Output — What prints?
 ```js
 console.log(1);
 new Promise(r => { console.log(2); r(); }).then(() => console.log(3));
@@ -355,26 +355,26 @@ console.log(4);
 ```
 <details><summary>Answer</summary>`1 2 4 3` — the executor is synchronous.</details>
 
-**13.** Output —
+**13.** Output — What prints?
 ```js
 Promise.resolve(1).then(v => { v + 1; }).then(v => console.log(v));
 ```
 <details><summary>Answer</summary>`undefined` — no `return` in the first `.then`.</details>
 
-**14.** Output —
+**14.** Output — What prints?
 ```js
 Promise.reject(new Error('a')).catch(() => 'b').then(v => console.log(v));
 ```
 <details><summary>Answer</summary>`b` — `catch` returning a value resumes the success path.</details>
 
-**15.** Output —
+**15.** Output — What prints?
 ```js
 async function f() { throw new Error('x'); }
 f().catch(e => console.log('caught', e.message));
 ```
 <details><summary>Answer</summary>`caught x` — a throw in an async function becomes a rejection.</details>
 
-**16.** Output —
+**16.** Output — What prints?
 ```js
 const p = Promise.resolve(1);
 p.then(v => console.log('a', v));
@@ -382,7 +382,7 @@ p.then(v => console.log('b', v));
 ```
 <details><summary>Answer</summary>`a 1` then `b 1` — multiple handlers on one promise all run, in registration order.</details>
 
-**17.** Output —
+**17.** Output — What prints?
 ```js
 async function f() { return Promise.resolve(1); }
 f().then(v => console.log(v));

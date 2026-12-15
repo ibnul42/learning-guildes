@@ -205,7 +205,7 @@ Twenty questions in five minutes. If any are shaky, start at the chapter it poin
 **Follow-up:** Which of those fails loudest?  (Express 5 — startup throws from `path-to-regexp`.)</details>
 
 **Q32.** *Senior* — What are the four pillars of NestJS 12?
-<details><summary>Answer</summary>Full ESM across official packages, Standard Schema support in route decorators, Vitest as the default runner for new ESM projects, and Rspack plus oxlint replacing Webpack and ESLint. → Chapter 36
+<details><summary>Answer</summary>ESM-only official packages (a CommonJS app can still load them through `require(esm)` on Node 20.19+ or 22.12+), Standard Schema support in route decorators through a `schema` option and `StandardSchemaValidationPipe`, Vitest as the default runner for new ESM projects, and Rspack plus oxlint in place of webpack and ESLint in the CLI's toolchain. → Chapter 36
 
 **Follow-up:** Which one costs the most to migrate?  (ESM, by a wide margin.)</details>
 
@@ -328,10 +328,10 @@ Twenty questions in five minutes. If any are shaky, start at the chapter it poin
 
 **Follow-up:** Is a provider two hops away reachable?  (No — reachability is not visibility.)</details>
 
-**Q56.** *Mid* — Read this error: `Nest can't resolve dependencies of the TasksService (?, NotificationsService)… argument TaskRepository at index [0]… in the TasksModule context.`
+**Q56.** *Mid* — Read this error: `Nest can't resolve dependencies of the TasksService (?, NotificationsService)… argument TaskRepository at index [0]… in the TasksModule module.`
 <details><summary>Answer</summary>`TasksService` is being constructed; the `?` marks the parameter that failed; index [0] locates it; `TaskRepository` is the token searched for; `TasksModule` is the module whose visibility was searched. So either the owning module does not export it, or `TasksModule` does not import that module. → Chapter 7
 
-**Follow-up:** What does `(?, ?, ?)` mean instead?  (No metadata at all — a missing `@Injectable()`.)</details>
+**Follow-up:** What does `(?, +, +)` with no token name mean instead?  (Those parameter types were `undefined` at decoration time — a circular file import or an `import type`.)</details>
 
 **Q57.** *Senior* — Why is "add it to the consumer's providers" the wrong fix for that error?
 <details><summary>Answer</summary>It resolves and creates a second instance. Any provider holding a cache, counter, pool, or circuit-breaker state becomes inconsistent depending on which module the caller lives in — and the error, which was pointing at a real boundary problem, disappears. → Chapter 7
@@ -853,7 +853,7 @@ The most heavily interviewed section. Q91 is asked in some form in nearly every 
 **Follow-up:** How would you notice that in production?</details>
 
 **Q158.** *Senior* — Why must a filter never throw?
-<details><summary>Answer</summary>An exception inside a filter has nowhere to go — it becomes an unhandled rejection, taking down the response entirely and potentially the process. Filters are the last line of handling and must be the most defensive code in the system. → Chapter 15
+<details><summary>Answer</summary>An exception inside a filter defeats the filter. A synchronous throw falls through to Nest's fallback handler and a generic 500; an `async` `catch()` that rejects is never awaited, so the request hangs and the unhandled rejection can take the process down. Filters are the last line of handling and must be the most defensive code in the system. → Chapter 15
 
 **Follow-up:** What is the most common way a filter throws?  (`switchToHttp()` on a non-HTTP context.)</details>
 
@@ -917,7 +917,7 @@ The most heavily interviewed section. Q91 is asked in some form in nearly every 
 **Follow-up:** How would you catch a destructive statement in CI?</details>
 
 **Q170.** *Mid* — Walk through adding a `NOT NULL` column to a large live table.
-<details><summary>Answer</summary>Three steps across deploys: add it nullable (metadata-only, instant); deploy code that writes it; backfill in bounded batches; then set `NOT NULL`. One statement with a default rewrites the whole table while holding a lock. → Chapter 18
+<details><summary>Answer</summary>Three steps across deploys: add it nullable (metadata-only, instant); deploy code that writes it; backfill in bounded batches; then set `NOT NULL` (a validated `CHECK … NOT VALID` lets PostgreSQL 12+ skip that step's full-table scan). If a constant default is acceptable, one statement, `ADD … NOT NULL DEFAULT 0`, is instant on PostgreSQL 11+; only a volatile default rewrites the table under a lock. → Chapter 18
 
 **Follow-up:** What about adding a foreign key?  (`NOT VALID`, then `VALIDATE CONSTRAINT` separately.)</details>
 
@@ -1463,7 +1463,7 @@ The most heavily interviewed section. Q91 is asked in some form in nearly every 
 **Follow-up:** Give a behaviour a mock would hide entirely.</details>
 
 **Q276.** *Senior* — Name a behaviour only a fake can pin down.
-<details><summary>Answer</summary>A deliberately detached side effect. A plain mock resolves by default and nobody writes a rejection for a path they are not thinking about, so the suite stays green if someone converts `void this.notifications…` to `await`, silently turning a mail outage into a request outage. A fake with a failure switch makes it testable. → Chapter 29
+<details><summary>Answer</summary>A deliberately detached side effect. A plain `jest.fn()` returns `undefined`, which `await` passes straight through, and nobody writes a rejection for a path they are not thinking about, so the suite stays green if someone converts `void this.notifications…` to `await`, silently turning a mail outage into a request outage. A fake with a failure switch makes it testable. → Chapter 29
 
 **Follow-up:** What other design decisions are easy to reverse by accident?</details>
 
@@ -1766,12 +1766,12 @@ The most heavily interviewed section. Q91 is asked in some form in nearly every 
 **Follow-up:** What would change your answer?</details>
 
 **Q335.** *Senior* — How would you approach the v12 upgrade?
-<details><summary>Answer</summary>Prepare on v11 and adopt late. Removing `require` and `__dirname`, moving to `NodeNext` resolution, and auditing dependencies for ESM support are all v11-compatible and constitute most of the work. Run the prereleases on a branch to find what breaks in *your* code, and adopt after a few patch versions when your ecosystem packages have compatible releases. Being early on a major buys nothing that being second does not, and the risk is one-sided. → Chapter 36
+<details><summary>Answer</summary>As a version change, kept separate from an ESM switch. Check the floors first: Node 20.19+ or 22.12+, 24.9+ if Jest loads the packages, and TypeScript 6 for the CLI. Read the changes that only show at startup or in behaviour — hook order within a module, `@Optional()` on subclasses, Joi 18 for config. Then run `nest upgrade --dry-run`, which moves every `@nestjs/*` package together and leaves the module format alone. ESM, Vitest, oxlint, and Standard Schema are later, separate decisions, so any regression belongs to exactly one change. → Chapter 36
 
-**Follow-up:** Which pillar costs the most?</details>
+**Follow-up:** Which pillar costs the most, and does the upgrade force it?</details>
 
-**Q336.** *Senior* — Should you migrate a working `class-validator` codebase to Zod when v12 lands?
-<details><summary>Answer</summary>Not as a project in itself. Validation is a layer where regressions fail open — an accidentally weakened rule accepts bad data silently — so a wholesale rewrite carries a high-consequence risk for incremental benefit, and both approaches will be supported. Use Zod for new endpoints where inference genuinely helps: deeply nested payloads, schemas shared with a TypeScript frontend. If you do convert one, keep the old tests and add rejection tests for every rule. → Chapter 36
+**Q336.** *Senior* — Should you migrate a working `class-validator` codebase to Zod now that v12 supports Standard Schema?
+<details><summary>Answer</summary>Not as a project in itself. Validation is a layer where regressions fail open — an accidentally weakened rule accepts bad data silently — so a wholesale rewrite carries a high-consequence risk for incremental benefit, and v12 supports both approaches with no plan to drop decorators. Use Zod for new endpoints where inference genuinely helps: deeply nested payloads, schemas shared with a TypeScript frontend. If you do convert one, keep the old tests and add rejection tests for every rule. → Chapter 36
 
 **Follow-up:** What is Zod's genuine advantage?</details>
 

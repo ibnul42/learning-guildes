@@ -473,7 +473,7 @@ a = null;
 ```
 <details><summary>Answer</summary>Nothing. `strong` still holds the object under key `'k'`, so both it and the `WeakMap` entry stay alive. Weak keys only help when every *strong* reference is gone.</details>
 
-**14.** Output —
+**14.** Output — What prints?
 ```js
 const registry = new FinalizationRegistry(k => console.log('gone', k));
 (function () {
@@ -484,7 +484,7 @@ console.log('done');
 ```
 <details><summary>Answer</summary>`done` — and possibly `gone A` at some unpredictable later point, or never. Nothing about the timing is guaranteed.</details>
 
-**15.** Output —
+**15.** Output — What prints, and is `big` still in memory afterwards?
 ```js
 function outer() {
   const big = new Array(1e6).fill(0);

@@ -49,7 +49,7 @@ No container, no async setup, no module resolution. That is the whole point of c
 
 Use `Test.createTestingModule` when the container is part of what you are testing: custom providers with factories, scoped providers, lifecycle hooks, or anything reading `Reflector`. Use `new` when you are testing a class's logic.
 
-> ⚠️ **v12** — NestJS 12 makes Vitest the default runner for **new ESM projects**; CommonJS projects keep Jest. The `@nestjs/testing` API is unchanged either way, and the differences are in the runner and the mocking API (`vi.fn()` for `jest.fn()`). Nothing in this chapter's structure changes (→ [Ch 36](36-nestjs-11-to-12.md)).
+> ⚠️ **v12** — NestJS 12 makes Vitest the default runner for **new ESM projects**; CommonJS projects keep Jest. The `@nestjs/testing` API is unchanged either way, and the differences are in the runner and the mocking API (`vi.fn()` for `jest.fn()`). Nothing in this chapter's structure changes. One catch: Jest can load v12's ESM-only packages only on Node 24.9 or later (→ [Ch 36](36-nestjs-11-to-12.md)).
 
 ---
 
@@ -360,7 +360,7 @@ describe('RolesGuard', () => {
 });
 ```
 
-The decision worth defending is the fourth test — asserting that a failing notification does not fail task creation. It looks like a test of an edge case and it is actually the only test that pins down the design decision from [Chapter 6](06-providers-services.md): the notification is deliberately detached, so the task must survive its failure. With a mocked notifier this behaviour is untestable in practice, because a `jest.fn()` resolves by default and nobody writes `mockRejectedValue` for a path they are not thinking about — so the test suite would be equally green if someone later changed `void this.notifications...` to `await this.notifications...`, silently converting a mail outage into a checkout outage. A fake with a `shouldFail` switch makes the failure mode a first-class thing the suite can express. Tests should encode the decisions that are easy to reverse by accident, and detached side effects are near the top of that list.
+The decision worth defending is the fourth test — asserting that a failing notification does not fail task creation. It looks like a test of an edge case and it is actually the only test that pins down the design decision from [Chapter 6](06-providers-services.md): the notification is deliberately detached, so the task must survive its failure. With a mocked notifier this behaviour is untestable in practice, because a bare `jest.fn()` returns `undefined`, `await undefined` simply continues, and nobody writes `mockRejectedValue` for a path they are not thinking about — so the test suite would be equally green if someone later changed `void this.notifications...` to `await this.notifications...`, silently converting a mail outage into a checkout outage. A fake with a `shouldFail` switch makes the failure mode a first-class thing the suite can express. Tests should encode the decisions that are easy to reverse by accident, and detached side effects are near the top of that list.
 
 ---
 
@@ -381,8 +381,8 @@ The decision worth defending is the fourth test — asserting that a failing not
 **5.** MCQ — `expect(promise).rejects.toThrow()` without `await`: a) fails b) passes regardless c) throws d) times out
 <details><summary>Answer</summary>**b)** The assertion is never awaited, so the test finishes first.</details>
 
-**6.** MCQ — In NestJS 12 the default test runner becomes: a) Mocha b) Vitest c) node:test d) unchanged
-<details><summary>Answer</summary>**b)** The `@nestjs/testing` API is unchanged; the mocking helpers differ.</details>
+**6.** MCQ — In NestJS 12, a new ESM project's default test runner is: a) Mocha b) Vitest c) node:test d) Jest, unchanged
+<details><summary>Answer</summary>**b)** A new CommonJS project still gets Jest. The `@nestjs/testing` API is unchanged; the mocking helpers differ.</details>
 
 **7.** Short — When is plain `new` better than a testing module?
 <details><summary>Answer</summary>When you are testing a class's logic and substituting its dependencies anyway — the container adds setup time and resolution without adding coverage.</details>
@@ -409,7 +409,7 @@ The decision worth defending is the fourth test — asserting that a failing not
 <details><summary>Answer</summary>The testing module fails to compile, or hangs, because the real graph tries to connect to real infrastructure.</details>
 
 **15.** Output — A service is changed from `void notify()` to `await notify()`, and the notifier is a `jest.fn()`. Does any test fail?
-<details><summary>Answer</summary>No — the mock resolves by default, so the changed failure semantics are invisible until production.</details>
+<details><summary>Answer</summary>No. A bare `jest.fn()` returns `undefined`, and `await undefined` simply continues, so every test still passes. Only a notifier that rejects shows the difference, and no test makes it reject, so a mail outage now failing task creation stays invisible until production.</details>
 
 **16.** Debug — Tests pass individually and fail when run together. Cause?
 <details><summary>Answer</summary>Shared mutable state between tests. Rebuild fixtures in `beforeEach` rather than declaring them once.</details>

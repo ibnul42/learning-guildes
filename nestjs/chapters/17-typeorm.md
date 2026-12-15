@@ -13,7 +13,7 @@
 ## 17.1 Wiring It Up
 
 ```bash
-npm i @nestjs/typeorm typeorm pg
+npm i @nestjs/typeorm@11 typeorm pg
 ```
 
 The root connection is configured once, asynchronously, so it can read validated configuration (→ [Ch 16](16-configuration.md)):

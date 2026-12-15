@@ -13,7 +13,7 @@
 ## 24.1 Code-First
 
 ```bash
-npm i @nestjs/graphql @nestjs/apollo @apollo/server graphql
+npm i @nestjs/graphql@13 @nestjs/apollo@13 @apollo/server@5 graphql
 ```
 
 GraphQL in Nest comes in two flavours. **Schema-first** writes SDL and generates types; **code-first** writes decorated classes and generates the SDL. Code-first is the better fit, for the same reason decorators fit the rest of the framework: one definition, no generated file to keep in sync, and the types are the source of truth.
@@ -31,6 +31,8 @@ GraphQLModule.forRoot<ApolloDriverConfig>({
 ```
 
 > ⚠️ **Gotcha** — Leave `introspection` on in production and anyone can download your entire schema, including internal fields and admin mutations. It is not a secret in the cryptographic sense, and it is a map. Disable it, and disable the playground with it.
+
+> ⚠️ **v12** — With `@nestjs/apollo` 14, GraphiQL replaces the playground, and `playground` survives only as a deprecated alias for `graphiql`. Write `graphiql: false`. GraphiQL is on by default outside production when neither option is set (→ [Ch 36](36-nestjs-11-to-12.md)).
 
 Types are classes with decorators:
 

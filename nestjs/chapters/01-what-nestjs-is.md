@@ -169,7 +169,7 @@ Nest earns its cost when there are **multiple developers, a schema, and a mainte
 
 **Mistake: assuming validation is on.** A fresh project accepts any JSON body. `ValidationPipe` must be registered explicitly.
 
-**Mistake: upgrading to Nest 11 without reading the Express 5 route changes.** Bare `*` wildcards and `?` optional params fail at startup, and the error message points at `path-to-regexp`, not at your route.
+**Mistake: upgrading to Nest 11 without reading the Express 5 route changes.** `?` optional params fail at startup, and the error message points at `path-to-regexp`, not at your route. Bare `*` wildcards still boot, but only because Nest logs a warning and auto-converts them to `{*path}`; name them yourself rather than lean on the shim.
 
 **Mistake: running Nest 11 on Node 18.** It is unsupported, and the failures are obscure rather than explicit.
 
@@ -317,7 +317,7 @@ export class A { constructor() { console.log('A built'); } }
 <details><summary>Answer</summary>It fails to type-check. The return type is `INestApplication`, which does not declare `useStaticAssets`; you need `NestFactory.create<NestExpressApplication>(...)`.</details>
 
 **16.** Debug — After upgrading to Nest 11 the app throws during startup with an error from `path-to-regexp`, before any request is handled. What is the likely cause?
-<details><summary>Answer</summary>Express 5 route syntax. A bare `*` wildcard or a `?` optional parameter somewhere in your route decorators is now invalid. Rename wildcards (`*splat`) and convert optional segments to brace syntax.</details>
+<details><summary>Answer</summary>Express 5 route syntax, most likely a `?` optional parameter somewhere in your route decorators, which `path-to-regexp` now rejects. Convert optional segments to brace syntax (`:file{.:ext}`). While you are there, name bare `*` wildcards (`*splat`): they only warn, because Nest auto-converts them.</details>
 
 **17.** Debug — A teammate reports their new provider's `onModuleInit` never runs, though the class is clearly `@Injectable()`. What do you check first?
 <details><summary>Answer</summary>Whether it is registered in a module's `providers` array and obtained by injection. An `@Injectable()` class that is imported and constructed with `new` is invisible to the container, so no lifecycle hooks fire.</details>
@@ -387,7 +387,7 @@ getReport(@Param('name') name: string, @Param('ext') ext?: string) {}
 - Nest is a platform adapter, an IoC container, and a fixed request pipeline layered over Express or Fastify — not a new HTTP server.
 - Controllers translate HTTP to method calls, providers hold logic, and modules define what is visible outside a group; `exports` is the public/private line.
 - The whole module graph is instantiated at startup, which is why wiring mistakes crash on boot rather than on the first request.
-- Nest 11 requires Node 20+ and ships Express 5, whose route syntax rejects bare `*` wildcards and `?` optional parameters.
+- Nest 11 requires Node 20+ and ships Express 5, whose route syntax rejects `?` optional parameters and wants named wildcards (a bare `*` is auto-converted, with a warning).
 - Nest earns its overhead with multiple developers and a multi-year horizon; for one-endpoint services, throwaway prototypes, and teams avoiding TypeScript, it is the wrong tool.
 
 ---

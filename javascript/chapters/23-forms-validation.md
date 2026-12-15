@@ -297,8 +297,8 @@ Note `.map(validateField).every(Boolean)` rather than `.every(validateField)` �
 **3.** MCQ — To clear a custom error: a) `setCustomValidity(null)` b) `setCustomValidity('')` c) `removeAttribute` d) `reset()`
 <details><summary>Answer</summary>**b)**</details>
 
-**4.** MCQ — `FormData` includes fields without a `name`: a) yes b) no
-<details><summary>Answer</summary>**b)**</details>
+**4.** MCQ — `new FormData(form)` includes which control? a) a `disabled` input b) an unchecked checkbox c) an input with no `name` d) a `readonly` input
+<details><summary>Answer</summary>**d)** A `readonly` field is still submitted. Disabled controls, unchecked checkboxes and nameless fields are all left out.</details>
 
 **5.** MCQ — Which announces errors to screen readers? a) `class="error"` b) `role="alert"` c) `title` d) red text
 <details><summary>Answer</summary>**b)** — with `aria-invalid` and `aria-describedby`.</details>
@@ -318,7 +318,7 @@ Note `.map(validateField).every(Boolean)` rather than `.every(validateField)` �
 **10.** Short — Why `.map().every()` instead of `.every()` when validating?
 <details><summary>Answer</summary>`every` short-circuits at the first failure, so later fields never get validated or get error messages shown.</details>
 
-**11.** Output —
+**11.** Output — What prints?
 ```js
 const fd = new FormData();
 fd.append('t','a'); fd.append('t','b');

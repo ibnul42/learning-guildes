@@ -556,7 +556,7 @@ In practice, prefer `ConfigurableModuleBuilder`, which generates both variants a
 
 ## Practice Exercises
 
-1. Deliberately trigger "Nest can't resolve dependencies" four different ways — missing `@Injectable()`, missing registration, missing export, missing import — and record each error message.
+1. Deliberately trigger "Nest can't resolve dependencies" three different ways — missing registration, missing export, missing import — and record each error message. Then remove `@Injectable()` from a service that has a dependency and record what happens instead.
 2. Register one stateful provider in two modules and write a test that proves the instances are distinct.
 3. Build an `InfrastructureModule` that re-exports three modules, then verify that a private provider inside one of them is still unreachable.
 4. Convert a hand-written `forRoot`/`forRootAsync` pair to `ConfigurableModuleBuilder` and diff the public API.

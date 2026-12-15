@@ -68,7 +68,7 @@ Every term used in this book, alphabetical, with a chapter cross-reference where
 
 **Command (CQRS)** — An object representing an intent to change state, dispatched through a `CommandBus` to exactly one handler. → [Ch 28](../chapters/28-cqrs-events.md)
 
-**CommonJS (CJS)** — Node's original module system, using `require` and `module.exports`. NestJS 11 targets it; v12 migrates to ESM. → [Ch 36](../chapters/36-nestjs-11-to-12.md)
+**CommonJS (CJS)** — Node's original module system, using `require` and `module.exports`. NestJS 11's packages are CommonJS; v12's are ESM-only, though a CommonJS app can still load them through `require(esm)`. → [Ch 36](../chapters/36-nestjs-11-to-12.md)
 
 **Compensating action** — A command that reverses an already-committed step, used when a distributed process fails and rollback is impossible. → [Ch 28](../chapters/28-cqrs-events.md)
 
@@ -126,7 +126,7 @@ Every term used in this book, alphabetical, with a chapter cross-reference where
 
 **Entity** — A class mapped to a database table. Distinct from a domain entity in hexagonal architecture, where the two are deliberately separate. → [Ch 17](../chapters/17-typeorm.md), [Ch 35](../chapters/35-architecture-patterns.md)
 
-**ESM (ECMAScript Modules)** — The standard module system using `import`/`export`. NestJS 12 migrates all official packages to it. → [Ch 36](../chapters/36-nestjs-11-to-12.md)
+**ESM (ECMAScript Modules)** — The standard module system using `import`/`export`. NestJS 12's core packages ship only as ESM; moving your own app to it is optional. → [Ch 36](../chapters/36-nestjs-11-to-12.md)
 
 **Event pattern** — A fire-and-forget message with no reply, declared with `@EventPattern` and emitted with `client.emit()`. The default choice over request–response. → [Ch 26](../chapters/26-microservices.md)
 
@@ -152,7 +152,7 @@ Every term used in this book, alphabetical, with a chapter cross-reference where
 
 **Field resolver** — A GraphQL resolver computing one field, running once per parent. The structural source of N+1 in GraphQL. → [Ch 24](../chapters/24-graphql.md)
 
-**FileTypeValidator** — A `ParseFilePipe` validator checking the client-supplied MIME type. Not real validation — content must be checked by magic bytes. → [Ch 31](../chapters/31-file-uploads-streaming.md)
+**FileTypeValidator** — A `ParseFilePipe` validator for upload types. Since 11.1 it checks magic bytes with `file-type`; on 11.0, or with `skipMagicNumbersValidation` or `fallbackToMimetype`, it can trust the client-supplied MIME type instead. → [Ch 31](../chapters/31-file-uploads-streaming.md)
 
 **forFeature** — The convention for registering a scoped slice of an already-root-configured module: one entity, one queue, one namespace. → [Ch 4](../chapters/04-modules.md), [Ch 17](../chapters/17-typeorm.md)
 
@@ -376,7 +376,7 @@ Every term used in this book, alphabetical, with a chapter cross-reference where
 
 **Resolver** — A GraphQL class mapping queries, mutations, and fields to methods. A controller for GraphQL. → [Ch 24](../chapters/24-graphql.md)
 
-**Rspack** — The bundler replacing Webpack in the NestJS 12 default toolchain. → [Ch 36](../chapters/36-nestjs-11-to-12.md)
+**Rspack** — The bundler the NestJS 12 CLI uses in place of webpack, whose CLI workflows are deprecated; the default for monorepos. → [Ch 36](../chapters/36-nestjs-11-to-12.md)
 
 ---
 
@@ -398,7 +398,7 @@ Every term used in this book, alphabetical, with a chapter cross-reference where
 
 **SSRF (Server-Side Request Forgery)** — Causing a server to fetch an attacker-chosen URL, reaching internal services and cloud metadata endpoints. Must be checked after DNS resolution. → [Ch 23](../chapters/23-security.md)
 
-**Standard Schema** — A shared interface implemented by Zod, Valibot, and ArkType, gaining native support in NestJS 12 route decorators. → [Ch 36](../chapters/36-nestjs-11-to-12.md)
+**Standard Schema** — A shared interface implemented by Zod, Valibot, and ArkType, supported in NestJS 12 route decorators through a `schema` option checked by `StandardSchemaValidationPipe`. → [Ch 36](../chapters/36-nestjs-11-to-12.md)
 
 **StreamableFile** — The wrapper piping a stream to the response, keeping memory flat regardless of file size. → [Ch 31](../chapters/31-file-uploads-streaming.md)
 

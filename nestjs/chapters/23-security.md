@@ -390,10 +390,10 @@ The decision worth defending is treating an empty `CORS_ORIGINS` as *deny all* r
 <details><summary>Answer</summary>They become an admin. The DTO permitted the field and it was written straight through.</details>
 
 **14.** Output — With `whitelist: true`, a body of `{"__proto__": {"isAdmin": true}}` is posted. What reaches the handler?
-<details><summary>Answer</summary>An empty object for that key — the undeclared property is stripped before it can pollute anything.</details>
+<details><summary>Answer</summary>Effectively `{}`: the key is removed, not emptied. `JSON.parse` stores `__proto__` as an ordinary own property and never touches `Object.prototype`. `ValidationPipe` then deletes `__proto__` keys before transforming, and `whitelist` would strip it anyway as undeclared. The real risk was a later deep merge copying that key onto a live prototype.</details>
 
 **15.** Output — `CORS_ORIGINS` is unset and the code uses `origin: config.corsOrigins.length ? config.corsOrigins : false`. What can a browser on another origin do?
-<details><summary>Answer</summary>Nothing — CORS is denied. That is the intended fail-closed behaviour.</details>
+<details><summary>Answer</summary>Read nothing. No `Access-Control-Allow-Origin` header is ever sent, so the browser hides every response and every preflight fails, which stops JSON `POST`s and custom headers. A simple request (a `GET` or a form `POST`) is still sent and still runs on the server. CORS decides what a page may read, not what reaches you, which is why cookie-authenticated APIs also need CSRF protection (§23.4). Failing closed like this is the intended behaviour.</details>
 
 **16.** Debug — Rate limiting has no effect against a determined attacker. Which two settings do you check?
 <details><summary>Answer</summary>The storage (in-memory across replicas multiplies the limit) and `trust proxy` (trusting the whole chain lets the attacker forge their IP).</details>

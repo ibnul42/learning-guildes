@@ -71,13 +71,23 @@ upload(
 ) {}
 ```
 
-**`FileTypeValidator` checks the `Content-Type` the client sent.** That header is chosen by the client and can say anything. A PHP script, an HTML page, or an executable uploads happily as `image/png`:
+**What `FileTypeValidator` checks depends on your version and its options.** Up to Nest 11.0 it compared the `Content-Type` the client sent, a header the client chooses, so a PHP script, an HTML page, or an executable uploaded happily as `image/png`. Since 11.1 it reads the file's own leading bytes (its *magic bytes*) with the `file-type` package, and the escape hatches below hand the decision back to the header:
+
+| Setup | What is actually checked |
+|---|---|
+| 11.1+, defaults, memory storage | magic bytes; a format with no signature (HTML, SVG, CSV, plain text) is rejected |
+| `fallbackToMimetype: true` | magic bytes, but **the client's header** whenever detection finds nothing |
+| `skipMagicNumbersValidation: true`, or Nest ≤ 11.0 | the client's header only |
+| Disk storage (no `file.buffer`) | nothing to read: rejected, or the header with `fallbackToMimetype` |
 
 ```bash
-curl -F 'file=@shell.html;type=image/png' https://api.example.com/avatar   # passes
+# Rejected on 11.1+ defaults. Accepted with fallbackToMimetype: HTML has no magic bytes, so the header decides
+curl -F 'file=@shell.html;type=image/png' https://api.example.com/avatar
 ```
 
-Real validation reads the file's own leading bytes:
+`fallbackToMimetype` is the one teams add without noticing what it costs, usually because CSV or SVG uploads started failing. It reopens the hole for exactly the files that carry scripts. Under Jest, loading `file-type` needs `NODE_OPTIONS=--experimental-vm-modules`; without it the validator logs a warning and rejects every file.
+
+For anything the pipe can't see, such as streamed uploads or a stricter allowlist than a regex, read the leading bytes yourself:
 
 ```ts
 import { fileTypeFromBuffer } from 'file-type';
@@ -187,7 +197,7 @@ await pipeline(source, transform, destination);
 
 **Mistake: memory storage with no size limit.** Concurrent uploads exhaust the heap.
 
-**Mistake: trusting `FileTypeValidator`.** It reads a client-supplied header, not the file.
+**Mistake: trusting `FileTypeValidator` without checking what it read.** On Nest 11.0, or with `skipMagicNumbersValidation` or `fallbackToMimetype`, it can decide on a client-supplied header rather than the file.
 
 **Mistake: using the client's filename.** Path traversal, and `.html` on your origin is stored XSS.
 
@@ -384,8 +394,8 @@ The decision worth defending is recording the upload as `pending` *before* issui
 **1.** MCQ — Multer's default storage keeps the file: a) on disk b) in memory c) streamed d) in S3
 <details><summary>Answer</summary>**b)** Which is why an explicit size limit or disk destination matters.</details>
 
-**2.** MCQ — `FileTypeValidator` inspects: a) magic bytes b) the client-supplied MIME type c) the extension d) file size
-<details><summary>Answer</summary>**b)** The header the client chose, so it is trivially spoofed.</details>
+**2.** MCQ — On NestJS 11.2 with default options and memory storage, `FileTypeValidator` inspects: a) magic bytes b) the client-supplied MIME type c) the extension d) file size
+<details><summary>Answer</summary>**a)** Since 11.1 it detects the type from the file's leading bytes with `file-type`. Before that, or with `skipMagicNumbersValidation`, it read the header the client chose, which is trivially spoofed.</details>
 
 **3.** MCQ — `limits.fileSize` versus `MaxFileSizeValidator`: the limit is enforced: a) after receipt b) during streaming c) never d) by the browser
 <details><summary>Answer</summary>**b)** So it protects bandwidth and memory; the validator only produces a nicer error afterwards.</details>
@@ -418,7 +428,7 @@ The decision worth defending is recording the upload as `pending` *before* issui
 <details><summary>Answer</summary>A 500 MB buffer is allocated; a few concurrent uploads exhaust the heap.</details>
 
 **13.** Output — `curl -F 'file=@shell.html;type=image/png'` against a route using `FileTypeValidator`. Accepted?
-<details><summary>Answer</summary>Yes. The validator reads the declared type, which says `image/png`.</details>
+<details><summary>Answer</summary>On 11.1+ with default options, no: `file-type` finds no image signature in an HTML file, so validation fails. It is accepted on 11.0, with `skipMagicNumbersValidation: true`, and with `fallbackToMimetype: true` — HTML has no magic bytes, so the validator falls back to the client's `image/png`.</details>
 
 **14.** Output — A 2 GB file returned with `await readFile(path)`. What is the memory cost for three concurrent requests?
 <details><summary>Answer</summary>About 6 GB. Use `StreamableFile`.</details>
@@ -497,7 +507,7 @@ const url = await getSignedUrl(
 ## Chapter Summary
 
 - Multer buffers to memory by default, so an explicit `limits.fileSize` is the difference between a rejected upload and an exhausted heap.
-- `FileTypeValidator` reads a client-supplied header; only magic-byte detection tells you what a file actually is.
+- Since 11.1, `FileTypeValidator` detects types by magic bytes, but `fallbackToMimetype` and `skipMagicNumbersValidation` hand the decision back to the client's header. Only magic-byte detection tells you what a file actually is, and even that passes a polyglot, so serve uploads from a separate origin.
 - Never reuse a client filename and never serve user content from your API's origin — those two together are how an upload becomes stored XSS.
 - `StreamableFile` keeps memory flat for downloads, and `pipeline` is what propagates backpressure and destroys the chain when something fails.
 - For anything large, pre-signed URLs keep the bytes out of your process entirely, at the cost of validating after the fact.
@@ -508,7 +518,7 @@ const url = await getSignedUrl(
 ## Practice Exercises
 
 1. Upload a 200 MB file with default Multer settings and watch the process memory.
-2. Rename an HTML file to `.png`, declare it as `image/png`, and confirm `FileTypeValidator` accepts it.
+2. Rename an HTML file to `.png`, declare it as `image/png`, and record what `FileTypeValidator` does with default options, then with `fallbackToMimetype: true`.
 3. Return a 1 GB file with `readFile` and then with `StreamableFile`, comparing memory.
 4. Replace `.pipe()` with `pipeline`, kill the destination mid-transfer, and compare handle cleanup.
 5. Implement pre-signed upload, abandon the confirm step, and write the sweeper that finds the orphan.

@@ -97,7 +97,7 @@ Number('abc');                  // NaN
 ### Money: never use floats
 
 ```js
-// ❌
+// ❌ 0.1 and 0.2 have no exact binary representation
 0.1 + 0.2;                 // 0.30000000000000004
 
 // ✅ integer cents
@@ -153,7 +153,7 @@ new Date(2025, 6, 28);               // ⚠️ month is 0-indexed! July
 new Date(1753696800000);             // epoch ms
 Date.now();                          // epoch ms, cheap
 
-const d = new Date();
+const d = new Date('2025-07-28T10:00:00Z');
 d.getFullYear(); d.getMonth(); d.getDate();  // local
 d.getUTCHours();
 d.toISOString();                     // '2025-07-28T10:00:00.000Z'
@@ -178,7 +178,7 @@ new Intl.ListFormat('en').format(['a','b','c']);   // 'a, b, and c'
 new Intl.PluralRules('en').select(1);              // 'one'
 ```
 
-### `Temporal` (Stage 3, shipping now)
+### `Temporal` (stage 4 in 2026, due in ES2027)
 
 ```js
 Temporal.Now.plainDateISO();                    // 2025-07-28
@@ -187,7 +187,7 @@ Temporal.ZonedDateTime.from('2025-07-28T10:00[Asia/Dhaka]');
 Temporal.Duration.from({ hours: 3 });
 ```
 
-Immutable, explicit about timezones, sane month numbering. When it's available in your targets, prefer it. Until then, `date-fns` or `Luxon`.
+Immutable, explicit about timezones, sane month numbering. It ships natively in Firefox 139+, Chrome and Edge 144+, and Node 26+, but not in Node 22 or 24, and Safari has lagged. When it's available in all your targets, prefer it. Until then, use the polyfill, `date-fns` or `Luxon`.
 
 ---
 
@@ -259,8 +259,8 @@ Every arithmetic operation is integer arithmetic. Formatting happens once, at th
 
 ## 7.7 Questions
 
-**1.** MCQ — `0.1 + 0.2 === 0.3` is: a) true b) false
-<details><summary>Answer</summary>**b)** IEEE-754.</details>
+**1.** MCQ — `0.1 + 0.2` evaluates to: a) `0.3` b) `0.30000000000000004` c) `0.29999999999999993` d) `'0.30000000000000004'`
+<details><summary>Answer</summary>**b)** Neither operand is exact in binary (IEEE-754), and the rounded sum lands on the double just above 0.3 rather than the one nearest it. It's a number, not a string.</details>
 
 **2.** MCQ — `'😀'.length` is: a) 1 b) 2 c) 4 d) error
 <details><summary>Answer</summary>**b)**</details>
@@ -268,8 +268,8 @@ Every arithmetic operation is integer arithmetic. Formatting happens once, at th
 **3.** MCQ — `new Date(2025, 1, 1)` is: a) 1 Jan b) 1 Feb c) invalid d) 2 Jan
 <details><summary>Answer</summary>**b)** Months are 0-indexed.</details>
 
-**4.** MCQ — `(1234.5).toFixed(0)` returns type: a) number b) string
-<details><summary>Answer</summary>**b)**</details>
+**4.** MCQ — `(1234.5).toFixed(0)` returns: a) `1234` b) `1235` c) `'1234'` d) `'1235'`
+<details><summary>Answer</summary>**d)** `toFixed` always returns a string. 1234.5 is exact in binary, and `toFixed` rounds an exact tie away from zero.</details>
 
 **5.** MCQ — `Math.max()` returns: a) `0` b) `undefined` c) `-Infinity` d) `NaN`
 <details><summary>Answer</summary>**c)**</details>

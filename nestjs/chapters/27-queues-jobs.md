@@ -26,7 +26,7 @@ Move work off the request path when it is slow, unreliable, or unnecessary for t
 The test is whether the caller needs the result. A queue converts a synchronous failure into a retryable one, which is exactly right for an email and exactly wrong for a payment the user is waiting on.
 
 ```bash
-npm i @nestjs/bullmq bullmq
+npm i @nestjs/bullmq@11 bullmq
 ```
 
 BullMQ requires Redis, and the Redis instance matters: it must be persistent, not the same ephemeral cache you use for §20 caching. A cache flush that also drops your job queue loses work.

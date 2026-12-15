@@ -13,7 +13,7 @@
 ## 32.1 The Three Decorators
 
 ```bash
-npm i @nestjs/schedule
+npm i @nestjs/schedule@6
 ```
 
 ```ts
@@ -54,7 +54,7 @@ pause(): void {
 
 **Specify a time zone explicitly.** Without one, the schedule follows the server's zone, so a job set for 03:00 runs at a different wall-clock time when the deployment region changes or when daylight saving shifts. `timeZone: 'UTC'` is the safest default unless the job genuinely tracks local business hours.
 
-> ⚠️ **Gotcha** — During a daylight-saving transition a daily job scheduled for a local time inside the shifted hour either **runs twice or not at all**. If a job must run exactly once per day, schedule it in UTC, or make it idempotent and let the calendar do what it does.
+> ⚠️ **Gotcha** — On a daylight-saving transition day, a daily job scheduled for a local time inside the shifted hour does not run when you think. With `@nestjs/schedule` (the `cron` package), a 02:30 Europe/Berlin job runs at **03:00** on the spring-forward day, because 02:30 doesn't exist, and **once, at the first 02:30**, when the hour repeats in autumn. Other schedulers differ: system cron and some libraries skip the missing run or fire twice. If a job must run exactly once at a predictable instant, schedule it in UTC, or make it idempotent and let the calendar do what it does.
 
 ---
 
@@ -287,8 +287,8 @@ export class NightlyBillingTask {
     private readonly billing: BillingService,
   ) {}
 
-  // UTC explicitly: a local-time schedule runs twice or not at all across a
-  // daylight-saving transition, and billing must do neither.
+  // UTC explicitly: across a daylight-saving transition a local-time schedule
+  // moves, and with some schedulers skips or doubles a run. Billing can't do any of those.
   @Cron('0 2 * * *', { name: NightlyBillingTask.NAME, timeZone: 'UTC' })
   async run(): Promise<void> {
     const token = await this.locks.acquire(NightlyBillingTask.NAME, NightlyBillingTask.LOCK_TTL);
@@ -399,8 +399,8 @@ The decision worth defending is renewing the lock on a timer rather than simply 
 **12.** Output — The overlap flag is set to `true` and the job throws before the `finally`. What happens to subsequent runs?
 <details><summary>Answer</summary>Every one is skipped forever — the flag is never cleared. It must be reset in a `finally`.</details>
 
-**13.** Output — A daily 02:30 local job during a spring-forward transition. How many times does it run?
-<details><summary>Answer</summary>Zero — that wall-clock time does not exist that day. In autumn the same schedule runs twice.</details>
+**13.** Output — With `@nestjs/schedule`, a daily 02:30 job in `Europe/Berlin` meets the spring-forward transition, when clocks jump from 02:00 to 03:00. When does it run that day?
+<details><summary>Answer</summary>Once, at 03:00. 02:30 doesn't exist, and the `cron` package moves the run to the first valid time after the gap. In autumn, when 02:30 happens twice, it runs once, at the first one. Other schedulers skip the run or fire twice, which is why jobs that must run exactly once belong in UTC.</details>
 
 **14.** Output — Three replicas each acquire with `SET NX PX`. How many succeed?
 <details><summary>Answer</summary>One. `NX` makes the set atomic and conditional.</details>
@@ -486,7 +486,7 @@ The schedule lives in Redis, so exactly one worker receives each occurrence, wit
 ## Chapter Summary
 
 - `@Cron`, `@Interval`, and `@Timeout` are per-process, so every replica runs every job — the defining scheduling bug, and invisible until you scale.
-- Always name jobs and set an explicit time zone; an unnamed job cannot be controlled at runtime, and a local-time schedule runs twice or not at all across a DST transition.
+- Always name jobs and set an explicit time zone; an unnamed job cannot be controlled at runtime, and a local-time schedule moves (or, with some schedulers, skips or doubles a run) across a DST transition.
 - Single cluster-wide execution needs a distributed lock, a database claim, or a repeatable queue job — and the queue is usually the right answer because retries and history come with it.
 - A lock must be released by compare-and-delete and renewed while working; a long TTL turns a crashed holder into an outage lasting the full TTL.
 - Overlap guards must reset in a `finally`, or a single throw disables the job permanently.

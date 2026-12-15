@@ -71,18 +71,27 @@ export class AddTaskPriority1735689600000 implements MigrationInterface {
 
 A migration runs while the application is serving traffic, and the old code is still running during a rolling deploy. Two rules follow.
 
-**Adding a `NOT NULL` column with no default rewrites the table and fails if rows exist.** Split it into steps:
+**Adding a `NOT NULL` column with no default fails outright once the table has rows** (`column "priority" … contains null values`). A non-volatile default such as `DEFAULT 0` makes it an instant, metadata-only change on PostgreSQL 11+, so reach for that when a sensible constant exists. A volatile default (`gen_random_uuid()`, `clock_timestamp()`) rewrites the whole table under an exclusive lock. When the value has to be computed per row, split it into steps:
 
 ```ts
 // Step 1 — nullable, deployable immediately
 await queryRunner.query(`ALTER TABLE "tasks" ADD "priority" integer`);
 
-// Step 2 — backfill in batches, so one statement does not lock the table
-await queryRunner.query(`UPDATE "tasks" SET "priority" = 0 WHERE "priority" IS NULL`);
+// Step 2 — backfill in batches, in a migration with `transaction = false`,
+// so each batch commits and no single statement holds every row lock
+let updated: number;
+do {
+  [, updated] = await queryRunner.query(
+    `UPDATE "tasks" SET "priority" = 0
+     WHERE "id" IN (SELECT "id" FROM "tasks" WHERE "priority" IS NULL LIMIT 5000)`,
+  );
+} while (updated > 0);
 
 // Step 3 — only after all code writes the column
 await queryRunner.query(`ALTER TABLE "tasks" ALTER COLUMN "priority" SET NOT NULL`);
 ```
+
+Step 3 still scans the whole table under an exclusive lock to prove there are no NULLs. On a large table, first add `CHECK ("priority" IS NOT NULL) NOT VALID` and run `VALIDATE CONSTRAINT`, which doesn't block writes; PostgreSQL 12+ then uses the validated check to skip the scan.
 
 **Renaming a column breaks the running old code instantly.** The safe sequence is expand, migrate, contract: add the new column, write to both, backfill, switch reads, then drop the old one — across several deploys. A rename is one migration and an outage; the expand-contract version is four and none.
 
@@ -232,7 +241,7 @@ Most of the time, a conditional `UPDATE … WHERE` (as in §18.3) achieves the s
 
 **Mistake: committing a generated migration unread.** Generation encodes local schema drift, including destructive statements.
 
-**Mistake: adding a `NOT NULL` column in one step.** It rewrites the table and fails when rows exist.
+**Mistake: adding a `NOT NULL` column with no default in one step.** It fails as soon as the table has rows, and reaching for a volatile default instead rewrites the whole table under an exclusive lock.
 
 **Mistake: renaming a column in one migration.** The old code is still running during a rolling deploy and breaks immediately.
 
@@ -389,7 +398,7 @@ The decision worth defending is sorting the two account ids before locking. With
 <details><summary>Answer</summary>Stock is 0 and two units were sold from one — a lost update. A conditional `UPDATE` prevents it.</details>
 
 **14.** Output — `ALTER TABLE tasks ADD priority integer NOT NULL` on a table with a million rows. What happens?
-<details><summary>Answer</summary>It fails — existing rows have no value — or, with a default, rewrites the whole table while holding a lock. Add it nullable, backfill, then set `NOT NULL`.</details>
+<details><summary>Answer</summary>It fails immediately: the existing rows would hold NULL. A non-volatile default such as `DEFAULT 0` turns it into an instant, metadata-only change on PostgreSQL 11+, while a volatile default rewrites the whole table under an exclusive lock. Without a sensible constant, add it nullable, backfill, then set `NOT NULL`.</details>
 
 **15.** Output — Two transactions lock accounts A then B, and B then A, simultaneously. What does the database do?
 <details><summary>Answer</summary>Detects the deadlock and aborts one with SQLSTATE `40P01`. The aborted transaction rolled back fully and can be retried.</details>

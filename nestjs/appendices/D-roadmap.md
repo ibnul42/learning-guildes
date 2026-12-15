@@ -140,7 +140,7 @@ Build alongside: bring the task API to production shape — tests that catch rea
 - Explain why liveness must not check the database.
 - Diagnose a p50/p99 divergence and name the first thing you would measure.
 - Explain what scaling from one replica to three silently breaks.
-- Describe the v12 ESM migration and what can be done now, on v11.
+- Describe what the v12 upgrade changes, why it does not force an ESM switch, and what can be done now, on v11.
 
 ---
 

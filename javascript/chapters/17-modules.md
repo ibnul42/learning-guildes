@@ -105,11 +105,11 @@ if (condition) { const x = require('./maybe'); }   // legal — ESM can't do thi
 | Browser native | ✅ | ❌ (needs bundling) |
 | `__dirname` | ❌ (use `import.meta.url`) | ✅ |
 
-**Interop:** ESM can `import` CommonJS (the `module.exports` object becomes the default export). CommonJS **cannot** `require()` an ESM module — it must use `await import()`.
+**Interop:** ESM can `import` CommonJS (the `module.exports` object becomes the default export). Since Node 22.12 (and 20.19), CommonJS can `require()` an ES module too, and gets the module namespace back synchronously, so a default export is `.default`. The exception is a module graph that uses top-level `await`: it can't finish synchronously, so `require` throws `ERR_REQUIRE_ASYNC_MODULE`. `await import()` works in every case and on every version.
 
 > ⚠️ **Gotcha** — named imports from a CommonJS module work by static analysis of the file, not by inspecting the exports object. `module.exports = { a, b }` assigned conditionally, or built in a loop, defeats it — the import then fails at load with "does not provide an export named", despite the property existing at runtime. Import the default and destructure from it.
 
-> 💼 **Interview** — "Why does `require()` of an ESM module throw?" Because ESM resolution and evaluation are asynchronous, and `require` must return synchronously. That single difference is what forced the whole dual-package ecosystem.
+> 💼 **Interview** — "Can CommonJS `require()` an ES module?" "No" is the dated answer. Since Node 22.12 it can, because a graph without top-level `await` evaluates synchronously; only a graph that awaits throws `ERR_REQUIRE_ASYNC_MODULE`. Strong answers also know why the rule existed: `require` must return synchronously, and before Node 22 that one constraint forced the whole dual-package ecosystem.
 
 In Node, the mode is chosen by:
 - `"type": "module"` in `package.json` → `.js` files are ESM
@@ -245,8 +245,8 @@ Caching the promise rather than the resolved module is the important detail: two
 **4.** MCQ — ESM imports are: a) copies b) live bindings c) mutable d) deep clones
 <details><summary>Answer</summary>**b)** — and read-only.</details>
 
-**5.** MCQ — CommonJS can `require()` an ESM module: a) yes b) no
-<details><summary>Answer</summary>**b)** It must use `await import()`.</details>
+**5.** MCQ — On Node 22.12+, `require()` of an ES module: a) always throws `ERR_REQUIRE_ESM` b) works, unless its module graph uses top-level `await` c) needs `--experimental-require-module` d) returns a promise
+<details><summary>Answer</summary>**b)** It returns the module namespace synchronously. Top-level `await` anywhere in the graph throws `ERR_REQUIRE_ASYNC_MODULE`. a) and c) describe Node before 22.12 (and 20.19).</details>
 
 **6.** MCQ — Top-level `this` in an ESM module is: a) `globalThis` b) `undefined` c) `module` d) `exports`
 <details><summary>Answer</summary>**b)**</details>
@@ -266,7 +266,7 @@ Caching the promise rather than the resolved module is the important detail: two
 **11.** Short — What breaks with circular imports in ESM?
 <details><summary>Answer</summary>Not the graph resolution, but TDZ access — a module may read a `const`/`let` binding from a partner that hasn't finished evaluating.</details>
 
-**12.** Output —
+**12.** Output — What prints?
 ```js
 // m.js:  export let n = 0; export const inc = () => n++;
 import { n, inc } from './m.js';
@@ -278,7 +278,7 @@ console.log(n);
 **13.** Output — `import { n } from './m.js'; n = 5;`
 <details><summary>Answer</summary>`TypeError: Assignment to constant variable` — imported bindings are read-only.</details>
 
-**14.** Output —
+**14.** Output — What prints?
 ```js
 console.log('start');
 import './side-effect.js';   // logs 'side'
@@ -286,7 +286,7 @@ import './side-effect.js';   // logs 'side'
 <details><summary>Answer</summary>`side` then `start` — imports are hoisted and evaluated first.</details>
 
 **15.** Output — `import * as m from './m.js'; console.log(typeof m, Object.isFrozen(m));`
-<details><summary>Answer</summary>`'object' true` — namespace objects are sealed/frozen.</details>
+<details><summary>Answer</summary>`'object' false` — the namespace is sealed (`Object.isSealed(m)` is `true`), but its properties report `writable: true` because they are live bindings, so it isn't frozen. Assigning through it still throws a `TypeError`.</details>
 
 **16.** Debug — "Cannot use import statement outside a module" in Node.
 <details><summary>Answer</summary>The file is being treated as CommonJS. Add `"type": "module"` to `package.json` or rename to `.mjs`.</details>

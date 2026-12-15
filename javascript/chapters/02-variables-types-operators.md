@@ -363,8 +363,8 @@ Note `giftWrap: 'false'` → `false`. Naive code writes `Boolean(raw.giftWrap)`,
 **6.** MCQ — `'5' - 3` is: a) `'53'` b) `2` c) `NaN` d) `'2'`
 <details><summary>Answer</summary>**b)** `-` forces numeric conversion.</details>
 
-**7.** MCQ — `Object.is(0, -0)` returns: a) `true` b) `false`
-<details><summary>Answer</summary>**b)** `Object.is` distinguishes signed zeros; `===` does not.</details>
+**7.** MCQ — For which pair do `===` and `Object.is` disagree? a) `null`, `undefined` b) `0`, `-0` c) `'1'`, `1` d) `[]`, `[]`
+<details><summary>Answer</summary>**b)** `0 === -0` is `true`, but `Object.is(0, -0)` is `false`. The only other disagreement is `NaN`, which `Object.is` treats as equal to itself.</details>
 
 **8.** MCQ — Which is a `SyntaxError`? a) `a ?? b` b) `a || b ?? c` c) `(a || b) ?? c` d) `a && b`
 <details><summary>Answer</summary>**b)** Mixing `??` with `||`/`&&` requires parentheses.</details>
@@ -424,7 +424,7 @@ console.log(0.1 + 0.2);
 const o = { valueOf: () => 42 };
 console.log(o + 1, `${o}`);
 ```
-<details><summary>Answer</summary>`43` and `'42'`. `+` hints `'default'` and tries `valueOf` first; template literals hint `'string'` and try `toString` first, but the inherited `Object.prototype.toString` is skipped in favour of... actually no: for a string hint `toString` is tried first, and the inherited one returns `'[object Object]'`. **Careful:** the real output is `43` and `'[object Object]'`. Verify this one yourself — it's a good lesson in not trusting intuition.</details>
+<details><summary>Answer</summary>`43 [object Object]`. `+` uses the `'default'` hint, which tries `valueOf` first, so `o` becomes `42`. A template literal uses the `'string'` hint, which tries `toString` first, and the inherited `Object.prototype.toString` already returns a primitive, `'[object Object]'`, so `valueOf` is never reached. Define `toString` (or `[Symbol.toPrimitive]`) to control both.</details>
 
 **21.** Debug — Discount codes with 0% off aren't applying. Find the bug.
 ```js

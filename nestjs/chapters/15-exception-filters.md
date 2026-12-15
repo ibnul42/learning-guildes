@@ -237,7 +237,7 @@ A global `@Catch()` filter must check for `HttpException` and preserve its statu
 
 Log the detail; return a code and a correlation id.
 
-**The filter that throws.** An exception inside a filter has nowhere to go and produces an unhandled rejection, taking down the response entirely. Filters must be defensive — especially about `host.getType()` and about serialising unknown values.
+**The filter that throws.** A synchronous throw inside a filter falls through to Nest's fallback handler: the client gets a generic `500 Internal server error`, and whatever the filter meant to send is lost. An `async` `catch()` that rejects is worse. Nothing awaits it, so the request hangs and the rejection is unhandled, which crashes the process under Node's default. Filters must be defensive — especially about `host.getType()` and about serialising unknown values.
 
 ---
 
@@ -456,7 +456,7 @@ The decision worth defending is rethrowing when `host.getType() !== 'http'` rath
 <details><summary>Answer</summary>500, not 400. The filter caught the `BadRequestException` and discarded its status.</details>
 
 **15.** Output — A filter throws while handling an exception. What happens?
-<details><summary>Answer</summary>An unhandled rejection; the client gets no useful response and the process may terminate. Filters must never throw.</details>
+<details><summary>Answer</summary>It depends on whether `catch()` is async. A synchronous throw is caught by Nest's fallback handler: the error is logged and the client gets a generic `500 Internal server error`. An `async` `catch()` that rejects is never awaited, so the request hangs and the rejection is unhandled, which terminates the process under Node's default `--unhandled-rejections=throw`. Filters must never throw.</details>
 
 **16.** Debug — An endpoint logs "Task not found" but returns 500. Cause?
 <details><summary>Answer</summary>It throws a plain `Error` rather than `NotFoundException`. Only `HttpException` subclasses map to a status.</details>

@@ -703,7 +703,7 @@ Stage 3 means implementations are invited, not that any exist.
 and initialised, during which access throws `ReferenceError`.
 → [Ch 8](../chapters/08-scope-hoisting-tdz.md)
 
-**Temporal** — The ES2025 date and time API: immutable, timezone-aware, one-indexed months.
+**Temporal** — The date and time API that reached stage 4 in 2026, due in ES2027: immutable, timezone-aware, one-indexed months.
 Replaces `Date`, which cannot be fixed compatibly.
 → [Ch 7](../chapters/07-strings-numbers-math-dates.md), [Ch 33](../chapters/33-es6-to-es2025.md)
 

@@ -615,7 +615,7 @@ Intl.DateTimeFormat().resolvedOptions().timeZone;                            // 
 ```
 
 ```js
-// Temporal (ES2025 — polyfill required in most browsers)
+// Temporal (ES2027 — native in Firefox 139+, Chrome 144+, Node 26+; polyfill elsewhere)
 Temporal.Now.instant()                        // exact time
 Temporal.Now.plainDateISO()                    // today, no time or zone
 Temporal.PlainDate.from('2026-08-01')          // months are 1-INDEXED

@@ -74,11 +74,13 @@ JSON.stringify({
   s: Symbol(),         // dropped
   n: NaN,              // → null
   i: Infinity,         // → null
-  d: new Date(),       // → ISO string (via toJSON)
-  b: 1n,               // ❌ TypeError — BigInt is not serializable
+  d: new Date(0),      // → ISO string (via toJSON)
   m: new Map([[1,2]]), // → {}
   set: new Set([1]),   // → {}
 });
+// '{"n":null,"i":null,"d":"1970-01-01T00:00:00.000Z","m":{},"set":{}}'
+
+JSON.stringify({ b: 1n });   // ❌ TypeError — BigInt is not serializable, and the whole call fails
 ```
 
 Array holes become `null`. Circular references throw.
@@ -220,8 +222,8 @@ Every concern — auth, timeout, content negotiation, error shape — is handled
 
 ## 20.6 Questions
 
-**1.** MCQ — Does `fetch` reject on a 404? a) yes b) no
-<details><summary>Answer</summary>**b)**</details>
+**1.** MCQ — `await fetch(url)` against a server that answers 404: a) rejects with a `TypeError` b) rejects with an `HTTPError` c) resolves with `res.ok === false` d) resolves with `res.status === 0`
+<details><summary>Answer</summary>**c)** Any HTTP response fulfills the promise, whatever its status, so check `res.ok`. There is no `HTTPError` in `fetch` (that's libraries like `ky`), and status `0` belongs to opaque `no-cors` responses.</details>
 
 **2.** MCQ — `res.ok` is true for: a) 200 only b) 200–299 c) <400 d) any response
 <details><summary>Answer</summary>**b)**</details>
@@ -259,7 +261,7 @@ Every concern — auth, timeout, content negotiation, error shape — is handled
 **13.** Output — `console.log(JSON.stringify(new Date(0)));`
 <details><summary>Answer</summary>`'"1970-01-01T00:00:00.000Z"'`</details>
 
-**14.** Output —
+**14.** Output — What prints?
 ```js
 const o = {a:1}; o.self = o;
 try { JSON.stringify(o); } catch (e) { console.log(e.constructor.name); }

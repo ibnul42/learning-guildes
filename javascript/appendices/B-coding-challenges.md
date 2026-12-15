@@ -3012,8 +3012,8 @@ let c = 3;
 ```
 <details><summary>Solution</summary>
 
-`undefined function` — then it throws. `typeof c` hits the TDZ and raises `ReferenceError` before
-anything prints, so the first `console.log` never completes.
+Nothing prints — it throws `ReferenceError` immediately. Arguments are evaluated before
+`console.log` is called, and `typeof c` hits `c`'s TDZ, so the first `console.log` never runs.
 
 If you remove `typeof c`, you get `undefined function` then `ReferenceError` from the `try`.
 **Why this matters:** `typeof` is safe on *undeclared* identifiers but not on TDZ ones — the one

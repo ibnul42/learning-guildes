@@ -171,9 +171,9 @@ nest generate resource users
 
 ## A Note on Environment
 
-Everything here targets **NestJS 11** (11.2.x) on **Node.js 20 LTS or 22 LTS**, with TypeScript 5.x and `experimentalDecorators` enabled — the default in a `nest new` project.
+Everything here targets **NestJS 11** (11.2.x) on **Node.js 22 or 24 LTS** (Node 20 is the minimum, but it reached end-of-life in April 2026), with TypeScript 5.x and `experimentalDecorators` enabled — the default in a `nest new` project.
 
-NestJS 12 is in development for approximately Q3 2026, and it is a significant break: full ESM across all official packages, Standard Schema support in route decorators, and a default toolchain that swaps Jest for Vitest, ESLint for oxlint, and Webpack for Rspack. Nothing in Chapters 1–35 assumes it. [Chapter 36](chapters/36-nestjs-11-to-12.md) covers what changes and how to prepare, and anything v12 will alter is flagged where it appears.
+NestJS 12 shipped in August 2026, and it is a significant break: ESM-only official packages (CommonJS apps can still load them on Node 20.19+ or 22.12+), Standard Schema support in route decorators, and a default toolchain for new projects that swaps Jest for Vitest (in ESM projects), ESLint for oxlint, and webpack for Rspack. Nothing in Chapters 1–35 assumes it, and v11 still receives patch releases. [Chapter 36](chapters/36-nestjs-11-to-12.md) covers what changes and how to upgrade, and anything v12 alters is flagged where it appears. Because npm's `latest` tag is now v12, install packages for this book with explicit versions (`@nestjs/testing@11`, `@nestjs/config@4`).
 
 Where an example is Express-specific or Fastify-specific, it's labeled — NestJS runs on both, and the platform leaks through more often than the docs suggest.
 

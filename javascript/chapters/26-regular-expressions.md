@@ -21,7 +21,8 @@ every backslash needs doubling — `new RegExp('\\d+')` for `/\d+/`. ES2025 adds
 for the constructor case:
 
 ```js
-RegExp.escape('1+1=2');                        // '1\\+1\\=2'
+RegExp.escape('$5.00');                        // '\\$5\\.00'
+RegExp.escape('1+1=2');                        // '\\x31\\+1\\x3d2' — a leading digit and '=' become \x escapes
 new RegExp(RegExp.escape(userInput), 'gi');    // safe: input can't inject syntax
 ```
 
@@ -92,10 +93,10 @@ html.match(/<em>.*?<\/em>/)[0];   // '<em>a</em>'            lazy: shortest poss
 ```js
 /(\d{4})-(\d{2})/.exec('2026-08');       // ['2026-08', '2026', '08']
 /(?<y>\d{4})-(?<m>\d{2})/.exec('2026-08').groups;   // { y: '2026', m: '08' }
-/(?:ab)+/                                 // non-capturing: grouped, not captured
+/(?:ab)+/;                                // non-capturing: grouped, not captured
 /(\w)\1/.test('aa');                      // true — \1 backreferences group 1
 /(?<c>\w)\k<c>/.test('aa');                // true — named backreference
-/cat|dog/                                 // alternation
+/cat|dog/;                                // alternation
 ```
 
 Prefer named groups. `match[3]` breaks silently the moment someone inserts a group.
@@ -405,33 +406,33 @@ alternatives can all match empty will otherwise spin on the same index forever.
 **11.** Short — Why does `String.raw` help when writing patterns?
 <details><summary>Answer</summary>It disables escape processing in the template, so `String.raw`\d`` is the two characters `\d` rather than requiring `'\\d'` — one fewer layer of escaping to reason about.</details>
 
-**12.** Output —
+**12.** Output — What prints?
 ```js
 const re = /\d/g;
 console.log(re.test('a1'), re.test('a1'), re.test('a1'));
 ```
 <details><summary>Answer</summary>`true false true` — `lastIndex` advances to 2, the second call fails and resets it to 0, the third succeeds.</details>
 
-**13.** Output —
+**13.** Output — What prints?
 ```js
 console.log('a1b2'.match(/([a-z])(\d)/g));
 console.log([...'a1b2'.matchAll(/([a-z])(\d)/g)].map(m => m[1]));
 ```
 <details><summary>Answer</summary>`['a1', 'b2']` then `['a', 'b']` — `match` with `/g` discards groups; `matchAll` keeps them.</details>
 
-**14.** Output —
+**14.** Output — What prints?
 ```js
 console.log('a-b_c'.split(/([-_])/));
 ```
 <details><summary>Answer</summary>`['a', '-', 'b', '_', 'c']` — capture groups are interleaved into `split`'s output.</details>
 
-**15.** Output —
+**15.** Output — What prints?
 ```js
 console.log('price: $30'.replace(/(\d+)/, '$$$1.00'));
 ```
 <details><summary>Answer</summary>`price: $$30.00` — `$$` is a literal `$` and `$1` is the group, so the original `$` plus the inserted one both appear.</details>
 
-**16.** Output —
+**16.** Output — What prints?
 ```js
 console.log('café'.match(/\w+/)[0]);
 console.log('café'.match(/[\p{L}]+/u)[0]);

@@ -175,7 +175,7 @@ Every new public route requires editing a list in a different file from the rout
 
 **Mistake: forgetting `next()`.** The request hangs until the client times out, with no error logged anywhere.
 
-**Mistake: calling `next()` after sending a response.** Express warns about setting headers after they are sent, and the downstream chain runs against a finished response.
+**Mistake: calling `next()` after sending a response.** The rest of the chain runs, guards and the handler included, against a finished response. The handler's side effects happen for a request the middleware meant to reject, and sending its result throws `ERR_HTTP_HEADERS_SENT`, which Nest logs as an error.
 
 **Mistake: authentication in middleware.** It cannot read route metadata, so `@Public()` is invisible and you maintain a parallel allowlist.
 
@@ -355,7 +355,7 @@ use(req: Request, res: Response, next: NextFunction) {
 <details><summary>Answer</summary>`helmet()`. Global middleware registered with `app.use` runs before module-bound middleware.</details>
 
 **15.** Output — Middleware sends a 401 response and then calls `next()`. What happens?
-<details><summary>Answer</summary>The chain continues against an already-finished response, and Express warns that headers cannot be set after they are sent. Return after responding.</details>
+<details><summary>Answer</summary>The client keeps the 401, but the handler still runs, side effects and all. Sending its result then throws `ERR_HTTP_HEADERS_SENT` (`Cannot set headers after they are sent to the client`), which Nest logs as an error. Return after responding.</details>
 
 **16.** Debug — A webhook signature never verifies, though the secret is correct. Cause?
 <details><summary>Answer</summary>The body was parsed before the signature was computed. Capture the raw buffer with `express.raw()` in middleware bound to that route, and verify against those bytes.</details>

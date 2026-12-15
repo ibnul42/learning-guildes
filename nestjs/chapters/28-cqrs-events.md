@@ -17,7 +17,7 @@ CQRS separates the model that changes state from the model that reads it. A comm
 That is the whole idea. Everything else — separate databases, event sourcing, eventual consistency — is optional and frequently mistaken for the pattern itself.
 
 ```bash
-npm i @nestjs/cqrs
+npm i @nestjs/cqrs@11
 ```
 
 ```ts

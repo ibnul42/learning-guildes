@@ -275,10 +275,12 @@ bench('cached len', () => { let s = 0; for (let i = 0, n = arr.length; i < n; i+
 ```
 
 Run it. On any current engine, "cache the array length" — advice repeated for fifteen years — is
-indistinguishable from not caching it, because the JIT hoists the bounds check itself. `reduce`
-carries a real but small callback overhead that disappears entirely against any actual work in the
-loop body. The differences here are single-digit milliseconds over ten thousand iterations; a
-single unnecessary layout costs more.
+indistinguishable from not caching it, because the JIT hoists the bounds check itself. `reduce` is
+the one that stands out: with a body this trivial it can be an order of magnitude slower than the
+`for` loop (on Node 25, about 54 ms against 4 ms for these 1,000 runs). Divide it out and that is
+54 ms / (1,000 × 10,000) ≈ 5 ns of callback overhead per element. It disappears as soon as the loop
+body does real work, and one forced layout on a real page can cost more than the whole
+10,000-element `reduce` (≈ 0.05 ms).
 
 Claims worth disbelieving until measured in *your* code:
 
@@ -290,7 +292,7 @@ Claims worth disbelieving until measured in *your* code:
 | `delete` is fine for cleanup | It's slow *and* deoptimises the object (Chapter 27) |
 | `try/catch` prevents optimisation | Untrue since TurboFan (2016) |
 | String concatenation needs an array join | Engines use rope representations; `+=` is fine |
-| Bitwise tricks beat `Math.floor` | Same speed, and wrong above 2³¹ |
+| Bitwise tricks beat `Math.floor` | By about a nanosecond per call in a tight loop, and wrong for negatives (`-1.5 \| 0` is `-1`) and above 2³¹ |
 
 What *is* consistently worth doing: send less JavaScript, avoid unnecessary layout, don't block
 the main thread, and pick the right data structure. Everything else needs a profile.

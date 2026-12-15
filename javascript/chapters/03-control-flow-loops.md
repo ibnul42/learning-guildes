@@ -209,9 +209,9 @@ for (let i = arr.length - 1; i >= 0; i--) if (arr[i].bad) arr.splice(i, 1);
 
 **Best practice: prefer early returns to deep nesting.**
 ```js
-// ❌
+// ❌ three levels deep before the real work
 function f(u) { if (u) { if (u.active) { if (u.email) { return send(u); } } } }
-// ✅
+// ✅ guard clause: reject the bad cases first, then do the work
 function f(u) {
   if (!u?.active || !u.email) return;
   return send(u);

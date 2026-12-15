@@ -459,7 +459,7 @@ value.
 **12.** Short — Why can't `fetch` reliably send analytics on page unload?
 <details><summary>Answer</summary>The browser cancels in-flight requests as the document tears down. `navigator.sendBeacon` hands the request to the browser to send independently of the page's lifetime.</details>
 
-**13.** Output —
+**13.** Output — What prints?
 ```js
 localStorage.setItem('a', 1);
 localStorage.setItem('b', [1, 2]);
@@ -468,14 +468,14 @@ console.log(localStorage.getItem('a'), localStorage.getItem('b'), localStorage.g
 ```
 <details><summary>Answer</summary>`1 1,2 [object Object]` — all strings, via `String()` coercion.</details>
 
-**14.** Output —
+**14.** Output — What prints?
 ```js
 localStorage.setItem('n', '0');
 if (localStorage.getItem('n')) console.log('truthy'); else console.log('falsy');
 ```
 <details><summary>Answer</summary>`truthy` — the string `'0'` is truthy; only the empty string is falsy.</details>
 
-**15.** Output —
+**15.** Output — What prints?
 ```js
 const o = { d: new Date(0), s: new Set([1]) };
 console.log(JSON.parse(JSON.stringify(o)));
@@ -483,7 +483,7 @@ console.log(structuredClone(o));
 ```
 <details><summary>Answer</summary>First: `{ d: '1970-01-01T00:00:00.000Z', s: {} }` — the `Date` became a string and the `Set` an empty object. Second: a real `Date` and a real `Set`.</details>
 
-**16.** Output —
+**16.** Output — What prints?
 ```js
 history.pushState({ p: 1 }, '', '/a');
 addEventListener('popstate', () => console.log('pop'));

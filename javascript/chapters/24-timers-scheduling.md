@@ -165,7 +165,7 @@ function flush(deadline) {
 requestIdleCallback(flush, { timeout: 1000 });
 ```
 
-**`scheduler.postTask`** (Chromium; behind a flag or absent elsewhere) is the first API to give
+**`scheduler.postTask`** (Chromium 94+ and Firefox 142+; not in Safari) is the first API to give
 timers real priorities:
 
 ```js
@@ -455,21 +455,21 @@ console.log('F');
 ```
 <details><summary>Answer</summary>`A F C E B` then `D` — or `A F C E D B` depending on when the next frame lands. Sync first, then microtasks in order, then the timer and the frame callback race; the frame usually wins only if a paint was already pending.</details>
 
-**13.** Output —
+**13.** Output — What prints?
 ```js
 for (let i = 0; i < 3; i++) setTimeout(() => console.log(i), 0);
 for (var j = 0; j < 3; j++) setTimeout(() => console.log(j), 0);
 ```
 <details><summary>Answer</summary>`0 1 2` then `3 3 3` — `let` creates a fresh binding per iteration, `var` does not.</details>
 
-**14.** Output —
+**14.** Output — What prints?
 ```js
 let n = 0;
 const id = setInterval(() => { if (++n === 3) clearInterval(id); console.log(n); }, 10);
 ```
 <details><summary>Answer</summary>`1 2 3` — `clearInterval` inside the callback still lets the current invocation finish.</details>
 
-**15.** Output —
+**15.** Output — What prints?
 ```js
 const d = debounce(() => console.log('run'), 100);
 d(); d(); d();

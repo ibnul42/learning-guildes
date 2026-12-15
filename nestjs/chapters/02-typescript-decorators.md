@@ -119,7 +119,7 @@ export class Service {
 }
 ```
 
-Nest cannot resolve a token of `Object`, and you get the familiar error: *"Nest can't resolve dependencies of the Service (?). Please make sure that the argument dependency at index [0] is available."* The fix is an explicit token (→ [Ch 8](08-custom-providers.md)):
+Nest cannot resolve a token of `Object`, and you get the familiar error, with no token name because there is nothing useful to name: *"Nest can't resolve dependencies of the Service (?). Please make sure that the argument at index [0] is available in the current module."* The fix is an explicit token (→ [Ch 8](08-custom-providers.md)):
 
 ```ts
 constructor(@Inject('LOGGER') private readonly logger: Logger) {}   // ✅
@@ -293,7 +293,7 @@ export abstract class PaymentGateway {
 
 ## 2.7 Common Mistakes and Best Practices
 
-**Mistake: forgetting `@Injectable()` on a service with dependencies.** Without a decorator the compiler emits no `design:paramtypes`, so the container sees a constructor it cannot describe and resolution fails.
+**Mistake: forgetting `@Injectable()` on a service with dependencies.** Without a decorator the compiler emits no `design:paramtypes`, so the container sees a constructor with no parameters and calls it with none. Nothing fails at startup; every dependency is `undefined`, and the first method that touches one throws a `TypeError`.
 
 **Mistake: declaring DTOs as interfaces.** They vanish at compile time, so validation and Swagger both silently do nothing.
 
@@ -463,10 +463,10 @@ console.log(Reflect.getMetadata('design:paramtypes', Svc));
 <details><summary>Answer</summary>`[ [class Dep] ]` — an array containing the actual `Dep` constructor function.</details>
 
 **15.** Output — Same as above but `@Injectable()` is removed from `Svc`. Now what?
-<details><summary>Answer</summary>`undefined`. With no decorator on the class, the compiler emits no metadata at all, and Nest reports that it cannot resolve the dependency at index [0].</details>
+<details><summary>Answer</summary>`undefined`. With no decorator on the class, the compiler emits no metadata at all. Nest then sees a constructor with no parameters: it calls `new Svc()` with no arguments, startup succeeds, and `d` is `undefined` until something uses it.</details>
 
-**16.** Debug — A service injects `ConfigService` and Nest reports it cannot resolve the dependency at index [0], though `ConfigModule` is imported. The class has no decorators. Cause?
-<details><summary>Answer</summary>The missing `@Injectable()`. Without it there is no `design:paramtypes`, so the container cannot see what index [0] even is. Add the decorator — the module wiring was never the problem.</details>
+**16.** Debug — A service injects `ConfigService`, `ConfigModule` is imported, and the app starts cleanly, but the first request fails with `TypeError: Cannot read properties of undefined (reading 'get')`. The class has no decorators. Cause?
+<details><summary>Answer</summary>The missing `@Injectable()`. Without it there is no `design:paramtypes`, so the container sees a constructor with no parameters and calls it with none; `this.config` is `undefined` until something touches it. Add the decorator — the module wiring was never the problem.</details>
 
 **17.** Debug — Nested objects inside an array property pass validation no matter what you send, while top-level fields validate correctly. What is missing?
 <details><summary>Answer</summary>`@Type(() => ItemDto)` alongside `@ValidateNested({ each: true })`. `design:type` records only `Array`, so without an explicit element type `class-transformer` leaves plain objects and validation fails open.</details>

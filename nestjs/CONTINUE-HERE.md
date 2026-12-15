@@ -107,8 +107,11 @@ DTO classes over interfaces.
 
 ## 3. NestJS-Specific Conventions
 
-**Version target is NestJS 11 (11.2.x) on Node 20/22 LTS.** Do not rewrite examples against v12
-previews. Where v12 changes something, add a short flagged note instead:
+**Version target is NestJS 11 (11.2.x) on Node 22/24 LTS (20 is the minimum, past end-of-life).** NestJS 12 shipped on 2026-08-27 and npm's
+`latest` now points at it, while v11 keeps getting patches under the `legacy` tag. Do not rewrite
+examples against v12. Pin every `npm i` line to its v11-era major (`@nestjs/config@4`,
+`@nestjs/cqrs@11`, …), because unpinned installs resolve to v12-era releases. Where v12 changes
+something, add a short flagged note instead:
 
 > ⚠️ **v12** — This becomes ESM-only in NestJS 12. See [Chapter 36](chapters/36-nestjs-11-to-12.md).
 

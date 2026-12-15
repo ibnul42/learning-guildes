@@ -415,7 +415,7 @@ app.useLogger(app.get(Logger));
 app.use(helmet());                                          // 🔒
 app.set('trust proxy', 1);                                  // 🔒 exactly your proxy count
 app.enableCors({ origin: originsFromConfig ?? false, credentials: true });   // 🔒 never `true`
-app.setGlobalPrefix('api', { exclude: ['health'] });
+app.setGlobalPrefix('api', { exclude: ['health'] });         // + VERSION_NEUTRAL on the health controller
 app.enableVersioning({ type: VersioningType.URI, defaultVersion: '1' });
 app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }));
 app.enableShutdownHooks();                                  // ⚠️ opt-in
@@ -429,7 +429,7 @@ await app.listen(process.env.PORT ?? 3000);
 | Trap | Consequence | Ch |
 |---|---|---|
 | `@Get(':id')` before `@Get('me')` | dynamic route swallows the static one, silently | [5](../chapters/05-controllers-routing.md) |
-| Missing `@Injectable()` | no metadata → "can't resolve dependencies (?, ?, ?)" | [2](../chapters/02-typescript-decorators.md) |
+| Missing `@Injectable()` | no metadata → constructed with no arguments; dependencies are `undefined`, and nothing fails until first use | [2](../chapters/02-typescript-decorators.md) |
 | Provider in two modules | two instances, divergent state | [4](../chapters/04-modules.md) |
 | `@ValidateNested()` without `@Type()` | nested validation **fails open** 🔒 | [14](../chapters/14-pipes-validation.md) |
 | DTO as an interface | validation silently skipped 🔒 | [14](../chapters/14-pipes-validation.md) |
@@ -455,20 +455,22 @@ await app.listen(process.env.PORT ?? 3000);
 
 **NestJS 11 (this book):** Node 20+ · Express 5 · reversed termination hook order · `cache-manager` v6 (milliseconds).
 
-🆕 **NestJS 12** (~Q3 2026, prereleases on the `next` tag):
+🆕 **NestJS 12** (stable since 27 Aug 2026; v11 stays on npm's `legacy` tag):
 
 | Pillar | Impact |
 |---|---|
-| Full ESM | no `require`, no `__dirname`, `.js` extensions on relative imports |
-| Standard Schema | Zod/Valibot/ArkType usable directly in `@Body()`, `@Query()`, `@Param()` |
-| Vitest | default for new **ESM** projects; CJS projects keep Jest |
-| Rspack + oxlint | replace Webpack and ESLint |
+| ESM-only packages | a CJS app still loads them via `require(esm)` — Node 20.19+ / 22.12+; switching your code is optional |
+| Standard Schema | `@Body({ schema })` + `StandardSchemaValidationPipe` — no pipe, no validation |
+| Vitest | default for new **ESM** projects; CJS projects keep Jest (needs Node 24.9+) |
+| Rspack + oxlint | new-project defaults; webpack CLI flags deprecated |
+
+⚠️ Also breaking: hook order inside a module · `@Optional()` on subclass constructors · Joi 18 in `@nestjs/config` · Terminus `HealthIndicator` removed · TypeScript 6 for the CLI.
+
+⚠️ `latest` is v12 — in a v11 app install `@nestjs/testing@11`, `@nestjs/config@4`, or get `ERESOLVE` / a silent v12-era major.
 
 ```ts
-// ESM equivalents
-import { dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
-const __dirname = dirname(fileURLToPath(import.meta.url));
+// If you do switch to ESM
+const here = import.meta.dirname;   // replaces __dirname (Node 20.11+)
 ```
 
 Decorators and DI are **unaffected** by ESM. → [Ch 36](../chapters/36-nestjs-11-to-12.md)

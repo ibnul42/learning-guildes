@@ -209,6 +209,8 @@ All five may return a promise, and Nest awaits them.
 
 **Nest 11 reversed the traversal order within the termination phases.** The sequence of the three hooks is unchanged, but the order modules are visited inside each phase is now the opposite of Nest 10. Code that assumed a dependency module was still alive during its own teardown can now find it already destroyed — audit anything doing real work in `onModuleDestroy` when upgrading.
 
+> ⚠️ **v12** — Inside one module, Nest 11 starts every provider's hook at once, so one provider's `onModuleInit` cannot count on another's having finished. Nest 12 orders them by dependency depth: a provider's init hooks run after those of the providers it injects, and its shutdown hooks run before theirs (→ [Ch 36](36-nestjs-11-to-12.md)).
+
 ---
 
 ## 9.6 Graceful Shutdown

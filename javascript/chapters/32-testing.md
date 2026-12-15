@@ -527,14 +527,14 @@ it('doubles', () => {
 ```
 <details><summary>Answer</summary>It passes, and verifies nothing. The test function returns before the `then` callback runs; the assertion's rejection is unhandled and the runner has already moved on.</details>
 
-**14.** Output —
+**14.** Output — Which assertions pass?
 ```js
 expect({ a: 1, b: undefined }).toEqual({ a: 1 });
 expect({ a: 1, b: undefined }).toStrictEqual({ a: 1 });
 ```
 <details><summary>Answer</summary>The first passes — `toEqual` ignores `undefined` properties. The second fails, which is why `toStrictEqual` is the right choice when a missing key and an explicit `undefined` mean different things.</details>
 
-**15.** Output —
+**15.** Output — Does the assertion pass?
 ```js
 vi.useFakeTimers();
 const fn = vi.fn();
@@ -544,7 +544,7 @@ expect(fn).toHaveBeenCalled();
 ```
 <details><summary>Answer</summary>Fails. `advanceTimersByTime` runs the timer callback but doesn't drain the microtask it queued. Use `await vi.advanceTimersByTimeAsync(100)`.</details>
 
-**16.** Output —
+**16.** Output — Which tests pass?
 ```js
 let count = 0;
 it('a', () => { count++; expect(count).toBe(1); });

@@ -223,11 +223,11 @@ The trade-off: lookups cost a chain walk, and `Object.keys(compactDark)` returns
 **3.** MCQ — Assigning to an inherited property: a) modifies the prototype b) creates an own property c) throws d) is ignored
 <details><summary>Answer</summary>**b)** (Unless the prototype defines a setter.)</details>
 
-**4.** MCQ — `'toString' in {}` is: a) true b) false
-<details><summary>Answer</summary>**a)** `in` searches the chain.</details>
+**4.** MCQ — Which is `true`? a) `'toString' in Object.create(null)` b) `'toString' in {}` c) `Object.hasOwn({}, 'toString')` d) `({}).hasOwnProperty('toString')`
+<details><summary>Answer</summary>**b)** `in` walks the prototype chain, and `{}` inherits `toString` from `Object.prototype`. A null-prototype object has no chain, and c) and d) check own properties only.</details>
 
-**5.** MCQ — `Object.hasOwn({}, 'toString')` is: a) true b) false
-<details><summary>Answer</summary>**b)**</details>
+**5.** MCQ — `Object.hasOwn(obj, key)` beats `obj.hasOwnProperty(key)` because it: a) also searches the prototype chain b) is the only one that sees symbol keys c) works on null-prototype objects and on objects that shadow `hasOwnProperty` d) skips non-enumerable properties
+<details><summary>Answer</summary>**c)** `Object.create(null)` has no `hasOwnProperty` method to call, and `{ hasOwnProperty: () => true }` lies. Both check own properties only, symbol and non-enumerable keys included.</details>
 
 **6.** MCQ — Which works across iframes? a) `instanceof Array` b) `Array.isArray` c) `constructor === Array` d) none
 <details><summary>Answer</summary>**b)**</details>

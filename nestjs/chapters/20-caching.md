@@ -13,8 +13,8 @@
 ## 20.1 Registering the Cache
 
 ```bash
-npm i @nestjs/cache-manager cache-manager
-npm i cache-manager-redis-yet   # Redis store
+npm i @nestjs/cache-manager@3 cache-manager
+npm i @keyv/redis@5             # Redis store; v5 matches the Keyv 5 that cache-manager uses
 ```
 
 NestJS 11 uses `cache-manager` v6, which is built on **Keyv** — a change from earlier versions, so store packages and configuration from a Nest 10 tutorial will not work unmodified.

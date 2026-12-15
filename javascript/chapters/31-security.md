@@ -561,7 +561,7 @@ a.href = 'javascript:alert(4)';
 ```
 <details><summary>Answer</summary>The second runs immediately. The fourth runs when clicked. The first is inserted but never executed; the third is displayed as literal text.</details>
 
-**15.** Output —
+**15.** Output — What prints?
 ```js
 const o = {};
 JSON.parse('{"__proto__":{"polluted":true}}');
@@ -571,7 +571,7 @@ console.log(({}).p);
 ```
 <details><summary>Answer</summary>`undefined` then `undefined` — neither `JSON.parse` nor `Object.assign` walks into `__proto__` as a prototype. Only a recursive merge that assigns through it pollutes.</details>
 
-**16.** Output —
+**16.** Output — What prints?
 ```js
 console.log(new URL('javascript:alert(1)', location.origin).protocol);
 console.log(new URL('//evil.com/x', 'https://app.com').origin);
